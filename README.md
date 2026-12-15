@@ -14,7 +14,7 @@
 - **⑤ 依題目補充**：多重檢定與回測過度擬合、模擬、Double ML、配對、部分識別
 - **⑥ 結構估計**：MLE、假設檢定理論、GMM、拍賣估計、QRE
 
-每章包含原書重點、補充基礎、讀論文時的要點與自我檢測。章節內容依Nick Huntington-Klein《The Effect》（https://theeffectbook.net/ ）各章小節以中文改寫整理。
+每章包含原書重點、圖解（依概念自行繪製的示意圖）、補充基礎、讀論文時的要點與自我檢測。章節內容依Nick Huntington-Klein《The Effect》（https://theeffectbook.net/ ）各章小節以中文改寫整理。
 
 ## 進度儲存
 
