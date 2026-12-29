@@ -82,6 +82,30 @@ textarea:focus-visible,.chk input:focus-visible{outline:2px solid var(--acc);out
 .addp{min-height:46px;margin:12px 0 6px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:500 15px Geist,"Noto Sans TC",sans-serif;cursor:pointer}
 .op.sel{border-color:var(--ink);border-width:2px;background:var(--eq);font-weight:500}.op:disabled{cursor:default;color:var(--ink)}
 .qst{font-weight:500;margin:6px 0}.qbar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin:8px -8px 0;padding:8px;background:var(--card);border-top:1px solid var(--line)}.qbar .qst{flex:1 1 100%;margin:0;font-size:14.5px}.qbar .addp{margin:0}.addp:disabled{opacity:.45;cursor:default}
+/* 介面健檢修正 */
+:root{--acct:light-dark(#c23a00,#ff6a2b);--okt:light-dark(#1f7a48,#5fd08f)}
+.tag{display:none}
+section.c>h2{font-size:21px;margin:0 0 14px}section.c>h2 .h2s{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:2px}
+.tk[aria-current=true],a,.qe b,.tm2 b{color:var(--acct)}.qe b.g{color:var(--okt)}
+.fg .ta{fill:var(--acct)}
+summary{padding:9px 0}.sty summary{padding:9px 0}.cp{min-height:44px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin:0;scrollbar-width:thin}
+.jump button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px Geist,"Noto Sans TC",sans-serif;cursor:pointer}
+.jump button:hover{border-color:var(--acc)}.jump button:focus-visible{outline:2px solid var(--acc)}
+section.c{scroll-margin-top:96px}
+.parts{padding:4px 0 8px}
+@media(max-width:600px){
+ header{padding-top:16px}
+ .kick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+ h1{font-size:26px}
+ .readout{margin:12px 0 4px;gap:8px}.readout .no{font-size:40px}.readout .nm{font-size:19px}
+ .parts{flex-wrap:nowrap;overflow-x:auto;gap:14px;padding:2px 0 6px}.parts span{flex:none}
+ .tk{height:50px;width:42px;padding-bottom:6px}.tk::before{height:12px}.tk.p::before{height:20px}.tk[aria-current=true]::before{height:26px}
+ section.c{scroll-margin-top:70px}
+ section.c{padding:18px 14px}
+ .fg{margin-inline:-14px}.fg text{font-size:17px}.fg .tm{font-size:16px}
+ .eq{white-space:normal;overflow-wrap:anywhere}
+}
 footer{color:var(--mute);font-size:13px;padding:0 0 40px}
 a{color:var(--acc)}
 @media(prefers-reduced-motion:no-preference){section.c{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
@@ -92,15 +116,15 @@ a{color:var(--acc)}
 <body>
 <div class="wrap">
 <header>
-<p class="kick">以應用因果推論為目標排序：先補基礎，再學DID、IV、RDD、固定效果；章節內容依《The Effect》（Huntington-Klein）各章小節整理</p>
+<p class="kick" title="以應用因果推論為目標排序：先補基礎，再學DID、IV、RDD、固定效果；章節內容依《The Effect》（Huntington-Klein）各章小節整理">以應用因果推論為目標排序：先補基礎，再學DID、IV、RDD、固定效果；章節內容依《The Effect》（Huntington-Klein）各章小節整理</p>
 <h1>計量經濟學逐章複習</h1>
 <p class="st" role="status" aria-live="polite"><span id="st">雲端儲存：連線中…</span><span>已讀完 <b id="cnt">0</b>／<span id="tot"></span>章</span></p>
 <div class="readout" id="ro"></div>
+<div class="parts" aria-label="學習階段"><span><b>路</b>　導覽</span><span><b>①</b>　基礎</span><span><b>②</b>　因果思維</span><span><b>③</b>　核心工具</span><span><b>④</b>　財務與論文</span><span><b>⑤</b>　依題目</span><span><b>⑥</b>　結構估計</span><span><b>練</b>　數學練習</span></div>
 </header>
 </div>
 <div class="scale">
 <div class="ticks" id="ticks" role="tablist" aria-label="章節"></div>
-<div class="parts"><span><b>路</b>　導覽</span><span><b>①</b>　基礎</span><span><b>②</b>　因果思維</span><span><b>③</b>　核心工具</span><span><b>④</b>　財務與論文</span><span><b>⑤</b>　依題目</span><span><b>⑥</b>　結構估計</span><span><b>練</b>　數學練習</span></div>
 </div>
 <div class="wrap">
 <main id="main"></main>
@@ -1469,7 +1493,7 @@ const nrm=()=>(rng()+rng()+rng()+rng()-2)*1.73;
 const DEFS='<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mk"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mka"/></marker></defs>';
 const fig=(cap,inner,w=440,h=260)=>`<figure class="fg"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap}">${DEFS}${inner}</svg><figcaption>${cap}</figcaption></figure>`;
 const T=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
-const tw=t=>[...t].reduce((s,ch)=>s+(/[\u0000-ÿ]/.test(ch)?8.5:14.5),0);
+const tw=t=>[...t].reduce((s,ch)=>s+(/[\u0000-ÿ]/.test(ch)?9.5:16.5),0);
 // DAG
 function dag(N,E){let o='';const G={};
   for(const k in N){const [x,y,t,kd='']=N[k];const w=Math.max(54,tw(t)+24),h=34;G[k]={x,y,w,h};
@@ -1501,7 +1525,7 @@ F['路']=[fig('學習路線：橘色是最需要的必備階段，虛線是依�
 {const p=P(0,5,0,0.85);let o=axes(p,'所得（萬元）','密度');const f=x=>x<=0?0:Math.exp(-(Math.log(x)**2)/(2*.36))/(x*.6*2.5066);
  const xs=rg(0.02,5,120);o+=`<path d="M${p.x(0)},${p.y(0)}${xs.map(x=>`L${p.x(x).toFixed(1)},${p.y(f(x)).toFixed(1)}`).join('')}L${p.x(5)},${p.y(0)}Z" class="sg"/>`+pl(p,xs.map(x=>[x,f(x)]),'ln');
  o+=`<line x1="${p.x(1)}" y1="${p.y(0)}" x2="${p.x(1)}" y2="${p.y(.7)}" class="ln ld"/><line x1="${p.x(1.197)}" y1="${p.y(0)}" x2="${p.x(1.197)}" y2="${p.y(.62)}" class="la"/>`;
- o+=T(p.x(1),p.y(.78),'中位數')+T(p.x(1.3),p.y(.6),'平均數（被右尾拉高）','ta','start')+T(p.x(3.6),p.y(.12),'右偏的長尾','tm');
+ o+=T(p.x(1.05),p.y(.76),'中位數','','start')+T(p.x(1.3),p.y(.6),'平均數（被右尾拉高）','ta','start')+T(p.x(3.6),p.y(.12),'右偏的長尾','tm');
  F['3']=[fig('右偏分配：少數極大值把平均數拉到中位數右邊；取對數可讓分配接近對稱',o)]}
 
 {const p=P(0,10,0,9);let o=axes(p,'X','Y');const D=Array.from({length:28},()=>{const x=rng()*10;return[x,1+.6*x+nrm()*.9]});
@@ -1561,7 +1585,7 @@ F['12']=[fig('選方法的決策樹：先問「處理的變動從哪裡來」',T
 {const p=P(-4.5,4.5,-0.6,1.6);let o=axes(p,'相對事件發生的期數','估計係數');const v=[[-4,.05],[-3,-.08],[-2,.03],[-1,0],[0,.5],[1,.9],[2,1.1],[3,1.2],[4,1.2]];
  o+=`<line x1="${p.b.l}" y1="${p.y(0)}" x2="${p.b.r}" y2="${p.y(0)}" class="ax"/><line x1="${p.x(-.5)}" y1="${p.b.t}" x2="${p.x(-.5)}" y2="${p.b.bt}" class="ln ld"/>`;
  v.forEach(([t,b])=>{const c=t>=0;if(t!==-1)o+=`<line x1="${p.x(t)}" y1="${p.y(b-.22)}" x2="${p.x(t)}" y2="${p.y(b+.22)}" class="${c?'la':'ln'}"/>`;o+=dot(p,t,b,c?'pa':'pt',5)});
- o+=T(p.x(-2.5),p.y(1.35),'事件前≈0：沒有預先趨勢','tm')+T(p.x(-1),p.y(0)+22,'基準期','tm');
+ o+=T(p.x(-4.4),p.y(1.35),'事前≈0：無預先趨勢','tm','start')+T(p.x(-1.4),p.y(0)+22,'基準期','tm');
  const q=P(-10,10,-1,4);let h=axes(q,'相對宣告日（交易日）','CAR（%）');const car=rg(-10,10,21).map(d=>[d,d<0?.02*(d+10)+(d>=-1?.3:0):2.6+.04*d]);
  h+=`<rect x="${q.x(-1)}" y="${q.b.t}" width="${q.x(1)-q.x(-1)}" height="${q.b.bt-q.b.t}" class="sh"/>`+pl(q,car,'la')+T(q.x(0),q.b.t+16,'事件窗[−1,+1]','tm')+T(q.x(-9.5),q.y(.9),'估計期在更早之前','tm','start');
  F['17']=[fig('經濟學版事件研究圖：每一期一個係數與信賴區間（示意）',o),fig('財金版：累積異常報酬在宣告日附近跳升（示意）',h)]}
@@ -1578,10 +1602,10 @@ F['19']=[fig('工具變數：Z推動X（相關性），且只透過X影響Y（�
  o+=pl(p,[[-1,.4],[0,1]],'ln')+pl(p,[[0,1.8],[1,2.4]],'la')+`<line x1="${p.x(0)}" y1="${p.y(1)}" x2="${p.x(0)}" y2="${p.y(1.8)}" class="e ea" style="stroke-width:3"/>`+T(p.x(.03),p.y(1.35),'處理效果','ta','start')+T(p.x(0),p.b.t+14,'頻寬範圍','tm');
  F['20']=[fig('斷點迴歸：比較門檻兩側附近的觀察值，門檻處的跳躍就是效果（示意資料）',o)]}
 
-{const p=P(-5,40,0,4.6,{l:150,r:420,t:20,bt:190});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r+8}" class="ax"/>`+T(285,p.b.bt+26,'效果（百分點）','tm');
+{const p=P(-5,40,0,4.6,{l:150,r:420,t:20,bt:190});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r+8}" class="ax"/>`+T(285,p.b.bt+40,'效果（百分點）','tm');
  [['不加任何假設',4,34],['加上較弱假設',10,28],['再加一個假設',15,22],['假設兩群完全相同',18,18]].forEach(([l,a,b],i)=>{const y=p.y(4-i);o+=T(p.b.l-10,y+5,l,'','end');o+=a===b?dot(p,a,4-i,'pa',6):`<line x1="${p.x(a)}" y1="${y}" x2="${p.x(b)}" y2="${y}" class="la" style="stroke-width:8;stroke-linecap:round"/>`});
  [0,10,20,30,40].forEach(t=>o+=T(p.x(t),p.b.bt+14,t,'tm'));
- F['21']=[fig('部分識別：假設越少範圍越寬；第一列4到34是原書例子，其餘為示意',o,440,230)]}
+ F['21']=[fig('部分識別：假設越少範圍越寬；第一列4到34是原書例子，其餘為示意',o,440,245)]}
 
 {const p=P(-10,10,0,10);let o=axes(p,'相對處理年份','人均GDP（示意）');const syn=rg(-10,10,21).map(t=>[t,4+.25*t+.15*Math.sin(t)]),act=syn.map(([t,v])=>[t,t<0?v+.12*Math.cos(t*1.3):v-.18*t]);
  o+=`<line x1="${p.x(0)}" y1="${p.b.t}" x2="${p.x(0)}" y2="${p.b.bt}" class="ln ld" style="opacity:.6"/>`+pl(p,syn,'ln ld')+pl(p,act,'la')+T(p.x(9.8),p.y(syn[20][1])-8,'合成對照','','end')+T(p.x(9.8),p.y(act[20][1])+20,'實際','ta','end')+T(p.x(0),p.b.t+14,'事件','tm');
@@ -1597,10 +1621,10 @@ F['19']=[fig('工具變數：Z推動X（相關性），且只透過X影響Y（�
  o+=T(p.x(0),p.y(.42),'H₀為真')+T(p.x(2.5),p.y(.42),'H₁為真','ta')+T(p.x(2.4),p.y(.035),'α','ta')+T(p.x(1.2),p.y(.06),'β','')+T(p.x(c)-4,p.b.t+30,'臨界值','tm','end');
  F['A3']=[fig('型一錯誤α（橘色區）與型二錯誤β（灰色區）：移動臨界值，一個變小另一個就變大',o)]}
 
-{const p=P(0,11.5,0,1.5);let o=axes(p,'依特徵分組（1＝最低，10＝最高）','下期平均月報酬（%）');const r=[.4,.5,.55,.6,.7,.75,.85,.95,1.1,1.3];
+{const p=P(0,11.5,0,1.5);let o=axes(p,'','下期平均月報酬（%）');const r=[.4,.5,.55,.6,.7,.75,.85,.95,1.1,1.3];
  r.forEach((v,i)=>o+=`<rect x="${p.x(i+.6)}" y="${p.y(v)}" width="${p.x(1)-p.x(0)-6}" height="${p.y(0)-p.y(v)}" class="brm"/>`+T(p.x(i+1),p.b.bt+16,i+1,'tm'));
  o+=`<rect x="${p.x(10.75)}" y="${p.y(.9)}" width="${p.x(1)-p.x(0)-6}" height="${p.y(0)-p.y(.9)}" class="bra"/>`+T(p.x(11.1),p.y(.9)-8,'高−低','ta')+T(p.x(11.1),p.b.bt+16,'H−L','ta');
- F['B1']=[fig('投資組合排序：報酬隨組別單調上升，多空投組（高減低）的報酬與t值是主要證據（示意）',o,460,260)]}
+ F['B1']=[fig('投資組合排序（橫軸1＝特徵最低組，10＝最高組）：報酬隨組別單調上升，多空投組（高減低）的報酬與t值是主要證據（示意）',o,460,260)]}
 
 {const t=[.3,-.8,1.2,-.2,2.1,.5,-1.4,.9,-.4,1.6,.1,-1.1,.7,2.4,-.6,1.0,-1.9,.4,-.1,1.3,-.9,.2,1.8,-.3,.6,-1.2,1.1,-.5,.8,-.7];
  const p=P(0,31,-3,3.6);let o=axes(p,'30個沒有真實預測力的策略','t值');t.forEach((v,i)=>o+=`<rect x="${p.x(i+.6)}" y="${p.y(Math.max(v,0))}" width="${p.x(1)-p.x(0)-3}" height="${Math.abs(p.y(v)-p.y(0))}" class="${v>1.96?'bra':'brm'}"/>`);
@@ -1608,7 +1632,7 @@ F['19']=[fig('工具變數：Z推動X（相關性），且只透過X影響Y（�
  F['B2']=[fig('只要試得夠多，純運氣也會有策略超過1.96；提高門檻或做多重檢定校正才能過濾（示意）',o)]}
 
 {const p=P(-3,3,0,1);let o=axes(p,'策略A比B多的期望報酬','選A的機率');[[.5,'λ＝0.5','ln ld'],[1.5,'λ＝1.5','ln'],[6,'λ＝6','la']].forEach(([l,n,c])=>o+=pl(p,rg(-3,3,80).map(d=>[d,1/(1+Math.exp(-l*d))]),c));
- o+=T(p.x(-2.9),p.y(.9),'橘線λ大：接近納許的最佳反應','ta','start')+T(p.x(.6),p.y(.4),'虛線λ小：接近隨機','tm','start');
+ o+=T(p.x(-2.9),p.y(.9),'橘線λ大：接近最佳反應','ta','start')+T(p.x(.6),p.y(.4),'虛線λ小：接近隨機','tm','start');
  F['B3']=[fig('Logit QRE：回報差越大越可能選A，λ衡量對回報的敏感度',o)]}
 
 {const p=P(0,10,-.25,1.25);let o=axes(p,'X（例如負債比率）','P(違約)');for(let i=0;i<40;i++){const x=rng()*10,y=rng()<1/(1+Math.exp(-(x-5)*1.1))?1:0;o+=dot(p,x,y+(rng()-.5)*.04,'pt',3)}
@@ -1623,7 +1647,7 @@ const nrm=()=>(rng()+rng()+rng()+rng()-2)*1.73;
 const DEFS='<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mk"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mka"/></marker></defs>';
 const fig=(cap,inner,w=440,h=260)=>`<figure class="fg"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap}">${DEFS}${inner}</svg><figcaption>${cap}</figcaption></figure>`;
 const T=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
-const tw=t=>[...t].reduce((s,ch)=>s+(/[\u0000-ÿ]/.test(ch)?8.5:14.5),0);
+const tw=t=>[...t].reduce((s,ch)=>s+(/[\u0000-ÿ]/.test(ch)?9.5:16.5),0);
 function dag(N,E){let o='';const G={};
   for(const k in N){const [x,y,t,kd='']=N[k];const w=Math.max(54,tw(t)+24),h=34;G[k]={x,y,w,h};
     o+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="10" class="nb ${kd.split('').map(c=>'n'+c).join(' ')}"/>`+T(x,y+5,t,kd.includes('h')?'ta':'')}
@@ -1664,7 +1688,7 @@ add('2',fig('把大問題縮成可回答的問題：每往下一層，資料和�
 /* 4 */
 {const p=P(0,10,0,10);let o=axes(p,'X','Y');const D=Array.from({length:120},()=>{const x=rng()*10;return[x,5+2.6*Math.sin(x/2.2)+nrm()*.9]});D.forEach(d=>o+=dot(p,...d,'pt',2.4));
  const bins=rg(.5,9.5,10).map(c=>{const s=D.filter(d=>Math.abs(d[0]-c)<.5);return[c,s.reduce((a,d)=>a+d[1],0)/s.length]});o+=pl(p,bins,'la');bins.forEach(b=>o+=dot(p,...b,'pa',5));
- const [a,b]=ols(D);o+=pl(p,[[0,a],[10,a+b*10]],'ln ld')+T(p.x(.3),p.y(9.6),'橘點＝每組條件平均（binscatter）','ta','start')+T(p.x(9.8),p.y(9.6),'虛線＝直線配適','','end');
+ const [a,b]=ols(D);o+=pl(p,[[0,a],[10,a+b*10]],'ln ld')+T(p.x(.3),p.y(9.6),'橘點＝每組條件平均（binscatter）','ta','start')+T(p.x(9.8),p.y(.6),'虛線＝直線配適','','end');
  add('4',fig('條件平均能抓到彎曲的關係，直線迴歸只是它的近似（示意資料）',o));
  let h='';[['r≈0.9',d=>d*.95+nrm()*.3],['r≈0',d=>nrm()*1.2],['U形但r≈0',d=>d*d*.8-1+nrm()*.25]].forEach(([l,f],k)=>{const q=P(-1.8,1.8,-2.6,2.6,{l:20+k*150,r:150+k*150,t:15,bt:145});h+=`<rect x="${q.b.l}" y="${q.b.t}" width="130" height="130" class="ring"/>`;for(let i=0;i<45;i++){const x=nrm()*.7;h+=dot(q,x,f(x),'pt',2.5)}h+=T(q.b.l+65,170,l,k==2?'ta':'')});
  add('4',fig('相關係數只量直線關係：右邊明顯有關卻算出r≈0',h,470,185))}
@@ -1677,7 +1701,7 @@ add('2',fig('把大問題縮成可回答的問題：每往下一層，資料和�
 /* 13 */
 {const p=P(0,10,-1,10);let o=axes(p,'X','Y');const D=rg(.5,9.5,12).map(x=>[x,1+.8*x+nrm()*1.1]);D.forEach(d=>o+=dot(p,...d,'pt',4));const [a,b]=ols(D);o+=pl(p,[[0,a],[10,a+b*10]],'ln');
  const xs=rg(.5,9.5,12),ys=D.map(d=>d[1]);const lag=x=>ys.reduce((s,y,i)=>{let L=1;xs.forEach((xj,j)=>{if(j!==i)L*=(x-xj)/(xs[i]-xj)});return s+y*L},0);
- o+=pl(p,rg(.5,9.5,200).map(x=>[x,Math.max(-1,Math.min(10,lag(x)))]),'la')+T(p.x(9.8),p.y(a+b*9.8)+22,'直線','','end');
+ o+=pl(p,rg(.5,9.5,200).map(x=>[x,Math.max(-1,Math.min(10,lag(x)))]),'la')+T(p.x(.3),p.y(9.4),'黑線＝直線','','start');
  add('13',fig('過度配適：橘線是11次多項式，每個點都穿過，其實在追雜訊；樣本內完美、樣本外失準（第13.2.2）',o));
  const q=P(-.6,1.8,0,4,{l:120,r:420,t:20,bt:170});let h=vl(q,0,'ax')+`<path d="M${q.b.l},${q.b.bt}H${q.b.r}" class="ax"/>`;[['一般標準誤',.6,.15,'ln'],['穩健標準誤',.6,.25,'ln'],['群聚標準誤',.6,.5,'la']].forEach(([l,m,s,c],i)=>{const y=q.y(3-i);h+=`<line x1="${q.x(m-1.96*s)}" y1="${y}" x2="${q.x(m+1.96*s)}" y2="${y}" class="${c}" style="stroke-width:4"/>`+dot(q,m,3-i,c=='la'?'pa':'pt',5)+T(q.b.l-10,y+5,l,'','end')});
  h+=T(q.x(0),q.b.bt+20,'0','tm')+T(q.x(.6),q.b.bt+20,'估計值0.6','tm');
@@ -1701,21 +1725,21 @@ add('7',fig('打破循環：加上時間下標，今年的X影響明年的Y，�
 
 /* 8 */
 {const p=P(-3,3,-3,3);let o=axes(p,'演技（隨機產生）','外貌（隨機產生）');for(let i=0;i<160;i++){const a=nrm(),b=nrm(),s=a+b>1.6;o+=dot(p,Math.max(-2.9,Math.min(2.9,a)),Math.max(-2.9,Math.min(2.9,b)),s?'pa':'pt',s?3.5:2.3)}
- o+=pl(p,[[.2,2.6],[2.9,-.1]],'la ld')+T(p.x(-2.9),p.y(2.7),'只看成名的人（橘點）','ta','start')+T(p.x(-2.9),p.y(2.25),'就出現負相關','ta','start');
+ o+=pl(p,[[.2,2.6],[2.9,-.1]],'la ld')+T(p.x(-2.9),p.y(2.8),'只看成名的人（橘點）','ta','start')+T(p.x(-2.9),p.y(2.1),'就出現負相關','ta','start');
  add('8',fig('碰撞偏誤：演技和外貌本來無關，但「成名」由兩者共同決定，只看成名者就製造出假的負相關（示意）',o))}
 
 /* 9 */
-add('9',fig('前門法（原書吸菸例）：焦油完全中介吸菸的效果，即使有量不到的混淆也能分段估計',dag({s:[70,150,'吸菸','h'],t:[220,150,'肺中焦油'],c:[370,150,'癌症','h'],u:[220,45,'未觀察的混淆','u']},[['s','t','a'],['t','c','a'],['u','s','u'],['u','c','u']])+T(145,135,'每支15克','ta')+T(295,135,'每15克2%','ta'),440,190));
+add('9',fig('前門法（原書吸菸例）：每天多一支菸多15克焦油，每15克焦油罹癌機率多2%；分段估計再相乘',dag({s:[70,150,'吸菸','h'],t:[220,150,'肺中焦油'],c:[370,150,'癌症','h'],u:[220,45,'未觀察的混淆','u']},[['s','t','a'],['t','c','a'],['u','s','u'],['u','c','u']])+T(145,132,'15克','ta')+T(295,132,'＋2%','ta'),440,190));
 
 /* 10 */
 {const p=P(-1,4,0,1.1);let o=axes(p,'個人處理效果','密度（示意）');const xs=rg(-1,4,120);o+=pl(p,xs.map(x=>[x,npdf(x,.8,.6)*.9]),'ln')+pl(p,xs.map(x=>[x,npdf(x,2,.7)*.9]),'la')+vl(p,.8)+vl(p,2,'la ld');
- o+=T(p.x(.75),p.y(1.02),'ATUT（未處理者）','','end')+T(p.x(2.05),p.y(1.02),'ATT（處理者）','ta','start');
- add('10',fig('自我選擇：預期受益多的人才選擇接受處理，所以ATT通常大於ATUT',o))}
+ o+=T(p.x(.8),p.y(1.02),'ATUT','','end')+T(p.x(2.05),p.y(1.02),'ATT','ta','start');
+ add('10',fig('自我選擇：預期受益多的人才選擇接受處理，所以ATT（處理者，橘）通常大於ATUT（未處理者，黑）',o))}
 
 /* 11 */
 {const p=P(1050,1350,0,10);let o=axes(p,'上期用電度數','本期用電');for(let i=0;i<90;i++){const x=1050+rng()*300,y=3+.012*(x-1050)-(x>=1200?1.6:0)+nrm()*.5;o+=dot(p,x,y,x>=1200?'pa':'pt',2.6)}
- o+=vl(p,1200,'la ld')+vl(p,1150)+T(p.x(1200),p.b.t+12,'真門檻1200：有跳躍','ta','start')+T(p.x(1148),p.b.t+30,'假門檻1150：沒有跳躍','','end');
- add('11',fig('安慰劑檢驗（原書節能信例子的示意）：把門檻搬到不該有效果的地方，應該找不到效果',o))}
+ o+=vl(p,1200,'la ld')+vl(p,1150)+T(p.x(1200),p.b.t+12,'真門檻','ta','start')+T(p.x(1146),p.b.t+12,'假門檻','','end');
+ add('11',fig('安慰劑檢驗（原書節能信例子的示意）：真門檻1200有跳躍；把門檻搬到1150（黑虛線），應該找不到效果',o))}
 
 /* 12 */
 add('12',fig('每種工具都對應一張「樣板圖」：把你的因果圖對照到其中一張',dag({a1:[60,40,'Z'],a2:[160,40,'X','h'],a3:[260,40,'Y','h'],b1:[60,105,'時間'],b2:[60,160,'處理組'],b3:[260,132,'Y','h'],c1:[60,225,'跑分'],c2:[160,225,'X','h'],c3:[260,225,'Y','h']},[['a1','a2','a'],['a2','a3','a'],['b1','b3'],['b2','b3'],['c1','c2','a'],['c2','c3','a']])+T(370,45,'IV','ta')+T(370,137,'DID','ta')+T(370,230,'RDD','ta'),420,255));
@@ -1740,7 +1764,7 @@ add('12',fig('每種工具都對應一張「樣板圖」：把你的因果圖對
 /* 17 */
 {const p=P(-20,10,0,10);let o=axes(p,'相對事件日','結果');const pre=rg(-20,0,21).map(t=>[t,3+.12*(t+20)+nrm()*.25]);o+=pl(p,pre,'ln');
  o+=pl(p,[[0,4.9],[10,4.9]],'ln ld')+pl(p,[[0,5.4],[10,6.6]],'ln ld')+pl(p,[[0,5.4],[10,7.4]],'la ld')+pl(p,[[0,8],[10,8.6]],'la')+vl(p,0,'ax');
- o+=T(p.x(-19.5),p.y(9.6),'橘實線＝實際','ta','start')+T(p.x(-19.5),p.y(8.8),'橘虛線＝③用市場調整','ta','start')+T(p.x(-19.5),p.y(8),'上黑虛線＝②延伸事前趨勢','tm','start')+T(p.x(-19.5),p.y(7.2),'下黑虛線＝①直接用事前平均','tm','start');
+ o+=T(p.x(-19.5),p.y(9.7),'橘實線＝實際','ta','start')+T(p.x(-19.5),p.y(8.6),'橘虛線＝③用市場調整','ta','start')+T(p.x(-19.5),p.y(7.5),'上黑虛線＝②延伸事前趨勢','tm','start')+T(p.x(-19.5),p.y(6.4),'下黑虛線＝①直接用事前平均','tm','start');
  add('17',fig('三種預測反事實的方式：效果＝實際 − 預測，用哪一種預測會直接影響答案（示意）',o))}
 
 /* 18 */
@@ -1762,15 +1786,15 @@ add('12',fig('每種工具都對應一張「樣板圖」：把你的因果圖對
 
 /* 20 */
 {const p=P(-1,1,0,1);let o=axes(p,'跑分變數','受處理的機率');const bins=rg(-.95,.95,20);bins.forEach(x=>o+=dot(p,x,(x<0?.15+.1*(x+1):.65+.15*x)+nrm()*.03,x<0?'pt':'pa',4));
- o+=vl(p,0)+`<line x1="${p.x(0)}" y1="${p.y(.25)}" x2="${p.x(0)}" y2="${p.y(.65)}" class="e ea" style="stroke-width:3"/>`+T(p.x(.03),p.y(.45),'跳升約40個百分點','ta','start')+T(p.x(-.95),p.y(.92),'效果＝結果跳幅÷這個跳幅','tm','start');
+ o+=vl(p,0)+`<line x1="${p.x(0)}" y1="${p.y(.25)}" x2="${p.x(0)}" y2="${p.y(.65)}" class="e ea" style="stroke-width:3"/>`+T(p.x(.03),p.y(.45),'跳升約40個百分點','ta','start');
  add('20',fig('Fuzzy RD：過門檻只提高受處理機率，要把結果的跳幅除以處理率的跳幅（原書義大利退休金例子約30個百分點）',o));
  const q=P(-10,10,0,30);let h=axes(q,'跑分變數','人數');for(let k=-10;k<10;k++){const n=14+.3*k+(k===-1?-8:0)+(k===0?12:0)+(k===1?4:0);h+=`<rect x="${q.x(k)+1}" y="${q.y(n)}" width="${q.x(1)-q.x(0)-2}" height="${q.y(0)-q.y(n)}" class="${k>=0?'bra':'brm'}"/>`}
- h+=vl(q,0,'ln ld')+T(q.b.l+6,q.y(28),'剛過門檻突然堆積：可能被操縱','ta','start');
+ h+=vl(q,0,'ln ld')+T(q.x(-.4),q.y(28),'右側堆積：可能被操縱','ta','end');
  add('20',fig('密度檢驗（McCrary）：門檻兩側人數應該平滑；剛好過門檻的人特別多，就代表可能被操縱',h))}
 
 /* 21 */
 {const p=P(0,.3,-.4,1.4);let o=axes(p,'未觀察混淆的強度（偏R²）','調整後的效果');o+=hl(p,0,'ax')+pl(p,rg(0,.3,40).map(r=>[r,1.2-1.2*(r/.083)**.8]).filter(d=>d[1]>-.4),'la')+vl(p,.083)+T(p.x(.088),p.y(1.2),'穩健值≈8.3%：效果歸零','ta','start');
- [[.03,'罪責強度'],[.012,'毒品類別']].forEach(([r,l])=>o+=dot(p,r,1.2-1.2*(r/.083)**.8,'pt',5)+T(p.x(r)+6,p.y(1.2-1.2*(r/.083)**.8)-8,l,'tm','start'));
+ [[.03,'罪責'],[.012,'毒品']].forEach(([r,l])=>o+=dot(p,r,1.2-1.2*(r/.083)**.8,'pt',5)+T(p.x(r)+6,p.y(1.2-1.2*(r/.083)**.8)-8,l,'tm','start'));
  add('21',fig('敏感度分析（原書量刑例子，曲線為示意）：要多強的混淆才能推翻結果？拿已知變數當基準比較',o))}
 
 /* 22 */
@@ -1802,7 +1826,7 @@ add('12',fig('每種工具都對應一張「樣板圖」：把你的因果圖對
  add('B1',fig('Fama-MacBeth第二步：把每期的係數當成一串資料，看平均是否顯著不為0（示意）',o))}
 
 /* B2 */
-{const p=P(0,3,-1,2);let o=axes(p,'樣本內夏普率','樣本外夏普率');for(let i=0;i<60;i++){const a=rng()*2.8+.1,b=.3-.15*a+nrm()*.35;o+=dot(p,a,b,a>2.3?'pa':'pt',3.5)}o+=hl(p,0,'ax')+pl(p,[[0,0],[2,2]],'ln ld')+T(p.x(1.6),p.y(1.7),'若沒有過擬合應落在這條線','tm','start')+T(p.x(2.9),p.y(-.8),'樣本內最亮眼的，樣本外常最差','ta','end');
+{const p=P(0,3,-1,2);let o=axes(p,'樣本內夏普率','樣本外夏普率');for(let i=0;i<60;i++){const a=rng()*2.8+.1,b=.3-.15*a+nrm()*.35;o+=dot(p,a,b,a>2.3?'pa':'pt',3.5)}o+=hl(p,0,'ax')+pl(p,[[0,0],[2,2]],'ln ld')+T(p.x(1.75),p.y(1.45),'虛線＝沒有過擬合時','tm','start')+T(p.x(2.9),p.y(-.9),'樣本內最亮眼的，樣本外常最差','ta','end');
  add('B2',fig('回測過擬合：從大量參數組合挑樣本內最好的，樣本外表現往往回落甚至變負（示意）',o));
  const q=P(0,21,0,.3);let h=axes(q,'p值由小到大排序（k）','p值');const ps=[.001,.003,.006,.009,.012,.02,.045,.07,.09,.12,.15,.18,.2,.22,.24,.25,.26,.27,.28,.29];ps.forEach((v,i)=>h+=dot(q,i+1,v,v<=(i+1)/20*.1?'pa':'pt',4.5));
  h+=pl(q,[[0,0],[21,.105]],'la ld')+pl(q,[[0,.0025],[21,.0025]],'ln ld')+T(q.x(20.5),q.y(.105)-8,'BH線：(k/m)×q','ta','end')+T(q.x(20.5),q.y(.0025)-6,'Bonferroni：α/m','','end');
@@ -1814,8 +1838,8 @@ add('12',fig('每種工具都對應一張「樣板圖」：把你的因果圖對
 
 /* B4 */
 {const p=P(0,10,0,.3);let o=axes(p,'X','X多1單位時P(y=1)的變動');const f=x=>{const z=(x-5)*1.1,e=Math.exp(-z);return 1.1*e/(1+e)**2};o+=pl(p,rg(0,10,100).map(x=>[x,f(x)]),'la');
- let s=0;for(let i=0;i<200;i++)s+=f(rng()*10);o+=hl(p,s/200)+T(p.x(9.8),p.y(s/200)-6,'平均邊際效果AME','','end')+T(p.x(5),p.y(.285),'中間最大，兩端趨近0','ta');
- add('B4',fig('Logit的邊際效果因人而異，AME把每個人的邊際效果平均起來報告',o))}
+ let s=0;for(let i=0;i<200;i++)s+=f(rng()*10);o+=hl(p,s/200)+T(p.x(9.8),p.y(.125),'虛線＝AME','','end')+T(p.x(9.8),p.y(.285),'中間最大，兩端趨近0','ta','end');
+ add('B4',fig('Logit的邊際效果因人而異，平均邊際效果（AME，虛線）把每個人的邊際效果平均起來報告',o))}
 }
 
 const ST={
@@ -2133,8 +2157,8 @@ const Q=(k,...qs)=>{QZ[k]=qs};
   {q:'同一個X₀，95%預測區間和平均反應信賴區間哪個較寬？',o:['平均反應較寬','預測區間較寬','一樣寬','看樣本數'],a:1,e:'個別預測要再加上該個案自身誤差的變異σ²，所以永遠比較寬。'})}
 
 /* 13 */
-{const p=P(0,10,0,14);let o=axes(p,'X','Y');o+=pl(p,[[0,2],[10,5]],'ln')+pl(p,[[0,3],[10,13]],'la');[[5,3.5,'ln','3.5'],[5,8,'la','8.0']].forEach(([x,y,c,t])=>o+=dot(p,x,y,c=='la'?'pa':'pt',5)+T(p.x(x)+8,p.y(y)+5,t,c=='la'?'ta':'','start'));
- o+=T(p.x(9.8),p.y(5)+20,'Z＝0：Y＝2＋0.3X','','end')+T(p.x(6.5),p.y(12.5),'Z＝1：Y＝3＋1.0X','ta','end');
+{const p=P(0,10,0,14);let o=axes(p,'X','Y');o+=pl(p,[[0,2],[10,5]],'ln')+pl(p,[[0,3],[10,13]],'la');[[5,3.5,'ln','3.5'],[5,8,'la','8.0']].forEach(([x,y,c,t])=>o+=dot(p,x,y,c=='la'?'pa':'pt',5)+T(p.x(x)-8,p.y(y)-10,t,c=='la'?'ta':'','end'));
+ o+=T(p.x(9.8),p.y(5)+42,'Z＝0：Y＝2＋0.3X','','end')+T(p.x(6.5),p.y(12.5),'Z＝1：Y＝3＋1.0X','ta','end');
  W('13','對數係數換算與交互作用','①log(薪資)＝1.5＋0.08×教育年數。②Y＝2＋0.3X＋1Z＋0.7X·Z，Z是0或1。',
  S(['①近似解讀','係數0.08 ⇒ 多讀一年，薪資約多8%'],
    ['①精確換算（係數大時要用）','e^0.08 − 1 ＝ 1.0833 − 1 ＝ 8.33%'],
@@ -2164,7 +2188,7 @@ Q('A2',
 /* A1 */
 {const p=P(0,3,0,8,{l:50,r:420,t:20,bt:190});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r}" class="ax"/>`;
  o+=bar(p,.8,.6,4,'brm')+T(p.x(.8),p.y(4)-8,'MSE＝4')+T(p.x(.8),p.b.bt+18,'A：不偏','tm');
- o+=bar(p,2.2,.6,1,'brm')+`<rect x="${p.x(1.9)}" y="${p.y(2)}" width="${p.x(.6)-p.x(0)}" height="${p.y(1)-p.y(2)}" class="bra"/>`+T(p.x(2.2),p.y(2)-8,'MSE＝2','ta')+T(p.x(2.2),p.b.bt+18,'B：偏誤1','tm')+T(p.x(2.6),p.y(.5),'變異1','tm','start')+T(p.x(2.6),p.y(1.5),'偏誤²＝1','ta','start');
+ o+=bar(p,2.2,.6,1,'brm')+`<rect x="${p.x(1.9)}" y="${p.y(2)}" width="${p.x(.6)-p.x(0)}" height="${p.y(1)-p.y(2)}" class="bra"/>`+T(p.x(2.2),p.y(2)-8,'MSE＝2','ta')+T(p.x(2.2),p.b.bt+18,'B：偏誤1','tm')+T(p.x(1.85),p.y(.5),'變異1','tm','end')+T(p.x(1.85),p.y(1.5),'偏誤²＝1','ta','end');
  W('A1','MSE比較、MLE、Cramér-Rao下界、貝氏事後平均','估計違約機率p：10家公司中7家違約。',
  S(['MSE比較（兩個估計量）','A：偏誤0、變異4 ⇒ MSE＝4　　B：偏誤1、變異1 ⇒ MSE＝1＋1²＝2，B較好'],
    ['概似函數','L(p) ＝ p⁷(1−p)³'],
@@ -2192,7 +2216,7 @@ Q('A3',
 
 /* 8 */
 {const p=P(0,3,0,4,{l:60,r:420,t:20,bt:190});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r}" class="ax"/>`;
- o+=bar(p,.8,.7,2,'brm')+T(p.x(.8),p.y(2)-8,'真實β₁＝2')+bar(p,2.2,.7,2,'brm')+`<rect x="${p.x(1.85)}" y="${p.y(3.5)}" width="${p.x(.7)-p.x(0)}" height="${p.y(2)-p.y(3.5)}" class="bra"/>`+T(p.x(2.2),p.y(3.5)-8,'漏掉Z：3.5','ta')+T(p.x(2.6),p.y(2.75)+5,'偏誤＝3×0.5','ta','start');
+ o+=bar(p,.8,.7,2,'brm')+T(p.x(.8),p.y(2)-8,'真實β₁＝2')+bar(p,2.2,.7,2,'brm')+`<rect x="${p.x(1.85)}" y="${p.y(3.5)}" width="${p.x(.7)-p.x(0)}" height="${p.y(2)-p.y(3.5)}" class="bra"/>`+T(p.x(2.2),p.y(3.5)-8,'漏掉Z：3.5','ta')+T(p.x(1.8),p.y(2.75)+5,'偏誤1.5','ta','end');
  W('8','遺漏變數偏誤代入數字','真模型：Y＝1＋2X＋3Z＋ε；Z對X迴歸的斜率δ＝0.5（X高的人Z也高）。',
  S(['寫出公式','β̃₁ ＝ β₁ ＋ β₂ × δ'],
    ['代入','β̃₁ ＝ 2 ＋ 3 × 0.5 ＝ 3.5'],
@@ -2205,8 +2229,8 @@ Q('A3',
 
 /* 10 */
 {const p=P(0,5,0,6,{l:50,r:420,t:20,bt:190});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r}" class="ax"/>`;const D=[['甲',1,2,0],['乙',1,5,0],['丙',2,5,1],['丁',2,4,1]];
- D.forEach(([n,y0,y1,d],i)=>{const x=i+1;o+=bar(p,x-.17,.3,y0,'brm')+bar(p,x+.17,.3,y1,'bra')+T(p.x(x),p.b.bt+18,n+(d?'（處理）':''),d?'ta':'tm')});
- o+=T(p.x(.6),p.y(5.6),'灰＝Y(0)　橘＝Y(1)','tm','start');
+ D.forEach(([n,y0,y1,d],i)=>{const x=i+1;o+=bar(p,x-.17,.3,y0,'brm')+bar(p,x+.17,.3,y1,'bra')+T(p.x(x),p.b.bt+18,n+(d?'＊':''),d?'ta':'tm')});
+ o+=T(p.x(.6),p.y(5.6),'灰＝Y(0)　橘＝Y(1)　＊＝處理','tm','start');
  W('10','潛在結果表：拆出ATT和選擇偏誤','四個人的兩個潛在結果都已知（現實中只看得到一個）。丙、丁接受處理，甲、乙沒有。',
  S(['個人效果Y(1)−Y(0)','甲1、乙4、丙3、丁2　⇒　ATE ＝ (1＋4＋3＋2)⁄4 ＝ 2.5'],
    ['實際觀察到的','處理組看到Y(1)：丙5、丁4，平均4.5　　對照組看到Y(0)：甲1、乙1，平均1'],
@@ -2222,14 +2246,14 @@ Q('A3',
   {q:'同上，ATE是？',o:['1.5','2','2.5','4'],a:0,e:'個人效果3、1、2、0，平均1.5。'})}
 
 /* 14 */
-{const p=P(0,4.2,0,25,{l:50,r:420,t:20,bt:190});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r}" class="ax"/>`;[['對照1',10,.25],['對照2',12,1],['對照3',20,4]].forEach(([n,y,w],i)=>{o+=bar(p,i+.8,.55,y,'brm')+T(p.x(i+.8),p.y(y)-8,'Y＝'+y)+T(p.x(i+.8),p.b.bt+18,n+'（w＝'+w+'）','tm')});
+{const p=P(0,4.2,0,25,{l:50,r:420,t:20,bt:190});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r}" class="ax"/>`;[['對照1',10,.25],['對照2',12,1],['對照3',20,4]].forEach(([n,y,w],i)=>{o+=bar(p,i+.8,.55,y,'brm')+T(p.x(i+.8),p.y(y/2)+6,'Y＝'+y)+T(p.x(i+.8),p.b.bt+18,n,'tm')+T(p.x(i+.8),p.b.bt+36,'w＝'+w,'tm')});
  o+=hl(p,14,'ln ld')+hl(p,18,'la ld')+T(p.x(4.15),p.y(14)+16,'簡單平均14','','end')+T(p.x(4.15),p.y(18)-6,'加權平均18','ta','end');
  W('14','逆機率加權（估ATT）','處理組平均結果22。三個對照的傾向分數p和結果Y：(0.2, 10)、(0.5, 12)、(0.8, 20)。',
  S(['對照組權重 w＝p⁄(1−p)','0.2⁄0.8＝0.25、0.5⁄0.5＝1、0.8⁄0.2＝4'],
    ['加權平均','(0.25×10 ＋ 1×12 ＋ 4×20) ⁄ (0.25＋1＋4) ＝ (2.5＋12＋80) ⁄ 5.25 ＝ 18.0'],
    ['未加權的對照組平均','(10＋12＋20) ⁄ 3 ＝ 14'],
    ['ATT估計','加權：22 − 18 ＝ 4　　未加權：22 − 14 ＝ 8']),
- fig('長得最像處理組的對照（p＝0.8）權重最大，把對照組平均拉到18',o,440,225),'未加權時，對照組大多是「不像會被處理」的人，效果被高估一倍。');
+ fig('長得最像處理組的對照（p＝0.8）權重最大，把對照組平均拉到18',o,440,245),'未加權時，對照組大多是「不像會被處理」的人，效果被高估一倍。');
  Q('14',
   {q:'估ATT時，傾向分數0.75的對照組觀察值權重是？',o:['0.25','0.75','1.33','3'],a:3,e:'p⁄(1−p)＝0.75⁄0.25＝3。'},
   {q:'配對後某變數的標準化差異從0.40降到0.05，代表？',o:['平衡變差','達到常用的平衡標準（＜0.1）','樣本流失太多','共同支撐不足'],a:1,e:'通常以絕對值小於0.1為平衡良好。'})}
@@ -2246,8 +2270,8 @@ Q('15',
  {q:'d＝0.5、n＝50時檢定力約42%，研究結果不顯著，最合理的結論是？',o:['證明沒有效果','檢定力不足，無法下結論','效果一定很小','應該改用單尾'],a:1,e:'檢定力只有四成，有效果時也有近六成機率不顯著。'})
 
 /* 16 */
-{const p=P(0,8,2,14);let o=axes(p,'X','Y');[[[1,10],[2,11],[3,12],'甲公司'],[[5,4],[6,5],[7,6],'乙公司']].forEach((g,k)=>{for(let i=0;i<3;i++)o+=dot(p,g[i][0],g[i][1],k?'pt':'pa',5);o+=pl(p,[[g[0][0]-.5,g[0][1]-.5],[g[2][0]+.5,g[2][1]+.5]],'la');o+=T(p.x(g[1][0]),p.y(g[1][1])-16,g[3],k?'':'ta')});
- o+=pl(p,[[.5,12.57],[7.5,4.57]],'ln ld')+T(p.x(7.5),p.y(4.57)+22,'混在一起：斜率−1.14','','end')+T(p.x(.5),p.y(13.6),'各自去平均：斜率＋1','ta','start');
+{const p=P(0,8,2,14);let o=axes(p,'X','Y');[[[1,10],[2,11],[3,12],'甲公司'],[[5,4],[6,5],[7,6],'乙公司']].forEach((g,k)=>{for(let i=0;i<3;i++)o+=dot(p,g[i][0],g[i][1],k?'pt':'pa',5);o+=pl(p,[[g[0][0]-.5,g[0][1]-.5],[g[2][0]+.5,g[2][1]+.5]],'la');o+=T(p.x(g[1][0]),p.y(g[1][1])+(k?30:-16),g[3],k?'':'ta')});
+ o+=pl(p,[[.5,12.57],[7.5,4.57]],'ln ld')+T(p.x(.3),p.y(2.6),'虛線＝混在一起：斜率−1.14','','start')+T(p.x(.5),p.y(13.6),'各自去平均：斜率＋1','ta','start');
  W('16','固定效果：去平均前後斜率翻轉','兩家公司各3年。甲：X＝1、2、3，Y＝10、11、12；乙：X＝5、6、7，Y＝4、5、6。',
  S(['混合迴歸：全體平均','X̄ ＝ 4，Ȳ ＝ 8'],
    ['交叉乘積和','(−3)(2)＋(−2)(3)＋(−1)(4)＋(1)(−4)＋(2)(−3)＋(3)(−2) ＝ −32'],
@@ -2260,7 +2284,7 @@ Q('15',
   {q:'加入公司固定效果後，下列哪個變數的係數估不出來？',o:['研發支出','負債比率','公司總部所在國（從未改變）','年度營收'],a:2,e:'不隨時間改變的變數去平均後全是0，被固定效果吸收。'})}
 
 /* 17 */
-{const p=P(-1.8,1.8,-1,4.6,{l:50,r:420,t:20,bt:200});let o=axes(p,'相對宣告日','%');o+=hl(p,0,'ax');[[-1,.24],[0,2.28],[1,1.58]].forEach(([t,v])=>o+=bar(p,t,.5,v,'brm')+T(p.x(t),p.y(v)-6,v.toFixed(2)));o+=pl(p,[[-1,.24],[0,2.52],[1,4.1]],'la');[[-1,.24],[0,2.52],[1,4.1]].forEach(([t,v])=>o+=dot(p,t,v,'pa',5));o+=T(p.x(1)+10,p.y(4.1)+5,'CAR＝4.10','ta','start');
+{const p=P(-1.8,1.8,-1,4.6,{l:50,r:420,t:20,bt:200});let o=axes(p,'相對宣告日','%');o+=hl(p,0,'ax');[[-1,.24],[0,2.28],[1,1.58]].forEach(([t,v])=>o+=bar(p,t,.5,v,'brm')+T(p.x(t),p.y(0)+20,v.toFixed(2),'tm'));o+=pl(p,[[-1,.24],[0,2.52],[1,4.1]],'la');[[-1,.24],[0,2.52],[1,4.1]].forEach(([t,v])=>o+=dot(p,t,v,'pa',5));o+=T(p.x(1)+10,p.y(4.1)+5,'CAR＝4.10','ta','start');
  W('17','異常報酬與累積異常報酬','市場模型（由估計期估得）：預期報酬＝0.02%＋1.2×市場報酬；估計期異常報酬的標準差1.0%。',
  S(['事件窗資料','第−1、0、＋1日 個股報酬：0.5%、3.5%、1.0%　市場報酬：0.2%、1.0%、−0.5%'],
    ['預期報酬','0.02＋1.2×0.2＝0.26%　0.02＋1.2×1.0＝1.22%　0.02＋1.2×(−0.5)＝−0.58%'],
@@ -2288,7 +2312,7 @@ Q('18',
 
 /* 19 */
 {const p=P(0,4.2,0,1,{l:50,r:200,t:20,bt:180});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r}" class="ax"/>`+T(125,15,'服役比例','tm');o+=bar(p,1,1.2,.15,'brm')+bar(p,3,1.2,.35,'bra')+T(p.x(1),p.y(.15)-6,'0.15')+T(p.x(3),p.y(.35)-6,'0.35','ta')+T(p.x(1),p.b.bt+18,'未中籤','tm')+T(p.x(3),p.b.bt+18,'中籤','tm');
- const q=P(0,4.2,9000,10200,{l:260,r:420,t:20,bt:180});o+=`<path d="M${q.b.l},${q.b.bt}H${q.b.r}" class="ax"/>`+T(340,15,'平均收入','tm')+bar(q,1,1.2,10000,'brm')+bar(q,3,1.2,9600,'bra')+T(q.x(1),q.y(10000)-6,'10,000')+T(q.x(3),q.y(9600)-6,'9,600','ta')+T(q.x(1),q.b.bt+18,'未中籤','tm')+T(q.x(3),q.b.bt+18,'中籤','tm');
+ const q=P(0,4.2,0,1200,{l:260,r:420,t:20,bt:180});o+=`<path d="M${q.b.l},${q.b.bt}H${q.b.r}" class="ax"/>`+T(340,15,'平均收入','tm')+bar(q,1,1.2,1000,'brm')+bar(q,3,1.2,600,'bra')+T(q.x(1),q.y(1000)-6,'10,000')+T(q.x(3),q.y(600)-6,'9,600','ta')+T(q.x(1),q.b.bt+18,'未中籤','tm')+T(q.x(3),q.b.bt+18,'中籤','tm');
  W('19','Wald估計：用兩組平均數手算IV','徵兵抽籤：中籤組服役比例0.35、平均收入9,600；未中籤組0.15、10,000。第一階段係數0.2，標準誤0.04。',
  S(['第一階段（Z對X）','0.35 − 0.15 ＝ 0.20'],
    ['縮減式（Z對Y）','9,600 − 10,000 ＝ −400'],
@@ -2332,14 +2356,14 @@ W('22','合成控制：權重與效果','合成組由A地區（權重0.6）和B�
 Q('22',{q:'合成權重0.7、0.3，兩個捐贈地區的值是10和20，實際值11，效果是？',o:['−2','−4','1','2'],a:0,e:'合成＝0.7×10＋0.3×20＝13，效果11−13＝−2。'})
 
 /* B1 */
-{const p=P(0,6,-.5,1.4);let o=axes(p,'月份','當月係數γ̂');const c=[.8,-.2,1.1,.4,.6];c.forEach((v,i)=>o+=bar(p,i+1,.6,v,'brm')+T(p.x(i+1),p.y(Math.max(v,0))-6,v));o+=hl(p,0,'ax')+hl(p,.54,'la')+T(p.x(5.9),p.y(.54)-8,'平均0.54','ta','end');
+{const p=P(0,6,-.5,1.4);let o=axes(p,'月份','當月係數γ̂');const c=[.8,-.2,1.1,.4,.6];c.forEach((v,i)=>o+=bar(p,i+1,.6,v,'brm')+T(p.x(i+1),p.y(Math.max(v,0))-6,v));o+=hl(p,0,'ax')+hl(p,.54,'la')+T(p.x(5.98),p.y(.54)-6,'0.54','ta','end');
  W('B1','Fama-MacBeth標準誤','5個月的橫斷面迴歸，某特徵的係數依序為0.8、−0.2、1.1、0.4、0.6。',
  S(['平均（FM估計值）','(0.8−0.2＋1.1＋0.4＋0.6) ⁄ 5 ＝ 0.54'],
    ['離差平方和','0.26²＋(−0.74)²＋0.56²＋(−0.14)²＋0.06² ＝ 0.952'],
    ['標準差','√(0.952 ⁄ 4) ＝ 0.488'],
    ['標準誤','0.488 ⁄ √5 ＝ 0.218'],
    ['t值','0.54 ⁄ 0.218 ＝ 2.48']),
- fig('每月一個係數，平均就是FM估計值',o),'實務上通常有數百個月，標準誤會小很多；係數若有自我相關，還要再用Newey-West調整。');
+ fig('每月一個係數，橘線是平均0.54，就是FM估計值',o),'實務上通常有數百個月，標準誤會小很多；係數若有自我相關，還要再用Newey-West調整。');
  Q('B1',{q:'4期係數0.2、0.6、0.4、0.8，FM的t值約？',o:['1.29','2.5','3.87','5'],a:2,e:'平均0.5；離差平方和0.2，除以3得0.0667，標準差0.258；SE＝0.258⁄2＝0.129；t＝0.5⁄0.129≈3.87。'})}
 
 /* B2 */
@@ -2368,7 +2392,7 @@ Q('B3',
  {q:'Logit QRE中λ＝2、A比B多1的報酬，選A的機率約？',o:['50%','73%','88%','100%'],a:2,e:'1⁄(1＋e^−2)＝1⁄1.135≈0.88。'})
 
 /* B4 */
-{const p=P(0,10,0,1);let o=axes(p,'X','P(y＝1)');o+=pl(p,rg(0,10,80).map(x=>[x,1/(1+Math.exp(-(x-5)*1.1))]),'la');[[5,.5,'P＝0.5，邊際效果0.275'],[8,.964,'P＝0.964，邊際效果0.038']].forEach(([x,y,t],i)=>{o+=dot(p,x,y,'pa',5)+T(p.x(x)+(i?-8:10),p.y(y)+(i?22:5),t,'',i?'end':'start')});
+{const p=P(0,10,0,1);let o=axes(p,'X','P(y＝1)');o+=pl(p,rg(0,10,80).map(x=>[x,1/(1+Math.exp(-(x-5)*1.1))]),'la');[[5,.5,'P＝0.5，邊際效果0.275'],[8,.964,'P＝0.964，邊際效果0.038']].forEach(([x,y,t],i)=>{o+=dot(p,x,y,'pa',5)+(i?T(p.x(.3),p.y(.9),'右上點：'+t,'','start'):T(p.x(x)+10,p.y(y)+5,t,'','start'))});
  W('B4','Logit的勝算比與邊際效果','P(y＝1) ＝ 1 ⁄ (1＋e^−z)，z ＝ −5.5 ＋ 1.1X。',
  S(['勝算比','e^1.1 ＝ 3.00：X多1，勝算變3倍'],
    ['X＝5時','z ＝ 0 ⇒ P ＝ 0.5　　邊際效果 ＝ 1.1×0.5×0.5 ＝ 0.275'],
@@ -2513,15 +2537,16 @@ function renderQ(){const box=$('#qz');if(!box)return;const k=C[cur].n,L=QZ[k],su
 function marks(){qscore();let n=0;C.forEach((c,i)=>{const d=!!S.done[slug(i)];if(d)n++;$('#t'+i).classList.toggle('ok',d)});$('#cnt').textContent=n}
 function fillMine(){const k=slug(cur),d=$('#done'),t=$('#note');if(!d)return;d.checked=!!S.done[k];if(document.activeElement!==t)t.value=typeof S.notes[k]==='string'?S.notes[k]:''}
 async function flush(){
-  if(!ref||saving||!dirty)return;saving=true;dirty=false;setSt(lab+'：儲存中…');
-  try{await ref.set(JSON.parse(JSON.stringify(S)));const d=new Date();setSt(lab+'：已儲存（'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'）')}
+  if(!ref||saving||!dirty)return;saving=true;dirty=false;const q=!loud;loud=false;if(!q)setSt(lab+'：儲存中…');
+  try{await ref.set(JSON.parse(JSON.stringify(S)));const d=new Date();if(!q)setSt(lab+'：已儲存（'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'）')}
   catch(e){const c=e&&e.code;
     if(c==='unavailable'||c==='resource_exhausted'){dirty=true;setSt(lab+'：連線不穩，稍後重試…');saving=false;setTimeout(flush,2000+Math.random()*1500);return}
     if(c==='quota_exceeded')setSt(lab+'：空間已滿，請縮短部分筆記');
     else{setSt(lab+'：無法寫入，這次的變更不會保存');ref=null}}
   saving=false;if(dirty)flush();
 }
-function save(ms){dirty=true;if(!ref)return;setSt(lab+'：有未儲存的變更…');clearTimeout(timer);timer=setTimeout(flush,ms)}
+let loud=false;
+function save(ms,quiet){dirty=true;if(!ref)return;if(!quiet){loud=true;setSt(lab+'：有未儲存的變更…')}clearTimeout(timer);timer=setTimeout(flush,ms)}
 const slug=i=>C[i].n==='總'?'summary':C[i].n==='路'?'route':C[i].n==='拆'?'papers':C[i].n==='練'?'math':'ch'+C[i].n;
 let cur=0;
 function show(i,scroll){
@@ -2532,6 +2557,8 @@ function show(i,scroll){
 ${F[c.n]?'<section class="c"><span class="tag">圖解</span>'+F[c.n].join('')+'</section>':''}${ST[c.n]?'<section class="c"><span class="tag">例子故事</span><h2>原書例子完整版</h2><p class="tm2">用自己的話重述原書例子；引用的真實研究依研究本身的事實撰寫。點開看完整故事。</p>'+ST[c.n].map(([t,b])=>'<details class="sty"><summary>'+t+'</summary>'+b+'</details>').join('')+'</section>':''}${WK[c.n]?'<section class="c"><span class="tag">算算看</span><h2>帶入數字一步步算</h2>'+WK[c.n].join('')+'</section>':''}${QZ[c.n]?'<section class="c"><span class="tag">模擬試題</span><h2>'+(c.n==='練'?'數學練習（'+QZ['練'].length+'題）':'計算練習')+'</h2><p class="tm2">先選好答案，按「提交答案」後才會顯示對錯與詳解。作答紀錄會自動儲存。</p><div id="qz"></div><div class="qbar"><p class="qst" id="qst" aria-live="polite"></p><button class="addp" id="qsb">提交答案</button><button class="rst" id="qzr">清除本章作答，重新作答</button></div></section>':''}${LB[c.n]?'<section class="c"><span class="tag">動手寫Code</span><h2>'+LB[c.n].t+'</h2><p>'+LB[c.n].i+'</p><p class="tm2">需要：pip install numpy pandas statsmodels linearmodels scipy</p><div class="cw"><button class="cp" data-cp="'+c.n+'">複製程式碼</button><pre><code>'+esc(LB[c.n].c)+'</code></pre></div><p class="tm2">我實際跑出來的結果：</p><pre class="out">'+esc(LB[c.n].o)+'</pre><div class="note"><b>看什麼：</b>'+LB[c.n].r+'</div><p class="tm2">試著改參數再跑：例如把混淆的強度、樣本數或頻寬改大改小，看結果怎麼變。</p></section>':''}${c.n==='拆'?'<section class="c"><span class="tag">我的偏誤—解法對照表</span><h2>記錄你讀過的論文</h2><form id="pf" class="pf">'+PF.map(([k,l,ph])=>'<label>'+l+'<textarea name="'+k+'" rows="2" placeholder="'+ph+'"></textarea></label>').join('')+'<button class="addp" type="submit">加入對照表</button></form><div id="pl"></div></section>':''}
 <section class="c"><span class="tag">補充基礎</span><h2>${c.n==='總'?'對照表':c.n==='路'?'教材對照與串接方法':c.n==='拆'?'複製論文與閱讀順序':c.n==='練'?'對應章節':'延伸與先備知識'}</h2>${c.plus}</section>
 <section class="c"><span class="tag">讀論文時</span><div class="note">${c.paper}</div></section>${qs}<section class="c"><span class="tag">我的進度</span><h2>筆記與完成狀態</h2><label class="chk"><input type="checkbox" id="done">這章讀完了</label><textarea id="note" placeholder="寫下這章的重點、疑問或想套用的論文……（自動存到雲端）" aria-label="本章筆記"></textarea></section>`;
+  {const jl=[];main.querySelectorAll('section.c').forEach((sec,i)=>{const tag=sec.querySelector('.tag');if(!tag)return;const t=tag.textContent,old=sec.querySelector(':scope>h2'),nh=document.createElement('h2');nh.textContent=t;if(old){const s=document.createElement('span');s.className='h2s';s.textContent=old.textContent;nh.append(s);old.remove()}tag.replaceWith(nh);sec.id='sec'+i;jl.push([i,t])});
+   const nav=document.createElement('nav');nav.className='jump';nav.setAttribute('aria-label','本章區塊');jl.forEach(([i,t])=>{const b=document.createElement('button');b.type='button';b.dataset.jump='sec'+i;b.textContent=t;nav.append(b)});main.prepend(nav)}
   fillMine();renderQ();renderP();
   document.querySelectorAll('.tk').forEach((b,j)=>b.setAttribute('aria-current',j===cur?'true':'false'));
   const b=$('#t'+cur);b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
@@ -2540,7 +2567,7 @@ ${F[c.n]?'<section class="c"><span class="tag">圖解</span>'+F[c.n].join('')+'<
   $('#next').textContent=cur<C.length-1?C[cur+1].t+' →':'下一章 →';
   if(location.hash!=='#'+slug(cur))history.replaceState(null,'','#'+slug(cur));
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
-  if(S.last!==slug(cur)){S.last=slug(cur);if(ref)save(2500)}
+  if(S.last!==slug(cur)){S.last=slug(cur);if(ref)save(2500,true)}
 }
 const hadHash=!!location.hash;
 function fromHash(){const h=location.hash.slice(1);const i=C.findIndex((c,j)=>slug(j)===h);show(i<0?0:i,false)}
@@ -2549,7 +2576,7 @@ $('#prev').onclick=()=>show(cur-1,true);$('#next').onclick=()=>show(cur+1,true);
 document.addEventListener('keydown',e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')show(cur-1,true);if(e.key==='ArrowRight')show(cur+1,true)});
 window.addEventListener('hashchange',fromHash);
 main.addEventListener('submit',e=>{if(e.target.id==='pf'){e.preventDefault();const fd=new FormData(e.target),p={};PF.forEach(([k])=>{const v=String(fd.get(k)||'').trim();if(v)p[k]=v.slice(0,2000)});if(!p.title){e.target.querySelector('[name=title]').focus();return}if(!Array.isArray(S.papers))S.papers=[];S.papers.push(p);e.target.reset();renderP();save(300)}});
-main.addEventListener('click',e=>{const cp=e.target.closest('.cp');if(cp){try{navigator.clipboard.writeText(LB[cp.dataset.cp].c).then(()=>{cp.textContent='已複製'},()=>{cp.textContent='請手動選取複製'})}catch(_){cp.textContent='請手動選取複製'}return}const dl=e.target.closest('[data-del]');if(dl){S.papers.splice(+dl.dataset.del,1);renderP();save(300);return}const b=e.target.closest('.op');if(b&&!b.disabled){const id=b.dataset.q,j=+b.dataset.j;if(S.pick[id]===j)delete S.pick[id];else S.pick[id]=j;renderQ();save(800);return}if(e.target.id==='qsb'){S.qsub[C[cur].n]=true;renderQ();save(300);$('#qz').scrollIntoView({block:'start',behavior:'smooth'});return}if(e.target.id==='qzr'){const k=C[cur].n;for(const id in S.pick)if(id.startsWith(k+'-'))delete S.pick[id];delete S.qsub[k];renderQ();save(300);return}});
+main.addEventListener('click',e=>{const jb=e.target.closest('[data-jump]');if(jb){const t=document.getElementById(jb.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}const cp=e.target.closest('.cp');if(cp){try{navigator.clipboard.writeText(LB[cp.dataset.cp].c).then(()=>{cp.textContent='已複製'},()=>{cp.textContent='請手動選取複製'})}catch(_){cp.textContent='請手動選取複製'}return}const dl=e.target.closest('[data-del]');if(dl){S.papers.splice(+dl.dataset.del,1);renderP();save(300);return}const b=e.target.closest('.op');if(b&&!b.disabled){const id=b.dataset.q,j=+b.dataset.j;if(S.pick[id]===j)delete S.pick[id];else S.pick[id]=j;renderQ();save(800);return}if(e.target.id==='qsb'){S.qsub[C[cur].n]=true;renderQ();save(300);$('#qz').scrollIntoView({block:'start',behavior:'smooth'});return}if(e.target.id==='qzr'){const k=C[cur].n;for(const id in S.pick)if(id.startsWith(k+'-'))delete S.pick[id];delete S.qsub[k];renderQ();save(300);return}});
 main.addEventListener('change',e=>{if(e.target.id==='done'){const k=slug(cur);if(e.target.checked)S.done[k]=true;else delete S.done[k];marks();save(300)}});
 main.addEventListener('input',e=>{if(e.target.id==='note'){const k=slug(cur),v=e.target.value;if(v)S.notes[k]=v;else delete S.notes[k];save(1200)}});
 function useLocal(){
