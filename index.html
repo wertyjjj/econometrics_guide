@@ -40,7 +40,8 @@ h2{font-size:21px;line-height:1.3;margin:0 0 12px}
 h3{font-size:17px;margin:22px 0 6px}
 .tag{display:inline-block;font-size:13px;font-weight:500;padding:1px 10px;border-radius:99px;background:var(--accsoft);color:var(--acc);margin-bottom:8px}
 ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
-.eq{background:var(--eq);border-radius:10px;padding:12px 16px;margin:10px 0;font-family:Geist,"Noto Sans TC",serif;font-size:16.5px;overflow-x:auto;white-space:nowrap}
+.eq{background:var(--eq);border-radius:10px;padding:12px 16px;margin:10px 0;font-family:Geist,"Noto Sans TC",serif;font-size:16.5px;overflow-x:auto;white-space:normal;overflow-wrap:anywhere}
+.ht{position:relative}.ht::after{content:attr(data-m);position:absolute;left:50%;top:var(--mt,-.18em);transform:translateX(-50%);line-height:1;pointer-events:none}.ht.lo{--mt:.02em}.ht[data-m="¯"]{--mt:-.06em}.ht.lo[data-m="¯"]{--mt:.12em}.hc{font-size:0}
 .note{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:12px 0;color:var(--ink)}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
@@ -71,7 +72,7 @@ textarea:focus-visible,.chk input:focus-visible{outline:2px solid var(--acc);out
 .e{stroke:var(--mute);stroke-width:1.8;fill:none;marker-end:url(#am)}.ea{stroke:var(--acc);stroke-width:2.2;marker-end:url(#aa)}.mk{fill:var(--mute)}.mka{fill:var(--acc)}.xx{stroke:var(--acc);stroke-width:3}
 .tm2{color:var(--mute);font-size:14px;margin:0 0 6px}.sty summary{padding:4px 0}.sty[open]{background:var(--eq)}.sty p,.sty ul{margin:8px 0}
 .calc{padding-left:1.4em;margin:10px 0}.calc li{margin:10px 0}.calc .eq{margin:6px 0 0;font-size:15.5px;white-space:normal}
-.qi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.qi p.qq{margin:0 0 8px;font-weight:500}
+.qf{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}.qf button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:none;color:inherit;font:inherit;font-size:14.5px;cursor:pointer}.qf button[aria-pressed=true]{background:var(--ink,#141414);color:var(--bg,#fff);border-color:transparent}.qi{scroll-margin-top:72px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}.qi p.qq{margin:0 0 8px;font-weight:500}
 .op{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px Geist,"Noto Sans TC",sans-serif;cursor:pointer}
 .op:hover{border-color:var(--acc)}.op:focus-visible{outline:2px solid var(--acc)}.op.ok{border-color:#2e9b5f;background:light-dark(#e8f6ee,#15301f)}.op.no{border-color:var(--acc);background:var(--accsoft)}
 .qe{margin:8px 0 0;font-size:15px}.qe b{color:var(--acc)}.qe b.g{color:#2e9b5f}
@@ -109,8 +110,12 @@ section.c{scroll-margin-top:96px}
 footer{color:var(--mute);font-size:13px;padding:0 0 40px}
 a{color:var(--acc)}
 @media(prefers-reduced-motion:no-preference){section.c{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
-@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}}
+.sym th,.sym td{white-space:nowrap}.sym td:first-child{white-space:normal}
+@media(max-width:600px){table{font-size:13.5px}.sym{font-size:12.5px}.sym th,.sym td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}}
 </style>
+<script>(()=>{const re=/([^\s])([\u0302\u0303\u0304])/g,MK={'\u0302':'\u02C6','\u0303':'\u02DC','\u0304':'\u00AF'};function fix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode())if(/[\u0302\u0303\u0304]/.test(n.nodeValue)&&!n.parentElement.closest('svg,pre,code,textarea,script,style,.ht'))L.push(n);
+for(const t of L){const f=document.createDocumentFragment();let last=0,m;re.lastIndex=0;const s=t.nodeValue;while(m=re.exec(s)){if(m.index>last)f.append(s.slice(last,m.index));const sp=document.createElement('span');sp.className='ht'+(/[acegmnopqrsuvwxyzαγεικμνοπρστυχω]/.test(m[1])?' lo':'');sp.dataset.m=MK[m[2]];sp.textContent=m[1];const c=document.createElement('span');c.className='hc';c.textContent=m[2];sp.append(c);f.append(sp);last=re.lastIndex}if(last<s.length)f.append(s.slice(last));t.replaceWith(f)}}
+const go=()=>{const m=document.querySelector('main');if(m)fix(m)};new MutationObserver(go).observe(document,{childList:true,subtree:true});addEventListener('DOMContentLoaded',go)})()</script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -120,7 +125,7 @@ a{color:var(--acc)}
 <h1>計量經濟學逐章複習</h1>
 <p class="st" role="status" aria-live="polite"><span id="st">雲端儲存：連線中…</span><span>已讀完 <b id="cnt">0</b>／<span id="tot"></span>章</span></p>
 <div class="readout" id="ro"></div>
-<div class="parts" aria-label="學習階段"><span><b>路</b>　導覽</span><span><b>①</b>　基礎</span><span><b>②</b>　因果思維</span><span><b>③</b>　核心工具</span><span><b>④</b>　財務與論文</span><span><b>⑤</b>　依題目</span><span><b>⑥</b>　結構估計</span><span><b>練</b>　數學練習</span></div>
+<div class="parts" aria-label="學習階段"><span><b>路</b>　導覽</span><span><b>①</b>　基礎</span><span><b>②</b>　因果思維</span><span><b>③</b>　核心工具</span><span><b>④</b>　財務與論文</span><span><b>⑤</b>　依題目</span><span><b>⑥</b>　結構估計</span><span><b>⑦</b>　古典推導</span><span><b>練</b>　數學練習</span></div>
 </header>
 </div>
 <div class="scale">
@@ -1541,7 +1546,7 @@ q:[['Logit係數β＝0.4，勝算比是多少？','e<sup>0.4</sup>≈1.49，X多
 {n:'C1',t:'多元迴歸的推導與推論',e:'Multiple Regression: Matrix Form and Inference',core:`
 <p>C1–C7整理自同學提供的計量課堂筆記，推導和例子都用自己的話與自己的數字重寫，補上筆記裡標記「要再加」的部分，也標出幾個容易誤會的地方。這一系列偏重推導和古典診斷，適合準備課堂考試，或讀論文時想弄懂某個公式從哪裡來。</p>
 <h3>先對齊符號</h3>
-<table class="stack"><thead><tr><th>意思</th><th>C系列</th><th>課堂筆記</th><th>本站A4</th></tr></thead><tbody>
+<table class="sym"><thead><tr><th>意思</th><th>C系列</th><th>課堂筆記</th><th>本站A4</th></tr></thead><tbody>
 <tr><td>總變異 Σ(Y<sub>i</sub>−Ȳ)²</td><td>TSS</td><td>SSTO</td><td>SST</td></tr>
 <tr><td>迴歸解釋的變異 Σ(Ŷ<sub>i</sub>−Ȳ)²</td><td>ESS</td><td>SSR</td><td>SSE</td></tr>
 <tr><td>殘差平方和 Σû<sub>i</sub>²</td><td>RSS</td><td>SSE</td><td>SSR</td></tr>
@@ -1980,7 +1985,7 @@ const rg=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
 const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),q=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q};
 const npdf=(x,m,s)=>Math.exp(-(((x-m)/s)**2)/2)/(s*2.5066);
 
-F['路']=[fig('學習路線：橘色是最需要的必備階段，虛線是依題目才補',dag({a:[80,60,'① 基礎'],b:[220,60,'② 因果思維'],c:[360,60,'③ 核心工具','h'],d:[360,170,'④ 財務','h'],e:[220,170,'⑤ 依題目','u'],f:[80,170,'⑥ 結構估計','u']},[['a','b'],['b','c','a'],['c','d','a'],['d','e','u'],['e','f','u']])+T(360,105,'DID・IV・RDD・FE','tm')+T(80,215,'MLE・GMM','tm'),440,240)];
+F['路']=[fig('學習路線：橘色是最需要的必備階段，虛線是依題目才補；⑦古典推導是選讀，準備課堂考試或想看公式由來時再看',dag({a:[80,60,'① 基礎'],b:[220,60,'② 因果思維'],c:[360,60,'③ 核心工具','h'],d:[360,170,'④ 財務','h'],e:[220,170,'⑤ 依題目','u'],f:[80,170,'⑥ 結構估計','u'],g:[220,255,'⑦ 古典推導（選讀）','u']},[['a','b'],['b','c','a'],['c','d','a'],['d','e','u'],['e','f','u']])+T(360,105,'DID・IV・RDD・FE','tm')+T(80,215,'MLE・GMM','tm')+T(220,298,'矩陣推導・F檢定・診斷','tm'),440,320)];
 
 {const p=P(0,10,0,8);let o=axes(p,'時間','車流量（塞車程度）');
  o+=`<rect x="${p.x(5)}" y="${p.y(7.5)}" width="${p.x(10)-p.x(5)}" height="${p.y(0)-p.y(7.5)}" class="sg"/>`;
@@ -2079,7 +2084,7 @@ F['19']=[fig('工具變數：Z推動X（相關性），且只透過X影響Y（�
  F['22']=[fig('合成控制法：處理前合成組要貼合實際走勢，處理後的差距才是效果',o)]}
 
 {let o='';[[120,'不偏但變異大',0,0,22],[330,'有偏誤但變異小',14,-10,6]].forEach(([cx,l,bx,by,s])=>{[60,40,20].forEach(r=>o+=`<circle cx="${cx}" cy="110" r="${r}" class="ring"/>`);o+=`<circle cx="${cx}" cy="110" r="4" class="pt"/>`;for(let i=0;i<14;i++)o+=`<circle cx="${(cx+bx+nrm()*s).toFixed(1)}" cy="${(110+by+nrm()*s).toFixed(1)}" r="4" class="pa"/>`;o+=T(cx,200,l)});
- o+=T(225,230,'圓心＝真實參數θ，橘點＝不同樣本的估計值θ̂','tm');F['A1']=[fig('MSE＝變異＋偏誤²：右邊雖然有偏誤，均方誤差可能反而較小',o,450,245)]}
+ o+=T(225,230,'圓心＝真實參數θ，橘點＝不同樣本的估計值','tm');F['A1']=[fig('MSE＝變異＋偏誤²：右邊雖然有偏誤，均方誤差可能反而較小',o,450,245)]}
 
 {const p=P(-3,5.5,0,.45);let o=axes(p,'檢定統計量','密度');const c=1.645,xs=rg(-3,5.5,140);
  o+=`<path d="M${p.x(c)},${p.y(0)}${xs.filter(x=>x>=c).map(x=>`L${p.x(x).toFixed(1)},${p.y(npdf(x,0,1)).toFixed(1)}`).join('')}L${p.x(5.5)},${p.y(0)}Z" class="sh"/>`;
@@ -2289,7 +2294,7 @@ add('12',fig('每種工具都對應一張「樣板圖」：把你的因果圖對
  add('A3',fig('檢定力函數π(θ)：真實參數離H₀越遠、樣本越大，越容易正確拒絕（示意）',o))}
 
 /* B1 */
-{const p=P(0,61,-3,4);let o=axes(p,'每個月的橫斷面迴歸（共60期）','當期係數γ̂');for(let t=1;t<=60;t++){const v=.5+nrm()*1.2;o+=bar(p,t,.7,v,v>0?'brm':'brm')}o+=hl(p,.5,'la')+hl(p,0,'ax')+T(p.x(60),p.y(-2.6),'橘線＝平均＝FM估計值','ta','end')+T(p.x(1),p.y(3.6),'標準誤＝這些係數的標準差÷√60','tm','start');
+{const p=P(0,61,-3,4);let o=axes(p,'每個月的橫斷面迴歸（共60期）','當期係數估計值');for(let t=1;t<=60;t++){const v=.5+nrm()*1.2;o+=bar(p,t,.7,v,v>0?'brm':'brm')}o+=hl(p,.5,'la')+hl(p,0,'ax')+T(p.x(60),p.y(-2.6),'橘線＝平均＝FM估計值','ta','end')+T(p.x(1),p.y(3.6),'標準誤＝這些係數的標準差÷√60','tm','start');
  add('B1',fig('Fama-MacBeth第二步：把每期的係數當成一串資料，看平均是否顯著不為0（示意）',o))}
 
 /* B2 */
@@ -2920,7 +2925,7 @@ W('22','合成控制：權重與效果','合成組由A地區（權重0.6）和B�
 Q('22',{q:'合成權重0.7、0.3，兩個捐贈地區的值是10和20，實際值11，效果是？',o:['−2','−4','1','2'],a:0,e:'合成＝0.7×10＋0.3×20＝13，效果11−13＝−2。'})
 
 /* B1 */
-{const p=P(0,6,-.5,1.4);let o=axes(p,'月份','當月係數γ̂');const c=[.8,-.2,1.1,.4,.6];c.forEach((v,i)=>o+=bar(p,i+1,.6,v,'brm')+T(p.x(i+1),p.y(Math.max(v,0))-6,v));o+=hl(p,0,'ax')+hl(p,.54,'la')+T(p.x(5.98),p.y(.54)-6,'0.54','ta','end');
+{const p=P(0,6,-.5,1.4);let o=axes(p,'月份','當月係數估計值');const c=[.8,-.2,1.1,.4,.6];c.forEach((v,i)=>o+=bar(p,i+1,.6,v,'brm')+T(p.x(i+1),p.y(Math.max(v,0))-6,v));o+=hl(p,0,'ax')+hl(p,.54,'la')+T(p.x(5.98),p.y(.54)-6,'0.54','ta','end');
  W('B1','Fama-MacBeth標準誤','5個月的橫斷面迴歸，某特徵的係數依序為0.8、−0.2、1.1、0.4、0.6。',
  S(['平均（FM估計值）','(0.8−0.2＋1.1＋0.4＋0.6) ⁄ 5 ＝ 0.54'],
    ['離差平方和','0.26²＋(−0.74)²＋0.56²＋(−0.14)²＋0.06² ＝ 0.952'],
@@ -3281,9 +3286,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const PF=[['title','論文（作者、年份、期刊）','例如：Kessler & Roth (2014)'],['xy','X → Y','想證明的因果關係'],['bias','偏誤來源','遺漏變數？反向因果？衡量誤差？'],['shock','外生衝擊／識別策略','法規、抽籤、門檻、地理…'],['method','方法與關鍵假設','DID＋平行趨勢、IV＋排除限制…'],['robust','穩健性檢定','安慰劑、換樣本、事前趨勢…'],['doubt','我的疑問','作者沒擋住的替代解釋']];
 function renderP(){const box=$('#pl');if(!box)return;const L=Array.isArray(S.papers)?S.papers:[];box.innerHTML=L.length?L.map((p,i)=>'<details class="sty"><summary>'+esc(p.title||'（未命名）')+'</summary>'+PF.slice(1).map(([k,l])=>p[k]?'<p><b>'+l+'：</b>'+esc(p[k])+'</p>':'').join('')+'<button class="rst" data-del="'+i+'">刪除這篇</button></details>').join(''):'<p class="tm2">還沒有記錄。讀完一篇論文就填一列。</p>'}
 function qscore(){}
+const QG=[['加總與代數','加總 代數 等比級數 不等式'],['微分與最適化','微分 最適化 連鎖律 乘積律 偏微分 二階條件 泰勒展開 限制式最適化 限制下最適化 Delta法 彈性 邊際效果 MLE'],['對數與指數','對數 指數 複利 報酬'],['積分','積分'],['矩陣','矩陣 向量 矩陣微分'],['機率與分配','期望值 變異數 機率 貝氏 分配 共變數 投資組合 標準化 條件機率 相關係數 相關'],['工具變數','IV條件 IV偏誤 Wald LATE 安慰劑 過度識別']];let qf='';
+const qgOf=q=>{const m=/^【([^】]+)】/.exec(q);if(!m)return'';const g=QG.find(([,s])=>s.split(' ').includes(m[1]));return g?g[0]:''};
+function qfilter(){document.querySelectorAll('#qz .qi').forEach(d=>d.hidden=!!qf&&d.dataset.g!==qf);document.querySelectorAll('.qf button[data-qf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.qf===qf))}
+document.addEventListener('click',e=>{const b=e.target.closest('.qf button');if(!b)return;if(b.dataset.qf!==undefined){qf=b.dataset.qf;qfilter()}else{const L=QZ['練'],i=L.findIndex((q,i)=>S.pick['練-'+i]===undefined&&(!qf||qgOf(q.q)===qf));const el=i<0?null:document.getElementById('qi'+i);if(el){el.scrollIntoView({block:'start'});el.querySelector('button.op')?.focus({preventScroll:true})}else b.textContent='這一類都作答了'}});
 function renderQ(){const box=$('#qz');if(!box)return;const k=C[cur].n,L=QZ[k],sub=!!S.qsub[k];let ans=0,ok=0;
  box.innerHTML=L.map((q,i)=>{const id=k+'-'+i,pk=S.pick[id];if(pk!==undefined)ans++;if(sub&&pk===q.a)ok++;
-  return '<div class="qi"><p class="qq">'+(i+1)+'. '+q.q+'</p>'+q.o.map((o,j)=>'<button class="op'+(sub?(j===q.a?' ok':j===pk?' no':''):(j===pk?' sel':''))+'"'+(sub?' disabled':'')+' data-q="'+id+'" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+(sub?'<p class="qe">'+(pk===undefined?'<b>未作答：正解是'+String.fromCharCode(65+q.a)+'。</b>':pk===q.a?'<b class="g">答對了。</b>':'<b>答錯：正解是'+String.fromCharCode(65+q.a)+'。</b>')+q.e+'</p>':'')+'</div>'}).join('');
+  return '<div class="qi" id="qi'+i+'" data-g="'+(k==='練'?qgOf(q.q):'')+'"><p class="qq">'+(i+1)+'. '+q.q+'</p>'+q.o.map((o,j)=>'<button class="op'+(sub?(j===q.a?' ok':j===pk?' no':''):(j===pk?' sel':''))+'"'+(sub?' disabled':'')+' data-q="'+id+'" data-j="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</button>').join('')+(sub?'<p class="qe">'+(pk===undefined?'<b>未作答：正解是'+String.fromCharCode(65+q.a)+'。</b>':pk===q.a?'<b class="g">答對了。</b>':'<b>答錯：正解是'+String.fromCharCode(65+q.a)+'。</b>')+q.e+'</p>':'')+'</div>'}).join('');
+ if(k==='練'){const cnt=g=>L.filter(q=>qgOf(q.q)===g).length;box.insertAdjacentHTML('afterbegin','<div class="qf" role="group" aria-label="依類別篩選"><button data-qf="">全部（'+L.length+'）</button>'+QG.map(([g])=>'<button data-qf="'+g+'">'+g+'（'+cnt(g)+'）</button>').join('')+'</div><div class="qf"><button class="qn">跳到第一題未作答</button></div>');qfilter()}
  const st=$('#qst');if(st)st.textContent=sub?'已提交：答對 '+ok+'／'+L.length+' 題（已作答 '+ans+'／'+L.length+'）':'已作答 '+ans+'／'+L.length+' 題'+(ans<L.length?'，未作答的題目提交後算錯':'');
  const sb=$('#qsb');if(sb){sb.disabled=sub||ans===0;sb.textContent=sub?'已提交':'提交答案'}}
 function marks(){qscore();let n=0;C.forEach((c,i)=>{const d=!!S.done[slug(i)];if(d)n++;$('#t'+i).classList.toggle('ok',d)});$('#cnt').textContent=n}
