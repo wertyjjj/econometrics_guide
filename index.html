@@ -129,7 +129,7 @@ a{color:var(--acc)}
 <div class="wrap">
 <main id="main"></main>
 <div class="nav"><button id="prev">← 上一章</button><button id="next">下一章 →</button></div>
-<footer><p>原書網路版免費閱讀：<a href="https://theeffectbook.net/">theeffectbook.net</a>。本頁的「原書重點」依原書各章小節編號整理（中文改寫摘要，例子沿用原書），「補充基礎」與「讀論文時」是額外加的內容，附錄B1–B4（Fama-MacBeth、多重檢定、GMM與結構估計、logit/probit）為配合學習目標另外補充的標準內容。各章「圖解」為依概念自行繪製的示意圖，非原書圖片；「例子故事」以自己的話重述原書例子，非原文翻譯。附錄A1–A4依張翔、李昱《數理統計與計量經濟演義（上冊）》公開目錄的第1–4章主題撰寫，內容為一般數理統計教材的標準觀念，不是該書內文摘要。方向鍵←→也可以換章。每章底部的完成狀態與筆記會自動儲存：在Claude裡開啟時存到你的Claude雲端空間（僅你本人可見、跨裝置同步）；在其他網站開啟時存在該瀏覽器本機。</p></footer>
+<footer><p>原書網路版免費閱讀：<a href="https://theeffectbook.net/">theeffectbook.net</a>。本頁的「原書重點」依原書各章小節編號整理（中文改寫摘要，例子沿用原書），「補充基礎」與「讀論文時」是額外加的內容，附錄B1–B4（Fama-MacBeth、多重檢定、GMM與結構估計、logit/probit）為配合學習目標另外補充的標準內容。各章「圖解」為依概念自行繪製的示意圖，非原書圖片；「例子故事」以自己的話重述原書例子，非原文翻譯。附錄A1–A4依張翔、李昱《數理統計與計量經濟演義（上冊）》公開目錄的第1–4章主題撰寫，內容為一般數理統計教材的標準觀念，不是該書內文摘要。附錄C1–C7和A4的推導補充整理自同學提供的課堂筆記，以自己的話與自己的數字重寫，未使用筆記原圖。方向鍵←→也可以換章。每章底部的完成狀態與筆記會自動儲存：在Claude裡開啟時存到你的Claude雲端空間（僅你本人可見、跨裝置同步）；在其他網站開啟時存在該瀏覽器本機。</p></footer>
 </div>
 
 <script>
@@ -163,6 +163,7 @@ const C=[
 <li><b>基礎</b>：OLS假設與推論、遺漏變數偏誤、異質變異與聚類標準誤 → <a href="#ch4">4</a>、<a href="#ch8">8</a>、<a href="#ch13">13</a>、<a href="#chA2">A2</a>、<a href="#chA4">A4</a></li>
 <li><b>因果推論核心</b>：DID（含Callaway &amp; Sant'Anna等交錯處理新方法）、事件研究、IV、RDD → <a href="#ch16">16</a>–<a href="#ch20">20</a></li>
 <li><b>財務特有工具</b>：面板迴歸、Fama-MacBeth、異常報酬 → <a href="#ch16">16</a>、<a href="#ch17">17</a>、<a href="#chB1">B1</a></li>
+<li><b>想看推導、準備課堂考試</b>：多元迴歸矩陣、F檢定、虛擬變數、共線性、異質變異、自我相關、設定誤差 → <a href="#chC1">C1</a>–<a href="#chC7">C7</a></li>
 <li><b>依題目再補</b>：做ML學Double ML（<a href="#ch22">22</a>）；估賽局參數才學MLE與GMM（<a href="#chA1">A1</a>、<a href="#chB3">B3</a>）</li>
 </ol>
 <p>本站頁面已照這個順序重新排列：先補必要的基礎，再進入你最需要的工具；上方刻度條的橘色長刻度是各階段的起點。原書章號保留在刻度上，方便對照原書。</p>`,plus:`
@@ -1109,7 +1110,7 @@ paper:`讀完主結果後翻到附錄，看樣本怎麼篩選、變數怎麼定�
 q:[['研究基金績效時只用目前還存在的基金，屬於哪種缺失資料問題？','非隨機缺失（MNAR）：績效差的基金比較容易清算消失，只看存活基金會高估平均績效（倖存者偏差）。']]},
 
 {n:'練',t:'數學練習題庫',e:'Math drills for econometrics',core:`
-<p>這一章全部是數學練習，涵蓋讀計量需要的工具：加總、期望值與變異數、對數與複利、微分與最適化、積分、矩陣、機率與分配，最後一組是工具變數（IV）三個條件的判斷與計算。題目刻意避開各章「模擬試題」已出過的題型。每題都有詳解，答題紀錄會和其他章一起儲存。</p>
+<p>這一章全部是數學練習，涵蓋讀計量需要的工具：加總、期望值與變異數、對數與複利、微分與最適化、積分、矩陣、機率與分配，接著是工具變數（IV）三個條件的判斷與計算，最後一組是C系列推導會用到的矩陣微分、等比級數與限制下最適化。題目刻意避開各章「模擬試題」已出過的題型。每題都有詳解，答題紀錄會和其他章一起儲存。</p>
 <h3>公式速查</h3>
 <table class="stack"><thead><tr><th>類別</th><th>最常用的規則</th></tr></thead><tbody>
 <tr><td>加總</td><td>Σ(aXᵢ＋b)＝aΣXᵢ＋nb；Σ(Xᵢ−X̄)＝0；Σ(Xᵢ−X̄)(Yᵢ−Ȳ)＝ΣXᵢYᵢ−nX̄Ȳ</td></tr>
@@ -1130,6 +1131,7 @@ q:[['研究基金績效時只用目前還存在的基金，屬於哪種缺失資
 <li>矩陣 → 多元迴歸的一般式（<a href="#ch13">第13章</a>）</li>
 <li>機率 → 假設檢定（<a href="#chA3">A3</a>）、貝氏（<a href="#chA1">A1</a>）</li>
 <li>工具變數的相關性、外生性與單調性 → <a href="#ch19">第19章</a></li>
+<li>矩陣微分、等比級數、限制下最適化 → <a href="#chC1">C1</a>、<a href="#chC6">C6</a>、<a href="#chA4">A4</a></li>
 </ul>`,paper:`論文附錄裡的推導，大多只用到這幾類工具。遇到看不懂的式子，先判斷它是哪一類規則在變形。`,q:[]},
 {n:'總',t:'讀論文檢核表',e:'Checklist for Empirical Papers',core:`
 <ol>
@@ -1297,6 +1299,56 @@ q:[['為什麼雙邊檢定通常沒有UMP？','對θ＞θ₀最強力的檢定�
 <ul>
 <li><b>過原點迴歸</b> Y＝β₁X＋u：β̃₁＝ΣX<sub>i</sub>Y<sub>i</sub> ⁄ ΣX<sub>i</sub>²；殘差和不一定為0，一般定義的R²可能為負，通常改用未中心化R²。若真模型有截距，β̃₁會有偏誤。</li>
 <li><b>只有截距</b> Y＝β₀＋u：β̂₀＝Ȳ，等於估計平均數；用來做平均數的t檢定。</li>
+</ul>
+<h3>推導補充（整理自課堂筆記）</h3>
+<p>以下用課堂常見的寫法：S<sub>XX</sub>＝Σ(X<sub>i</sub>−X̄)²、S<sub>XY</sub>＝Σ(X<sub>i</sub>−X̄)(Y<sub>i</sub>−Ȳ)，殘差平方和寫成RSS，總變異寫成TSS（符號對照見<a href="#chC1">C1</a>）。</p>
+<h3>相關分析</h3>
+<ul>
+<li>母體相關係數ρ<sub>XY</sub>＝Cov(X,Y)⁄(σ<sub>X</sub>σ<sub>Y</sub>)；樣本相關係數r＝S<sub>XY</sub>⁄√(S<sub>XX</sub>S<sub>YY</sub>)。由柯西-史瓦茲不等式[E(UV)]²≤E(U²)E(V²)（令U＝X−μ<sub>X</sub>、V＝Y−μ<sub>Y</sub>），可證−1≤ρ≤1。</li>
+<li>相關很強不代表有因果，可能是第三個變數同時影響兩者（虛假相關，第5章）。</li>
+<li>H₀：ρ＝0：t＝r√(n−2)⁄√(1−r²)～t(n−2)。</li>
+<li>H₀：ρ＝ρ₀（ρ₀≠0）或求ρ的信賴區間，要用<b>Fisher Z轉換</b>：½ln[(1＋r)⁄(1−r)]近似N(½ln[(1＋ρ)⁄(1−ρ)], 1⁄(n−3))，n約25以上適用。先求轉換後的區間，再用ρ＝(e<sup>2z</sup>−1)⁄(e<sup>2z</sup>＋1)轉回去。</li>
+</ul>
+<h3>三種估計法得到同一組係數</h3>
+<ul>
+<li><b>OLS</b>：最小化RSS，一階條件是正規方程式Σû<sub>i</sub>＝0、Σû<sub>i</sub>X<sub>i</sub>＝0。不需要常態假設。</li>
+<li><b>動差法</b>：假設E(u)＝0、E(uX)＝0，用樣本動差(1⁄n)Σû<sub>i</sub>、(1⁄n)Σû<sub>i</sub>X<sub>i</sub>取代母體動差並令為0，得到同一組正規方程式。缺點是要主觀決定用哪些動差條件。</li>
+<li><b>MLE</b>：需要常態假設。對β₀、β₁的一階條件和OLS相同；好處是能一起解出σ̂²<sub>MLE</sub>＝RSS⁄n。它有偏誤（期望值是(n−2)σ²⁄n），所以實務用MSE＝RSS⁄(n−2)，自由度修正後不偏。</li>
+<li>β̂₁＝S<sub>XY</sub>⁄S<sub>XX</sub>＝r<sub>XY</sub>(S<sub>Y</sub>⁄S<sub>X</sub>)：斜率是相關係數乘上兩個標準差的比。</li>
+</ul>
+<h3>高斯-馬可夫定理的證明思路</h3>
+<ul>
+<li>β̂₁＝Σ[(X<sub>i</sub>−X̄)⁄S<sub>XX</sub>]Y<sub>i</sub>，是Y的加權和，所以叫線性估計量。</li>
+<li>任何線性估計量β̃₁＝Σa<sub>i</sub>Y<sub>i</sub>要不偏，必須Σa<sub>i</sub>＝0、Σa<sub>i</sub>X<sub>i</sub>＝1。</li>
+<li>在這兩個限制下最小化Var(β̃₁)＝σ²Σa<sub>i</sub>²，用拉格朗日法解出a<sub>i</sub>＝(X<sub>i</sub>−X̄)⁄S<sub>XX</sub>，正好是OLS的權重。所以OLS是最佳線性不偏估計量（BLUE）。β̂₀用同樣方法，限制改成Σa<sub>i</sub>＝1、Σa<sub>i</sub>X<sub>i</sub>＝0。</li>
+<li>再加上常態假設，β̂₀、β̂₁的變異數等於Cramér-Rao下界（費雪訊息矩陣的反矩陣），所以在所有不偏估計量（不限線性）中變異數最小，是UMVUE（附錄<a href="#chA1">A1</a>）。</li>
+<li>一致性：β̂₁＝β₁＋Σ(X<sub>i</sub>−X̄)u<sub>i</sub>⁄S<sub>XX</sub>，機率收斂到β₁＋Cov(X,u)⁄Var(X)。Cov(X,u)≠0時不一致（附錄<a href="#chA2">A2</a>）。</li>
+</ul>
+<h3>殘差的性質與抽樣分配</h3>
+<ul>
+<li>Σû<sub>i</sub>＝0、ΣX<sub>i</sub>û<sub>i</sub>＝0、ΣŶ<sub>i</sub>û<sub>i</sub>＝0、ΣY<sub>i</sub>＝ΣŶ<sub>i</sub>；由此推得TSS＝ESS＋RSS（交叉項為0）。</li>
+<li>β̂₁～N(β₁, σ²⁄S<sub>XX</sub>)、β̂₀～N(β₀, σ²[1⁄n＋X̄²⁄S<sub>XX</sub>])、Cov(β̂₀, β̂₁)＝−X̄σ²⁄S<sub>XX</sub>；RSS⁄σ²～χ²(n−2)，且和β̂獨立，所以換成MSE後得到t(n−2)。</li>
+<li>ESS＝β̂₁²S<sub>XX</sub>＝β̂₁S<sub>XY</sub>＝R²S<sub>YY</sub>；RSS＝(1−R²)S<sub>YY</sub>。</li>
+</ul>
+<h3>簡單迴歸裡的等價關係</h3>
+<ul>
+<li>H₀：β₁＝0的t檢定、整體F檢定、H₀：ρ＝0的t檢定三者等價：F＝t²＝(n−2)r²⁄(1−r²)，R²＝t²⁄(t²＋n−2)。</li>
+<li>簡單迴歸中，β̂₁、S<sub>XY</sub>、r、t三者必定同號；R²＝r²＝r<sub>YŶ</sub>²。</li>
+<li><b>正逆迴歸</b>：Y對X的斜率β̂₁＝S<sub>XY</sub>⁄S<sub>XX</sub>，X對Y的斜率α̂₁＝S<sub>XY</sub>⁄S<sub>YY</sub>，兩者相乘＝r²。所以除非|r|＝1，兩條迴歸線不是同一條（不能把Y對X的式子移項來預測X）；兩者的R²和t值相同。</li>
+</ul>
+<h3>改變單位與平移</h3>
+<ul>
+<li>Y′＝aY、X′＝bX：β̂₁′＝(a⁄b)β̂₁、β̂₀′＝aβ̂₀、MSE′＝a²MSE；R²不變，t值只可能變號（a、b異號時）。</li>
+<li>Y＊＝Y＋c、X＊＝X＋d：斜率不變，β̂₀＊＝β̂₀＋c−β̂₁d；R²、MSE、t都不變。</li>
+<li><b>離差形式</b>：變數都減掉平均，截距變成0、斜率不變，等於座標軸平移到(X̄, Ȳ)。</li>
+<li><b>標準化形式</b>：變數都減平均再除以標準差，斜率變成β̂₁(S<sub>X</sub>⁄S<sub>Y</sub>)，在簡單迴歸裡等於r（多元迴歸不成立）。這叫標準化係數或Beta係數，可以比較不同單位的變數對Y的相對影響：X多一個標準差，Y多幾個標準差。</li>
+</ul>
+<h3>用錯無截距模型</h3>
+<ul>
+<li>過原點模型Y＝β₁X＋u：OLS β̂₁＝ΣXY⁄ΣX²是BLUE，Var＝σ²⁄ΣX²；MSE的自由度是n−1。Σû<sub>i</sub>不一定為0，所以TSS≠ESS＋RSS，要改用ΣY²＝ΣŶ²＋Σû²，並報告未中心化的raw R²＝(ΣXY)²⁄(ΣX²ΣY²)。</li>
+<li>真模型有截距卻用過原點模型：E(β̂₁)＝β₀ΣX⁄ΣX²＋β₁，有偏誤（除非ΣX＝0）。</li>
+<li>真模型過原點卻放了截距：β̂₁仍然不偏，但變異數σ²⁄S<sub>XX</sub>比σ²⁄ΣX²大，損失效率。</li>
+<li>只有截距的模型Y＝β₀＋u：β̂₀＝Ȳ，同時是OLS、動差法、MLE的結果，也是BLUE；此時ESS＝0、TSS＝RSS。</li>
 </ul>`,plus:`
 <h3>預測區間公式</h3>
 <div class="eq">平均反應：Var(Ŷ₀) ＝ σ²[1⁄n ＋ (X₀−X̄)² ⁄ Σ(X<sub>i</sub>−X̄)²]　　個別預測：再加上σ²</div>
@@ -1309,7 +1361,9 @@ q:[['為什麼雙邊檢定通常沒有UMP？','對θ＞θ₀最強力的檢定�
 <li>無自我相關</li>
 <li>（推論用）u服從常態</li>
 </ol>
-<p>1–3保證不偏；再加4–5得到BLUE；再加6可用精確t、F分配（否則靠附錄A2的大樣本理論）。</p>`,
+<p>1–3保證不偏；再加4–5得到BLUE；再加6可用精確t、F分配（否則靠附錄A2的大樣本理論）。</p>
+<h3>多元迴歸的推導</h3>
+<p>矩陣形式、F檢定家族、共線性、異質變異、自我相關和設定誤差，接著看<a href="#chC1">C1</a>–<a href="#chC7">C7</a>。</p>`,
 paper:`論文很少只跑簡單迴歸，但這章的直覺貫穿所有表格：se公式說明為什麼X變異少（例如處理組很少）時結果不顯著；單位變換說明讀係數前一定要先看變數單位。`,
 q:[['把營收單位從元改成百萬元（X除以10⁶），係數和t值會怎樣？','係數乘以10⁶，t值與R²不變。'],['為什麼預測單一公司明年營收的區間，比預測同類公司平均營收的區間寬？','個別預測除了估計係數的不確定性，還要加上該公司自身誤差項的變異σ²。']]}
 ,
@@ -1483,7 +1537,418 @@ q:[['為什麼OLS可以看成GMM的特例？','OLS的正規方程式Σx<sub>i</s
 <h3>和機器學習的連結</h3>
 <p>邏輯斯迴歸就是logit；ML重視預測準確度，計量重視係數的解讀與因果識別。</p>`,
 paper:`表格若寫Logit或Probit，先確認報的是係數、勝算比還是邊際效果（看欄位名稱或表註）。只報係數的話，只能看方向和顯著性，不能直接讀成機率變動。`,
-q:[['Logit係數β＝0.4，勝算比是多少？','e<sup>0.4</sup>≈1.49，X多1單位，y＝1的勝算約變成原本的1.49倍。'],['為什麼財金DID論文的二元結果常直接用LPM？','LPM能直接搭配高維固定效果與聚類標準誤，係數就是機率變動，交互項（Treat×Post）也能直接解讀；非線性模型在這些情況下有附帶參數與交互作用解讀問題。']]}
+q:[['Logit係數β＝0.4，勝算比是多少？','e<sup>0.4</sup>≈1.49，X多1單位，y＝1的勝算約變成原本的1.49倍。'],['為什麼財金DID論文的二元結果常直接用LPM？','LPM能直接搭配高維固定效果與聚類標準誤，係數就是機率變動，交互項（Treat×Post）也能直接解讀；非線性模型在這些情況下有附帶參數與交互作用解讀問題。']]},
+{n:'C1',t:'多元迴歸的推導與推論',e:'Multiple Regression: Matrix Form and Inference',core:`
+<p>C1–C7整理自同學提供的計量課堂筆記，推導和例子都用自己的話與自己的數字重寫，補上筆記裡標記「要再加」的部分，也標出幾個容易誤會的地方。這一系列偏重推導和古典診斷，適合準備課堂考試，或讀論文時想弄懂某個公式從哪裡來。</p>
+<h3>先對齊符號</h3>
+<table class="stack"><thead><tr><th>意思</th><th>C系列</th><th>課堂筆記</th><th>本站A4</th></tr></thead><tbody>
+<tr><td>總變異 Σ(Y<sub>i</sub>−Ȳ)²</td><td>TSS</td><td>SSTO</td><td>SST</td></tr>
+<tr><td>迴歸解釋的變異 Σ(Ŷ<sub>i</sub>−Ȳ)²</td><td>ESS</td><td>SSR</td><td>SSE</td></tr>
+<tr><td>殘差平方和 Σû<sub>i</sub>²</td><td>RSS</td><td>SSE</td><td>SSR</td></tr>
+</tbody></table>
+<p>C系列一律用RSS（residual），R代表殘差，不會和「迴歸」混淆。離差乘積和寫成S：S<sub>jj</sub>＝Σ(X<sub>ji</sub>−X̄<sub>j</sub>)²、S<sub>12</sub>＝Σ(X<sub>1i</sub>−X̄<sub>1</sub>)(X<sub>2i</sub>−X̄<sub>2</sub>)、S<sub>jY</sub>＝Σ(X<sub>ji</sub>−X̄<sub>j</sub>)(Y<sub>i</sub>−Ȳ)。k代表係數個數（含截距），所以殘差自由度是n−k。</p>
+<h3>模型與假設</h3>
+<div class="eq">Y<sub>i</sub> ＝ β₀ ＋ β₁X<sub>1i</sub> ＋ β₂X<sub>2i</sub> ＋ … ＋ β<sub>k−1</sub>X<sub>k−1,i</sub> ＋ u<sub>i</sub>　⇔　y ＝ Xβ ＋ u</div>
+<ul>
+<li>y是n×1、X是n×k（第一欄全是1）、β是k×1。</li>
+<li>假設和簡單迴歸一樣（參數線性、E(u)＝0、同質變異、無自我相關、常態），再多一條：<b>自變數之間沒有完全線性關係</b>，也就是rank(X)＝k。違反時X′X不可逆，β̂算不出來（C4）。</li>
+<li>矩陣寫法：E(u)＝0、Var(u)＝σ²I<sub>n</sub>、u～N(0, σ²I<sub>n</sub>)。σ²I<sub>n</sub>的對角線相同是同質變異，非對角線為0是無自我相關。</li>
+</ul>
+<h3>OLS的矩陣推導</h3>
+<div class="eq">RSS ＝ û′û ＝ (y − Xβ̂)′(y − Xβ̂) ＝ y′y − 2β̂′X′y ＋ β̂′X′Xβ̂</div>
+<ul>
+<li>中間兩項y′Xβ̂和β̂′X′y都是1×1的純量，互為轉置，所以可以合併成2β̂′X′y。</li>
+<li>用兩條微分規則：∂(b′a)⁄∂b＝a、∂(b′Ab)⁄∂b＝2Ab（A對稱）。對β̂微分令為0：−2X′y＋2X′Xβ̂＝0。</li>
+<li>得到<b>正規方程式</b>X′Xβ̂＝X′y，所以β̂＝(X′X)⁻¹X′y。展開就是Σû<sub>i</sub>＝0、Σû<sub>i</sub>X<sub>ji</sub>＝0：殘差和每個自變數都正交。</li>
+</ul>
+<h3>k＝3時的「離差公式」</h3>
+<div class="eq">β̂₁ ＝ (S<sub>1Y</sub>S<sub>22</sub> − S<sub>2Y</sub>S<sub>12</sub>) ⁄ (S<sub>11</sub>S<sub>22</sub> − S<sub>12</sub>²)　　β̂₂ ＝ (S<sub>2Y</sub>S<sub>11</sub> − S<sub>1Y</sub>S<sub>12</sub>) ⁄ (S<sub>11</sub>S<sub>22</sub> − S<sub>12</sub>²)　　β̂₀ ＝ Ȳ − β̂₁X̄₁ − β̂₂X̄₂</div>
+<ul>
+<li>把每個變數減掉平均（離差形式）就能消掉截距，3×3的正規方程式縮成2×2：[S<sub>11</sub> S<sub>12</sub>; S<sub>12</sub> S<sub>22</sub>][β̂₁; β̂₂]＝[S<sub>1Y</sub>; S<sub>2Y</sub>]，用克拉瑪公式解出上面兩式。</li>
+<li>分母S<sub>11</sub>S<sub>22</sub>−S<sub>12</sub>²＝S<sub>11</sub>S<sub>22</sub>(1−r<sub>12</sub>²)。X₁、X₂越相關，分母越接近0，這就是共線性的來源。</li>
+</ul>
+<h3>高斯-馬可夫：OLS是BLUE</h3>
+<div class="eq">E(β̂) ＝ β　　Var(β̂) ＝ σ²(X′X)⁻¹　　Var(β̂<sub>j</sub>) ＝ σ² ⁄ [S<sub>jj</sub>(1 − R<sub>j</sub>²)]</div>
+<ul>
+<li>β̂＝(X′X)⁻¹X′y＝β＋(X′X)⁻¹X′u，取期望值得不偏；取變異數得σ²(X′X)⁻¹。</li>
+<li>Var(β̂<sub>j</sub>)的式子裡，R<sub>j</sub>²是把X<sub>j</sub>對其他自變數跑迴歸（輔助迴歸）的R²。k＝3時R₁²＝r<sub>12</sub>²，Var(β̂₁)＝σ²⁄[S<sub>11</sub>(1−r<sub>12</sub>²)]。</li>
+<li>Cov(β̂₁, β̂₂)＝−σ²S<sub>12</sub>⁄(S<sub>11</sub>S<sub>22</sub>−S<sub>12</sub>²)：兩個自變數正相關時，兩個係數的估計誤差是負相關。</li>
+<li>σ²用MSE＝RSS⁄(n−k)估計，RSS⁄σ²～χ²(n−k)。把σ²換成MSE後，(X′X)⁻¹MSE的對角線就是各係數的變異數，開根號得標準誤。</li>
+</ul>
+<h3>區間估計與t檢定</h3>
+<ul>
+<li>β̂<sub>j</sub>的(1−α)信賴區間：β̂<sub>j</sub> ± t<sub>α/2</sub>(n−k)·SE(β̂<sub>j</sub>)。</li>
+<li>H₀：β<sub>j</sub>＝b，t＝(β̂<sub>j</sub>−b)⁄SE(β̂<sub>j</sub>)～t(n−k)。</li>
+<li><b>係數線性組合</b>，例如H₀：aβ₁＋bβ₂＝c：t＝(aβ̂₁＋bβ̂₂−c)⁄SE(aβ̂₁＋bβ̂₂)，其中SE(aβ̂₁＋bβ̂₂)＝√[a²Var̂(β̂₁)＋b²Var̂(β̂₂)＋2abCov̂(β̂₁, β̂₂)]。共變數那一項常被忘記，也是為什麼不能只看兩個係數各自的標準誤。</li>
+</ul>
+<h3>R²、調整後R²</h3>
+<div class="eq">R² ＝ ESS⁄TSS ＝ 1 − RSS⁄TSS　　R̄² ＝ 1 − [RSS⁄(n−k)] ⁄ [TSS⁄(n−1)] ＝ 1 − (1 − R²)(n−1)⁄(n−k)</div>
+<ul>
+<li>多放一個自變數，RSS只會變小或不變，所以R²只升不降，不能單獨拿來選模型。</li>
+<li>R̄²會扣自由度：R̄²≤R²，R²很小時R̄²可能是負的。</li>
+<li>加入一個新變數時，<b>它的|t|＞1，R̄²才會上升</b>；|t|＝1不變；|t|＜1下降。所以R̄²上升不代表新變數在5%水準顯著（顯著要|t|約大於2）。</li>
+<li>R²只能在<b>應變數相同</b>的模型之間比較：Y的模型和lnY的模型，R²不能直接比大小。</li>
+<li>複相關係數r<sub>YŶ</sub>＝√R²，介於0和1之間。</li>
+</ul>
+<h3>偏迴歸係數的意義：先濾掉其他變數</h3>
+<ol>
+<li>把Y對X₂跑迴歸，取殘差：Y中X₂解釋不了的部分。</li>
+<li>把X₁對X₂跑迴歸，取殘差：X₁中X₂解釋不了的部分。</li>
+<li>兩組殘差互相跑迴歸，斜率恰好等於多元迴歸的β̂₁，兩組殘差的相關係數就是偏相關係數r<sub>Y1·2</sub>。</li>
+</ol>
+<p>這叫Frisch-Waugh-Lovell（FWL）定理，是「控制X₂」在數學上的意思，第13章和固定效果（第16章）都靠它。</p>
+<h3>偏迴歸與簡單迴歸的關係（筆記標記要補的部分）</h3>
+<div class="eq">簡單迴歸斜率 β̃₁ ＝ β̂₁ ＋ β̂₂ × δ̂₁　　其中 δ̂₁ ＝ S<sub>12</sub>⁄S<sub>11</sub>（X₂對X₁的簡單迴歸斜率）</div>
+<ul>
+<li>只用X₁時，X₁的斜率會吸收X₂的影響：β̂₂乘上「X₁每多1單位，X₂平均多多少」。</li>
+<li>只有在S<sub>12</sub>＝0（r<sub>12</sub>＝0）或β̂₂＝0時，簡單迴歸和多元迴歸的X₁係數才相同。</li>
+<li>這是一條代數恆等式，對任何樣本都成立；換成母體的期望值就是遺漏變數偏誤公式（C7、第8章）。</li>
+</ul>
+<h3>偏相關係數</h3>
+<div class="eq">r<sub>Y1·2</sub> ＝ (r<sub>Y1</sub> − r<sub>Y2</sub>r<sub>12</sub>) ⁄ √[(1 − r<sub>Y2</sub>²)(1 − r<sub>12</sub>²)]　　r<sub>Y1·2</sub>² ＝ t₁² ⁄ (t₁² ＋ (n − k))</div>
+<ul>
+<li>意思：固定X₂，Y和X₁的相關。符號和β̂₁、t₁相同。</li>
+<li>第二個式子很好用：只要有迴歸表的t值和自由度，就能算出偏相關，不必重跑資料。</li>
+<li>偏判定係數R<sub>Y1·2</sub>²＝(RSS<sub>r</sub>−RSS<sub>f</sub>)⁄RSS<sub>r</sub>：拿掉X₁的模型（r）比完整模型（f）多出的殘差，佔原本殘差的比例。</li>
+</ul>`,plus:`
+<h3>矩陣運算規則（推導會用到）</h3>
+<ul>
+<li>(AB)′＝B′A′；純量的轉置是自己。</li>
+<li>∂(b′a)⁄∂b＝∂(a′b)⁄∂b＝a；∂(b′Ab)⁄∂b＝2Ab（A對稱）。</li>
+<li>2×2反矩陣：[a b; c d]⁻¹＝(1⁄(ad−bc))[d −b; −c a]。</li>
+<li>Var(Ay)＝A·Var(y)·A′，用在Var(β̂)＝(X′X)⁻¹X′(σ²I)X(X′X)⁻¹＝σ²(X′X)⁻¹。</li>
+</ul>
+<h3>和本站其他頁的關係</h3>
+<ul>
+<li>簡單迴歸的推導（三種估計法、BLUE證明、預測區間）在<a href="#chA4">A4</a>。</li>
+<li>FWL和偏迴歸係數的直覺：<a href="#ch13">第13章</a>的控制變數、<a href="#ch16">第16章</a>的固定效果（去平均就是濾掉個體效果）。</li>
+<li>簡單與偏迴歸的關係式，就是<a href="#ch8">第8章</a>遺漏變數偏誤的樣本版本。</li>
+</ul>`,
+paper:`論文的迴歸表每一欄都是一個多元迴歸。讀係數時記得它是「其他控制變數固定下」的效果；若作者在不同欄位逐步加入控制變數，係數的變化幅度就是簡單與偏迴歸關係式裡β̂₂×δ̂那一項，Oster（2019）的係數穩定性檢驗就是從這裡出發。`,
+q:[['多元迴歸加入一個t值0.8的新變數，R²和調整後R²會怎樣變？','R²會上升（或不變），調整後R²會下降，因為新變數的|t|小於1。'],['為什麼檢定β₁＝β₂不能只看兩個係數各自的標準誤？','β̂₁−β̂₂的變異數還包含−2Cov(β̂₁, β̂₂)；自變數相關時這項不為0，忽略它會算錯標準誤。']]},
+{n:'C2',t:'F檢定家族與結構改變',e:'Overall, Partial and Restricted F Tests; Chow Test',core:`
+<h3>整體F檢定</h3>
+<div class="eq">H₀：β₁ ＝ β₂ ＝ … ＝ β<sub>k−1</sub> ＝ 0　　F ＝ [ESS⁄(k−1)] ⁄ [RSS⁄(n−k)] ＝ [R²⁄(k−1)] ⁄ [(1−R²)⁄(n−k)] ～ F(k−1, n−k)</div>
+<ul>
+<li>問的是「整條迴歸式有沒有解釋力」，F大於臨界值就拒絕。</li>
+<li>F和R²是同一件事的兩種寫法：R²＝0時F＝0，R²→1時F→∞。</li>
+<li>ANOVA表：迴歸列（ESS, k−1, MSR）、殘差列（RSS, n−k, MSE）、總和列（TSS, n−1），F＝MSR⁄MSE。</li>
+<li><b>簡單迴歸裡三個檢定等價</b>：整體F、β₁的t檢定、相關係數ρ＝0的t檢定，F＝t²＝(n−2)r²⁄(1−r²)，R²＝t²⁄(t²＋n−2)。</li>
+</ul>
+<h3>受限F檢定（通用流程）</h3>
+<div class="eq">F ＝ [(RSS<sub>r</sub> − RSS<sub>u</sub>)⁄m] ⁄ [RSS<sub>u</sub>⁄(n−k)] ＝ [(R<sub>u</sub>² − R<sub>r</sub>²)⁄m] ⁄ [(1 − R<sub>u</sub>²)⁄(n−k)] ～ F(m, n−k)</div>
+<ol>
+<li>跑不受限模型（u），記下RSS<sub>u</sub>、k（係數個數）。</li>
+<li>把H₀的限制代進模型，整理成新的迴歸式再跑一次（受限模型r），記下RSS<sub>r</sub>。</li>
+<li>m是限制式的個數。限制越多、受限後殘差增加越多，F越大。</li>
+</ol>
+<p>R²版本只在兩個模型的應變數相同時能用。下面三種限制，受限模型的寫法不同：</p>
+<table class="stack"><thead><tr><th>H₀</th><th>m</th><th>受限模型怎麼跑</th></tr></thead><tbody>
+<tr><td>β₁＝β₃＝0</td><td>2</td><td>直接拿掉X₁、X₃</td></tr>
+<tr><td>β₁＝2、β₂＝−3</td><td>2</td><td>把已知部分移到左邊：Y−2X₁＋3X₂對X₃跑迴歸</td></tr>
+<tr><td>β₁＝β₃</td><td>1</td><td>合併成新變數：Y對(X₁＋X₃)、X₂跑迴歸</td></tr>
+<tr><td>β₁＝β₂＝β₃</td><td>2</td><td>Y對(X₁＋X₂＋X₃)跑迴歸</td></tr>
+</tbody></table>
+<ul>
+<li>只有一條限制（m＝1）時，F等於對應t檢定的平方，兩者結論相同。β₁＝β₃也可以直接用t＝(β̂₁−β̂₃)⁄SE(β̂₁−β̂₃)。</li>
+<li><b>矩陣寫法</b>：限制寫成Rβ＝r（R是m×k），F＝(Rβ̂−r)′[R(X′X)⁻¹R′]⁻¹(Rβ̂−r)⁄(m·MSE)。這只需要不受限模型的結果，就是Wald檢定（A3）。例：β₁−β₂＝0、β₁−β₃＝0寫成R＝[0 1 −1 0; 0 1 0 −1]、r＝[0; 0]。</li>
+</ul>
+<h3>偏F檢定：一組變數有沒有用</h3>
+<ul>
+<li>H₀：β₂＝β₃＝0（X₂、X₃都沒用），這是受限F的特例：受限模型拿掉X₂、X₃。</li>
+<li><b>聯合檢定和個別t檢定的結論可以不同</b>：兩個變數高度相關時，各自t不顯著，聯合F卻很顯著（C4）。聯合檢定的接受域是橢圓，兩個個別檢定合起來是長方形，兩者涵蓋的範圍不一樣（見圖解）。</li>
+</ul>
+<h3>Chow檢定：係數有沒有改變</h3>
+<ol>
+<li>把資料分成兩段（例如改制前n₁筆、改制後n₂筆），各自跑迴歸，得RSS₁、RSS₂。不受限模型的RSS<sub>u</sub>＝RSS₁＋RSS₂，自由度n₁＋n₂−2k。</li>
+<li>兩段合起來跑一條迴歸，得RSS<sub>r</sub>（受限：兩段係數相同）。</li>
+<li>F＝[(RSS<sub>r</sub>−RSS<sub>u</sub>)⁄k] ⁄ [RSS<sub>u</sub>⁄(n₁＋n₂−2k)]～F(k, n₁＋n₂−2k)。</li>
+</ol>
+<ul>
+<li>缺點：拒絕H₀只知道「有改變」，不知道是截距還是斜率變了。</li>
+<li><b>虛擬變數版本</b>：令D＝1代表後期，跑Y＝β₀＋β₁X＋β₂D＋β₃(D×X)＋u。β₂是截距的改變、β₃是斜率的改變，可以分開檢定，也可以用F檢定β₂＝β₃＝0，結果和傳統Chow完全相同。</li>
+<li>Chow檢定假設兩段的誤差變異數相同；不同時要先處理異質變異（C5）。改變的時點必須事先知道，否則要用未知斷點的檢定。</li>
+</ul>`,plus:`
+<h3>檢定怎麼選</h3>
+<table class="stack"><thead><tr><th>想問的問題</th><th>檢定</th><th>分配</th></tr></thead><tbody>
+<tr><td>單一係數是否為某值</td><td>t</td><td>t(n−k)</td></tr>
+<tr><td>一個係數線性組合（β₁＝β₂、β₁＋β₂＝1）</td><td>t（記得共變數）或m＝1的F</td><td>t(n−k)</td></tr>
+<tr><td>整條迴歸有沒有用</td><td>整體F</td><td>F(k−1, n−k)</td></tr>
+<tr><td>一組變數有沒有用、多條限制</td><td>受限F／Wald</td><td>F(m, n−k)</td></tr>
+<tr><td>兩段期間或兩個群體係數是否相同</td><td>Chow或虛擬變數交互項</td><td>F(k, n₁＋n₂−2k)</td></tr>
+</tbody></table>
+<h3>常見的財務應用</h3>
+<ul>
+<li>規模報酬不變：生產函數取對數後檢定β<sub>K</sub>＋β<sub>L</sub>＝1。</li>
+<li>CAPM的α：檢定截距是否為0；一次檢定多個投組的α都為0是GRS檢定（F檢定的延伸）。</li>
+<li>金融危機前後β有沒有改變：Chow或交互項。</li>
+</ul>`,
+paper:`論文表格底部常列「F-test: Industry FE = 0」或「Wald test: β₁ = β₂」，就是這一章的受限F。表格若在不同子樣本（大公司／小公司、危機前／後）分別跑，作者要說兩組係數「顯著不同」，就得做Chow型檢定或在合併樣本裡加交互項，只看兩組各自顯著不顯著是不夠的。`,
+q:[['兩組子樣本中，處理效果在A組顯著、在B組不顯著，能不能說兩組效果不同？','不能。要檢定兩個係數的差，例如合併樣本加交互項看交互項是否顯著；「一個顯著一個不顯著」本身不是統計檢定。'],['受限F檢定什麼時候可以用R²版本的公式？','受限和不受限模型的應變數相同時。例如把β₁＝2代入後左邊變成Y−2X₁，應變數改了，就要用RSS版本。']]},
+{n:'C3',t:'虛擬變數、ANOVA與ANCOVA',e:'Dummy Variables, ANOVA and ANCOVA',core:`
+<h3>把類別放進迴歸</h3>
+<ul>
+<li>性別、季節、產業這類類別變數，用0／1虛擬變數表示。也可以用其他數字編碼，但係數的解讀會變得很麻煩。</li>
+<li><b>虛擬變數陷阱</b>：如果男、女各放一個虛擬變數又保留截距，M＋F＝1和截距那一欄完全相同，構成完全共線，β̂算不出來。</li>
+<li>解法一：放「類別數−1」個虛擬變數，沒放的那一類是<b>基準類</b>。Y＝β₀＋β₁M＋u：β₀是女性平均，β₁是男女平均差。</li>
+<li>解法二：每類都放但拿掉截距。Y＝β₁M＋β₂F＋u：β₁、β₂直接是兩組平均。</li>
+</ul>
+<h3>多個類別：季節例子</h3>
+<div class="eq">Y ＝ β₀ ＋ β₁D<sub>春</sub> ＋ β₂D<sub>夏</sub> ＋ β₃D<sub>秋</sub> ＋ u　（冬季是基準類）</div>
+<ul>
+<li>E(Y|冬)＝β₀；E(Y|春)＝β₀＋β₁。每個係數都是「該季和冬季的平均差」。</li>
+<li><b>換基準類</b>不必重跑：先從原式算出各季平均，再改寫成新基準類的形式。預測值、R²、殘差完全一樣，只有係數的比較對象變了（見算算看）。</li>
+<li>H₀：四季平均相同，等價於整體F檢定β₁＝β₂＝β₃＝0，也就是一因子ANOVA。H₀：春＝秋，等價於β₁＝β₃。</li>
+</ul>
+<h3>迴歸、t檢定、ANOVA是同一件事</h3>
+<ul>
+<li>兩組平均數差的t檢定（假設兩組變異數相同），等於把Y對一個虛擬變數跑迴歸，看斜率的t值；也等於一因子ANOVA的F檢定，F＝t²。</li>
+<li>合併變異數s<sub>p</sub>²就是迴歸的MSE。三種方法都需要同質變異和常態假設。</li>
+<li>兩因子ANOVA（例如性別×種族）也能寫成迴歸：各放虛擬變數，再加上兩者的乘積代表交互作用。性別有a＝2類、種族有b＝3類時，主效果分別用1、2個虛擬變數，交互作用用(a−1)(b−1)＝2個。</li>
+</ul>
+<h3>ANCOVA：類別加連續變數</h3>
+<p>消費Y對所得X，再看性別M（女性是基準類）有沒有影響。四種情況：</p>
+<table class="stack"><thead><tr><th>模型</th><th>男</th><th>女</th><th>名稱</th></tr></thead><tbody>
+<tr><td>Y＝β₀＋β₁X</td><td colspan="2">同一條線</td><td>重合（coincident）</td></tr>
+<tr><td>Y＝β₀＋β₁X＋β₂M</td><td>截距β₀＋β₂</td><td>截距β₀</td><td>平行（parallel）：性別只影響自發性消費</td></tr>
+<tr><td>Y＝β₀＋β₁X＋β₃XM</td><td>斜率β₁＋β₃</td><td>斜率β₁</td><td>共點（concurrent）：性別只影響邊際消費傾向</td></tr>
+<tr><td>Y＝β₀＋β₁X＋β₂M＋β₃XM</td><td>截距、斜率都不同</td><td></td><td>相異（dissimilar）</td></tr>
+</tbody></table>
+<ul>
+<li>從最一般的模型出發，用t檢定β₂、β₃，或F檢定β₂＝β₃＝0，就能判斷是哪一種。最後一種的F檢定就是Chow檢定的虛擬變數版本（C2）。</li>
+<li><b>連續變數之間的交互作用</b>：Y＝β₀＋β₁X₁＋β₂X₂＋β₃X₁X₂。∂Y⁄∂X₁＝β₁＋β₃X₂：例如所得對消費的影響會隨家庭人口數改變。β₁只是X₂＝0時的效果，不能單獨解讀（第13章）。</li>
+</ul>
+<h3>用虛擬變數做Chow檢定</h3>
+<ul>
+<li>令D＝1代表後期，跑Y＝β₀＋β₁X＋β₂D＋β₃XD＋u。後期的截距是β₀＋β₂、斜率是β₁＋β₃。</li>
+<li>可以分開檢定β₂、β₃，知道改變的是截距還是斜率，這是傳統Chow做不到的。</li>
+</ul>`,plus:`
+<h3>對數模型中虛擬變數的解讀</h3>
+<p>lnY＝β₀＋β₁D＋…：D從0變1，Y約變動100β₁%；β₁較大時精確值是100(e<sup>β₁</sup>−1)%。例如β₁＝0.3，近似30%、精確34.99%。</p>
+<h3>和因果推論的連結</h3>
+<ul>
+<li>DID的Treat×Post就是虛擬變數的交互作用（<a href="#ch18">第18章</a>）。</li>
+<li>固定效果等於每個個體一個虛擬變數（<a href="#ch16">第16章</a>）；為避免陷阱，要拿掉一個或拿掉截距。</li>
+<li>事件研究的各期係數，是相對於基準期（通常是事件前一期）的虛擬變數（<a href="#ch17">第17章</a>）。</li>
+</ul>`,
+paper:`讀含類別變數的表格，先找基準類是哪一組（表註常寫「omitted category」）。產業、年份固定效果通常不列出係數，只寫「Industry FE: Yes」。`,
+q:[['季節虛擬變數以冬季為基準，若改以夏季為基準，R²會變嗎？','不會。只是換了比較對象，預測值和殘差完全相同。'],['迴歸Y＝β₀＋β₁X＋β₃XM中，女性（M＝0）與男性的迴歸線有什麼關係？','截距相同、斜率不同，兩條線在X＝0交會（共點迴歸）。']]},
+{n:'C4',t:'多重共線性',e:'Multicollinearity',core:`
+<h3>三種程度</h3>
+<ul>
+<li><b>沒有共線</b>（r<sub>12</sub>＝0）：S<sub>12</sub>＝0，多元迴歸的β̂₁等於Y對X₁的簡單迴歸斜率，加不加X₂都一樣。</li>
+<li><b>一般相關</b>：β̂₁和簡單迴歸斜率不同，這是正常的，也就是控制變數發揮作用的地方。課堂常用|r<sub>12</sub>|＜0.8當作沒有危害的經驗門檻，但這只是習慣，不是理論結果。</li>
+<li><b>高度共線</b>：Var(β̂<sub>j</sub>)被放大，標準誤變大、t值變小。</li>
+<li><b>完全共線</b>（r<sub>12</sub>＝±1）：S<sub>11</sub>S<sub>22</sub>−S<sub>12</sub>²＝0，X′X不可逆。β̂的公式分子分母同時變成0，是無法決定的0⁄0，不是無限大：資料根本沒辦法分辨X₁和X₂各自的效果。例：成績對讀書時間X₁和其他時間X₂迴歸，若X₁＋X₂＝24，就完全共線。</li>
+</ul>
+<h3>變異數膨脹因子（VIF）</h3>
+<div class="eq">Var(β̂<sub>j</sub>) ＝ σ² ⁄ [S<sub>jj</sub>(1 − R<sub>j</sub>²)] ＝ (σ²⁄S<sub>jj</sub>) × VIF<sub>j</sub>　　VIF<sub>j</sub> ＝ 1 ⁄ (1 − R<sub>j</sub>²)</div>
+<ul>
+<li>R<sub>j</sub>²是輔助迴歸的R²：把X<sub>j</sub>對其他所有自變數跑迴歸。S<sub>jj</sub>(1−R<sub>j</sub>²)正是這條輔助迴歸的殘差平方和，也就是X<sub>j</sub>「獨有」的變異。</li>
+<li>k＝3時R₁²＝R₂²＝r<sub>12</sub>²，所以VIF₁＝VIF₂。</li>
+<li>VIF＝10代表變異數是沒有共線時的10倍、標準誤是√10≈3.16倍。常見門檻是VIF＞10（R<sub>j</sub>²＞0.9）。</li>
+<li><b>兩兩相關都不高，不代表沒有共線</b>：X₁可能和X₂、X₃的組合高度相關，只看相關矩陣看不出來，要看每一條輔助迴歸的R<sub>j</sub>²。</li>
+<li>二次項X和X²：若X∼U(−a, a)，Cov(X, X²)＝0；但X只取正值且範圍小（例如0到2）時，X和X²幾乎是一條直線，相關很高。把X先減掉平均再平方可以降低這種共線。</li>
+</ul>
+<h3>症狀</h3>
+<ul>
+<li>OLS仍然不偏，也仍是BLUE：高斯-馬可夫的假設沒有被違反，共線是資料提供的資訊不夠。</li>
+<li>標準誤大、t值小，容易不顯著。</li>
+<li><b>R²很高、整體F很顯著，個別t卻都不顯著</b>：變數合起來有用，但分不出是誰的功勞。</li>
+<li>係數對樣本和設定很敏感：多加或少加一個變數、刪幾筆資料，係數就大幅改變，甚至變號。</li>
+<li>對R²、整體F和預測Ŷ沒有影響。</li>
+</ul>
+<h3>怎麼處理</h3>
+<ol>
+<li>只關心預測：不用處理。</li>
+<li>關心的變數本身不共線、共線的是控制變數：也不用處理，控制變數的係數本來就不必解讀。</li>
+<li>增加樣本：S<sub>jj</sub>變大，標準誤自然下降。</li>
+<li>刪掉其中一個高度相關的變數：要小心，刪掉的若是混淆變數，會造成遺漏變數偏誤（C7）。</li>
+<li>時間序列可改用差分，或把總量改成人均。</li>
+<li>Ridge迴歸：犧牲一點不偏性，換取較小的變異數（第13.4.4）。</li>
+</ol>`,plus:`
+<h3>共線性和遺漏變數的取捨</h3>
+<p>X₂同時影響X₁和Y時（混淆變數），放進去會讓β̂₁的標準誤變大，不放則β̂₁有偏誤。做因果推論時，偏誤通常比標準誤大更嚴重，所以混淆變數要放，不能因為共線就刪掉。</p>
+<h3>和其他章的關係</h3>
+<ul>
+<li>固定效果和只在個體間變動的變數完全共線（<a href="#ch16">第16章</a>）。</li>
+<li>虛擬變數陷阱是完全共線的特例（<a href="#chC3">C3</a>）。</li>
+<li>IV的弱工具問題，數學結構類似：第一階段能用的變異太少（<a href="#ch19">第19章</a>）。</li>
+</ul>`,
+paper:`論文很少因為共線而刪變數。審稿人質疑共線時，作者通常會報告VIF、做聯合F檢定，或把相關變數合成一個指數（例如公司治理指標）。`,
+q:[['迴歸的整體F很顯著，但兩個自變數的t都不顯著，最可能是什麼原因？','兩個自變數高度共線：合起來能解釋Y，但無法分辨各自的貢獻。'],['VIF＝4代表什麼？','輔助迴歸的R²＝0.75，係數的變異數是沒有共線時的4倍，標準誤是2倍。']]},
+{n:'C5',t:'異質變異',e:'Heteroskedasticity',core:`
+<h3>是什麼</h3>
+<div class="eq">Var(u<sub>i</sub>) ＝ σ<sub>i</sub>²（每個觀察值不同）</div>
+<ul>
+<li>常見於橫斷面資料：所得越高，消費的變異越大；公司越大，營收的波動金額越大。</li>
+<li>每筆資料一個σ<sub>i</sub>²，未知參數比資料還多，無法全部估出來，所以必須對變異數的形式做假設。</li>
+</ul>
+<h3>後果</h3>
+<ul>
+<li>β̂＝β＋Σ(X<sub>i</sub>−X̄)u<sub>i</sub>⁄S<sub>XX</sub>，取期望值仍然得到β：<b>OLS仍然不偏、一致</b>，因為不偏只需要E(u|X)＝0。</li>
+<li>但不再是BLUE：有變異數更小的線性不偏估計量（WLS）。</li>
+<li><b>標準誤是錯的</b>：真正的Var(β̂₁)＝Σ(X<sub>i</sub>−X̄)²σ<sub>i</sub>²⁄S<sub>XX</sub>²，而電腦用的是MSE⁄S<sub>XX</sub>，兩者不相等。所以t檢定、F檢定和信賴區間都失效。</li>
+</ul>
+<h3>診斷</h3>
+<ul>
+<li><b>殘差圖</b>：先跑OLS，把殘差（或殘差平方）對X或Ŷ畫圖。殘差帶狀分布沒問題；呈喇叭狀擴大或縮小就有異質變異。殘差呈現彎曲形狀則是函數形式錯了（例如少了X²），不是異質變異。</li>
+<li><b>White檢定</b>（以兩個自變數為例）：
+<ol>
+<li>跑OLS，得殘差û<sub>i</sub>。</li>
+<li>把û<sub>i</sub>²對X₁、X₂、X₁²、X₂²、X₁X₂跑輔助迴歸，得R²。</li>
+<li>H₀：輔助迴歸的係數全為0（同質變異）。檢定統計量nR²近似χ²(輔助迴歸中自變數的個數，這裡是5)，太大就拒絕。</li>
+</ol>這是大樣本檢定；不用假設異質變異的特定形式，但自變數多時輔助迴歸的項數會快速增加。</li>
+<li>其他常見檢定：Breusch-Pagan（只放原本的自變數）、Goldfeld-Quandt（依X排序後比較前後兩段的殘差變異）。</li>
+</ul>
+<h3>處理方法一：保留OLS係數，改用穩健標準誤</h3>
+<div class="eq">White SE(β̂₁) ＝ √[Σ(X<sub>i</sub>−X̄)²û<sub>i</sub>² ⁄ S<sub>XX</sub>²]　→　t ＝ β̂₁ ⁄ White SE</div>
+<ul>
+<li>把公式裡未知的σ<sub>i</sub>²換成û<sub>i</sub>²，大樣本下一致。</li>
+<li>這是現代實證論文的預設做法：不必知道變異數的形式（HC0–HC3，第13.3.2）。</li>
+</ul>
+<h3>處理方法二：加權最小平方法（WLS，GLS的特例）</h3>
+<ul>
+<li><b>σ<sub>i</sub>²已知</b>：整條式子除以σ<sub>i</sub>。Y<sub>i</sub>⁄σ<sub>i</sub>＝β₀(1⁄σ<sub>i</sub>)＋β₁(X<sub>i</sub>⁄σ<sub>i</sub>)＋u<sub>i</sub>⁄σ<sub>i</sub>，新誤差的變異數是1，回到同質變異。等價於最小化Σw<sub>i</sub>(Y<sub>i</sub>−Ŷ<sub>i</sub>)²，權重w<sub>i</sub>＝1⁄σ<sub>i</sub>²：變異大的觀察值權重小。注意轉換後的模型沒有一般的截距項。</li>
+<li><b>σ<sub>i</sub>²未知但假設形式</b>：例如Var(u<sub>i</sub>)＝σ²X<sub>i</sub>，就除以√X<sub>i</sub>，權重w<sub>i</sub>＝1⁄X<sub>i</sub>；Var(u<sub>i</sub>)＝σ²X<sub>i</sub>²，就除以X<sub>i</sub>。</li>
+<li>WLS的解：β̂₁<sup>*</sup>＝Σw<sub>i</sub>(X<sub>i</sub>−X̄<sup>*</sup>)(Y<sub>i</sub>−Ȳ<sup>*</sup>)⁄Σw<sub>i</sub>(X<sub>i</sub>−X̄<sup>*</sup>)²，其中X̄<sup>*</sup>、Ȳ<sup>*</sup>是加權平均。</li>
+<li>形式假設錯了，WLS的標準誤也會錯，所以實務上常用WLS再加穩健標準誤。</li>
+</ul>
+<h3>例子：線性機率模型一定有異質變異</h3>
+<ul>
+<li>Y只有0、1兩個值，E(Y<sub>i</sub>)＝p<sub>i</sub>＝β₀＋β₁X<sub>i</sub>。誤差在Y＝1時是1−p<sub>i</sub>，在Y＝0時是−p<sub>i</sub>。</li>
+<li>Var(u<sub>i</sub>)＝p<sub>i</sub>(1−p<sub>i</sub>)，隨X改變，所以必然異質變異。</li>
+<li>可行的WLS：先跑OLS得p̂<sub>i</sub>，再用權重1⁄[p̂<sub>i</sub>(1−p̂<sub>i</sub>)]跑一次；但p̂<sub>i</sub>落在0到1之外時無法使用，實務上直接用穩健標準誤（<a href="#chB4">B4</a>）。</li>
+</ul>`,plus:`
+<h3>穩健標準誤和WLS怎麼選</h3>
+<table class="stack"><thead><tr><th></th><th>穩健標準誤</th><th>WLS</th></tr></thead><tbody>
+<tr><td>係數</td><td>和OLS相同</td><td>不同（效率較高）</td></tr>
+<tr><td>需要知道變異數形式</td><td>不需要</td><td>需要</td></tr>
+<tr><td>現代論文</td><td>預設做法</td><td>較少，常用於彙總資料（以樣本數加權）</td></tr>
+</tbody></table>
+<h3>和其他章的關係</h3>
+<ul>
+<li>穩健、群聚標準誤的實務：<a href="#ch13">第13.3節</a>。</li>
+<li>穩健標準誤是大樣本結果：<a href="#chA2">A2</a>。</li>
+<li>彙總資料用逆變異數權重：<a href="#ch13">第13.4.1</a>。</li>
+</ul>`,
+paper:`表註寫「Robust standard errors」或「Heteroskedasticity-robust」就是White型標準誤；寫「clustered by firm」則同時處理異質變異和同一公司內的相關。財金論文幾乎不再單獨做White檢定，而是直接報告穩健或群聚標準誤。`,
+q:[['異質變異會讓OLS係數有偏誤嗎？','不會。只要E(u|X)＝0，OLS仍然不偏；問題在標準誤錯了、也不再是最有效率的估計量。'],['假設Var(uᵢ)＝σ²Xᵢ²，WLS要怎麼轉換？','整條式子除以Xᵢ，權重是1⁄Xᵢ²。']]},
+{n:'C6',t:'自我相關',e:'Autocorrelation (Serial Correlation)',core:`
+<h3>是什麼</h3>
+<div class="eq">Cov(u<sub>t</sub>, u<sub>s</sub>) ≠ 0（某些t ≠ s）</div>
+<ul>
+<li>常見於時間序列：這一期的衝擊延續到下一期。</li>
+<li>T筆資料的誤差有T(T−1)⁄2個共變數，未知參數比資料還多，所以要假設相關的形式。最常用的是一階自我迴歸AR(1)。</li>
+</ul>
+<h3>AR(1)誤差</h3>
+<div class="eq">u<sub>t</sub> ＝ ρu<sub>t−1</sub> ＋ ε<sub>t</sub>，　ε<sub>t</sub> iid N(0, σ<sub>ε</sub>²)，　|ρ| ＜ 1</div>
+<ul>
+<li>ε<sub>t</sub>叫白噪音，沒有任何規律。|ρ|＜1時u<sub>t</sub>是定態序列：平均數、變異數、各期共變數不隨時間改變。</li>
+<li>|ρ|≥1時不是定態。ρ＝1就是隨機漫步P<sub>t</sub>＝P<sub>t−1</sub>＋ε<sub>t</sub>，股價常被這樣描述。</li>
+<li>反覆代入：u<sub>t</sub>＝ε<sub>t</sub>＋ρε<sub>t−1</sub>＋ρ²ε<sub>t−2</sub>＋…，由此得到：</li>
+</ul>
+<div class="eq">E(u<sub>t</sub>) ＝ 0　　σ<sub>u</sub>² ＝ σ<sub>ε</sub>² ⁄ (1 − ρ²)　　Cov(u<sub>t</sub>, u<sub>t−s</sub>) ＝ ρ<sup>s</sup>σ<sub>u</sub>²　　Corr(u<sub>t</sub>, u<sub>t−s</sub>) ＝ ρ<sup>s</sup></div>
+<p>變異數不隨t改變，所以AR(1)本身仍是同質變異；問題出在不同期之間的相關，而且間隔越遠相關越弱。AR(2)是u<sub>t</sub>＝ρ₁u<sub>t−1</sub>＋ρ₂u<sub>t−2</sub>＋ε<sub>t</sub>。</p>
+<h3>後果</h3>
+<ul>
+<li>OLS仍然不偏（只要E(u|X)＝0），但不是BLUE。</li>
+<li>真正的Var(β̂₁)＝σ<sub>u</sub>²⁄S<sub>XX</sub>＋（誤差兩兩共變數組成的項），電腦只算第一項。ρ＞0且X也正相關時，通常會<b>低估標準誤</b>，t值被高估，容易得到假的顯著。</li>
+<li>迴歸式中若有落後的應變數Y<sub>t−1</sub>，自我相關還會讓OLS有偏誤且不一致。</li>
+</ul>
+<h3>診斷</h3>
+<ul>
+<li><b>殘差時間圖</b>：正自我相關時，殘差連續好幾期同號，像波浪；負自我相關時，殘差正負交替，像鋸齒。</li>
+<li><b>連檢定（runs test）</b>：數殘差符號的「連」數。＋＋＋＋－－－－－＋＋＋＋只有3連，太少代表正自我相關；正負一直交替則連數太多，代表負自我相關。缺點是只用到正負號，丟掉大小的資訊。</li>
+<li><b>Durbin-Watson檢定</b>：
+<div class="eq">d ＝ Σ<sub>t=2</sub><sup>T</sup>(û<sub>t</sub> − û<sub>t−1</sub>)² ⁄ Σ<sub>t=1</sub><sup>T</sup>û<sub>t</sub>² ≈ 2(1 − ρ̂)，　ρ̂ ＝ Σû<sub>t</sub>û<sub>t−1</sub> ⁄ Σû<sub>t</sub>²</div>
+<ul>
+<li>0≤d≤4：ρ̂＝0時d≈2，ρ̂→1時d→0，ρ̂→−1時d→4。</li>
+<li>查DW表得下界d<sub>L</sub>、上界d<sub>U</sub>（依顯著水準、自變數個數、T）。d＜d<sub>L</sub>拒絕H₀，有正自我相關；d<sub>U</sub>＜d＜4−d<sub>U</sub>不拒絕；d＞4−d<sub>L</sub>有負自我相關；落在d<sub>L</sub>～d<sub>U</sub>或4−d<sub>U</sub>～4−d<sub>L</sub>之間<b>無法判定</b>。</li>
+<li>限制：模型要有截距、自變數非隨機、不能有落後的應變數、只檢查一階。現代常改用Breusch-Godfrey檢定。</li>
+</ul></li>
+</ul>
+<h3>處理：準差分（GLS）</h3>
+<div class="eq">Y<sub>t</sub> − ρY<sub>t−1</sub> ＝ (1 − ρ)β₀ ＋ β₁(X<sub>t</sub> − ρX<sub>t−1</sub>) ＋ ε<sub>t</sub></div>
+<ul>
+<li>把第t期的式子減掉ρ倍的第t−1期，誤差剩下白噪音ε<sub>t</sub>，回到古典假設，再用OLS估計。</li>
+<li>新的截距估的是(1−ρ)β₀，要除以(1−ρ)才是β₀。ρ＝1時就是一般的差分。</li>
+<li><b>ρ未知</b>：先跑OLS得殘差，用û<sub>t</sub>對û<sub>t−1</sub>迴歸估ρ̂（或用ρ̂≈1−d⁄2），代入準差分式再跑一次。</li>
+<li><b>Cochrane-Orcutt疊代法</b>：用新的β̂算新殘差、再估ρ̂、再做準差分，反覆到ρ̂幾乎不再改變（收斂）為止。</li>
+<li>現代做法：保留OLS係數，改用Newey-West標準誤（同時處理異質變異和自我相關，第13.3.2）。</li>
+</ul>`,plus:`
+<h3>和財務資料的關係</h3>
+<ul>
+<li>日報酬的自我相關通常很弱，但報酬的絕對值或平方有很強的自我相關（波動群聚），那是GARCH處理的問題。</li>
+<li>用重疊期間的報酬（例如每天計算未來12個月報酬）一定產生自我相關，要用Newey-West，落後期數至少涵蓋重疊長度。</li>
+<li>面板資料中，同一家公司不同年度的誤差相關，用公司群聚標準誤處理（<a href="#ch13">第13.3節</a>、<a href="#chB1">B1</a>）。</li>
+</ul>
+<h3>假迴歸</h3>
+<p>兩個各自是隨機漫步（ρ＝1）的序列，即使毫無關係，對彼此跑迴歸也常得到很高的R²和顯著的t值，DW則非常小。經驗法則：R²＞DW時要懷疑是假迴歸，應改用差分或做共整合檢定。</p>`,
+paper:`時間序列迴歸的表註常見「Newey-West standard errors with 6 lags」。DW統計量在早期論文常列在表格底部，現在大多改報告群聚或HAC標準誤。`,
+q:[['DW＝0.4代表什麼？','ρ̂約為1−0.4⁄2＝0.8，有很強的正自我相關。'],['準差分後的截距估計值是2，ρ＝0.6，原模型的截距β₀是多少？','準差分式的截距是(1−ρ)β₀，所以β₀＝2⁄0.4＝5。']]},
+{n:'C7',t:'設定誤差與函數形式',e:'Specification Error and Functional Form',core:`
+<p>迴歸最大的限制是必須事先知道Y和自變數之間的函數形式。設定錯誤有兩種：放錯變數、用錯形式。</p>
+<h3>遺漏重要變數</h3>
+<div class="eq">真模型：Y ＝ β₀ ＋ β₁X₁ ＋ β₂X₂ ＋ u　　誤用：Y ＝ α₀ ＋ α₁X₁ ＋ v，v ＝ β₂X₂ ＋ u</div>
+<ul>
+<li>E(v)＝β₂X₂≠0，而且Cov(X₁, v)＝β₂Cov(X₁, X₂)：遺漏的變數跑進誤差，和X₁相關，違反外生性。</li>
+</ul>
+<div class="eq">E(α̂₁) ＝ β₁ ＋ β₂ × S<sub>12</sub>⁄S<sub>11</sub>　　plim α̂₁ ＝ β₁ ＋ β₂ × Cov(X₁, X₂)⁄Var(X₁)</div>
+<ul>
+<li>有偏誤，而且樣本再大也不會消失（不一致）。</li>
+<li>偏誤方向看β₂和S<sub>12</sub>的符號：同號高估，異號低估。只有X₁、X₂無關（S<sub>12</sub>＝0）時才沒有偏誤。</li>
+<li>這就是<a href="#chC1">C1</a>簡單與偏迴歸關係式的期望值版本，也是<a href="#ch8">第8章</a>的遺漏變數偏誤。</li>
+</ul>
+<h3>加入不重要的變數</h3>
+<div class="eq">真模型：Y ＝ β₀ ＋ β₁X₁ ＋ u（β₂＝0）　　誤用：Y ＝ β₀ ＋ β₁X₁ ＋ β₂X₂ ＋ u</div>
+<ul>
+<li>β̂₁仍然不偏、一致，β̂₂的期望值是0。</li>
+<li>代價是效率：Var(β̂₁)＝σ²⁄[S<sub>11</sub>(1−r<sub>12</sub>²)]，比只放X₁時的σ²⁄S<sub>11</sub>大。X₂和X₁越相關，損失越大。</li>
+<li>兩種錯誤比較：漏放會有偏誤，多放只是比較不精確。所以理論上該放的變數寧可放。</li>
+</ul>
+<h3>選模型的標準</h3>
+<div class="eq">AIC ＝ ln(RSS⁄n) ＋ 2k⁄n　　SIC（BIC）＝ ln(RSS⁄n) ＋ k·ln(n)⁄n　　兩者都是越小越好</div>
+<ul>
+<li>R²不能用（只升不降）；R̄²、AIC、SIC都會懲罰變數個數。</li>
+<li>SIC的懲罰k·ln(n)⁄n在n≥8時比AIC的2k⁄n重，所以SIC偏好較精簡的模型。兩者也常寫成指數形式或乘以n，但排序結果相同。</li>
+</ul>
+<h3>逐步迴歸</h3>
+<ul>
+<li><b>前向選擇</b>：先從所有單變數模型中挑|t|最大且超過臨界值的變數放進去；再固定它，加入剩下變數中|t|最大的；直到沒有新變數的|t|超過臨界值為止。</li>
+<li><b>後向剔除</b>：從全部變數開始，每次拿掉|t|最小且不顯著的那一個。</li>
+<li>提醒：逐步迴歸適合預測或探索，不適合因果推論。它挑出來的模型會讓係數和顯著性偏高，而且可能把混淆變數刪掉。The Effect作者也不建議依顯著性刪變數（<a href="#ch13">第13.2.2</a>），變數選擇應該照因果圖（第6–8章）；需要自動選變數可以用LASSO。</li>
+</ul>
+<h3>可以線性化的函數形式</h3>
+<table class="stack"><thead><tr><th>模型</th><th>迴歸式</th><th>原始關係</th><th>β₁的意思</th></tr></thead><tbody>
+<tr><td>線性</td><td>Y＝β₀＋β₁X</td><td></td><td>X多1單位，Y多β₁單位</td></tr>
+<tr><td>線性-對數</td><td>Y＝β₀＋β₁lnX</td><td>e<sup>Y</sup>＝AX<sup>B</sup></td><td>X多1%，Y多β₁⁄100單位</td></tr>
+<tr><td>對數-線性</td><td>lnY＝β₀＋β₁X</td><td>Y＝AB<sup>X</sup></td><td>X多1單位，Y約多100β₁%</td></tr>
+<tr><td>雙對數</td><td>lnY＝β₀＋β₁lnX</td><td>Y＝AX<sup>B</sup></td><td>X多1%，Y多β₁%（彈性）</td></tr>
+<tr><td>倒數</td><td>Y＝β₀＋β₁(1⁄X)</td><td></td><td>X越大，影響越小，Y趨近β₀</td></tr>
+<tr><td>二次</td><td>Y＝β₀＋β₁X＋β₂X²</td><td></td><td>X的效果＝β₁＋2β₂X，會隨X改變</td></tr>
+</tbody></table>
+<ul>
+<li>這些模型對係數都是線性的，所以能用OLS；「線性」指的是參數，不是X。</li>
+<li>殘差圖呈現彎曲形狀，常表示少了二次項或該取對數。</li>
+<li>計算機的迴歸模式（例如統計模式下的二次、對數、指數、倒數迴歸）就是上表這幾種形式。</li>
+</ul>
+<h3>二元應變數</h3>
+<ul>
+<li>Y只有0、1時，常見模型有線性機率模型（LPM）、Logit、Probit、Tobit（應變數在某值被截斷）。</li>
+<li>LPM：E(Y<sub>i</sub>)＝p<sub>i</sub>＝β₀＋β₁X<sub>i</sub>。問題一是異質變異，Var(u<sub>i</sub>)＝p<sub>i</sub>(1−p<sub>i</sub>)（C5）；問題二是只有X介於−β₀⁄β₁和(1−β₀)⁄β₁之間時，預測機率才會落在0到1之間，樣本外的X可能得到負的機率或大於1的機率。</li>
+<li>Logit：勝算p⁄(1−p)取對數後和X成線性，ln[p⁄(1−p)]＝β₀＋β₁X，所以p＝e<sup>β₀＋β₁X</sup>⁄(1＋e<sup>β₀＋β₁X</sup>)，一定介於0和1之間，呈S形（詳見<a href="#chB4">B4</a>）。</li>
+</ul>`,plus:`
+<h3>檢查函數形式的工具</h3>
+<ul>
+<li>殘差對Ŷ或各個X的圖。</li>
+<li>RESET檢定：把Ŷ²、Ŷ³加進原模型，用F檢定它們是否顯著；顯著代表函數形式可能有誤。</li>
+<li>比較Y和lnY兩種模型不能直接比R²，可以把Y標準化成幾何平均後再比較（Box-Cox）。</li>
+</ul>
+<h3>和因果推論的連結</h3>
+<p>本站第5–8章用因果圖決定控制變數，正是在處理「遺漏重要變數」；第11章的穩健性檢驗（換控制變數、換函數形式）則是在檢查設定誤差會不會改變結論。</p>`,
+paper:`論文的穩健性表常見「alternative specifications」：加入更多控制變數、改用對數、加入二次項。結果在這些設定下都穩定，代表主結果不太受設定誤差影響。`,
+q:[['真模型中β₂＞0，X₁和X₂負相關，只用X₁跑迴歸，α̂₁會高估還是低估β₁？','低估：偏誤＝β₂×S₁₂⁄S₁₁，正乘負得負。'],['同一筆資料，AIC選了5個變數的模型、SIC選了3個變數的模型，為什麼？','SIC對變數個數的懲罰較重（n≥8時k·ln n⁄n＞2k⁄n），所以偏好較精簡的模型。']]}
 
 ];
 
@@ -1842,6 +2307,103 @@ add('12',fig('每種工具都對應一張「樣板圖」：把你的因果圖對
 {const p=P(0,10,0,.3);let o=axes(p,'X','X多1單位時P(y=1)的變動');const f=x=>{const z=(x-5)*1.1,e=Math.exp(-z);return 1.1*e/(1+e)**2};o+=pl(p,rg(0,10,100).map(x=>[x,f(x)]),'la');
  let s=0;for(let i=0;i<200;i++)s+=f(rng()*10);o+=hl(p,s/200)+T(p.x(9.8),p.y(.125),'虛線＝AME','','end')+T(p.x(9.8),p.y(.285),'中間最大，兩端趨近0','ta','end');
  add('B4',fig('Logit的邊際效果因人而異，平均邊際效果（AME，虛線）把每個人的邊際效果平均起來報告',o))}
+}
+
+
+/* C series figures */
+{const rng=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(4242);
+const nrm=()=>(rng()+rng()+rng()+rng()-2)*1.73;
+const DEFS='<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mk"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mka"/></marker></defs>';
+const fig=(cap,inner,w=440,h=260)=>`<figure class="fg"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap}">${DEFS}${inner}</svg><figcaption>${cap}</figcaption></figure>`;
+const T=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const tw=t=>[...t].reduce((s,ch)=>s+(/[\u0000-\u00ff]/.test(ch)?9.5:16.5),0);
+function dag(N,E){let o='';const G={};
+  for(const k in N){const [x,y,t,kd='']=N[k];const w=Math.max(54,tw(t)+24),h=34;G[k]={x,y,w,h};
+    o+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="10" class="nb ${kd.split('').map(c=>'n'+c).join(' ')}"/>`+T(x,y+5,t,kd.includes('h')?'ta':'')}
+  let e='';for(const [a,b,kd='']of E){const A=G[a],B=G[b],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy);
+    const ta=Math.min(A.w/2/Math.abs(dx||1e-9),A.h/2/Math.abs(dy||1e-9)),tb=Math.min(B.w/2/Math.abs(dx||1e-9),B.h/2/Math.abs(dy||1e-9));
+    const p=4/L,x1=A.x+dx*(ta+p),y1=A.y+dy*(ta+p),x2=B.x-dx*(tb+p),y2=B.y-dy*(tb+p);
+    e+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="e ${kd.includes('a')?'ea':''} ${kd.includes('u')?'ld':''}"/>`}
+  return e+o}
+function P(x0,x1,y0,y1,b={l:50,r:420,t:20,bt:215}){return{x:v=>b.l+(v-x0)/(x1-x0)*(b.r-b.l),y:v=>b.bt-(v-y0)/(y1-y0)*(b.bt-b.t),b}}
+const axes=(p,xl,yl)=>`<path d="M${p.b.l},${p.b.t-5}V${p.b.bt}H${p.b.r+8}" class="ax"/>`+T((p.b.l+p.b.r)/2,p.b.bt+30,xl,'tm')+(yl?`<text x="16" y="${(p.b.t+p.b.bt)/2}" transform="rotate(-90 16 ${(p.b.t+p.b.bt)/2})" text-anchor="middle" class="tm">${yl}</text>`:'');
+const box=p=>`<path d="M${p.b.l},${p.b.t-5}V${p.b.bt}H${p.b.r+5}" class="ax"/>`;
+const pl=(p,pts,c)=>`<polyline points="${pts.map(([a,b])=>p.x(a).toFixed(1)+','+p.y(b).toFixed(1)).join(' ')}" class="${c}"/>`;
+const dot=(p,a,b,c='pt',r=3.5)=>`<circle cx="${p.x(a).toFixed(1)}" cy="${p.y(b).toFixed(1)}" r="${r}" class="${c}"/>`;
+const rg=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+const hl=(p,y,c='ln ld')=>`<line x1="${p.b.l}" y1="${p.y(y)}" x2="${p.b.r}" y2="${p.y(y)}" class="${c}"/>`;
+const bar=(p,x,w,v,c)=>`<rect x="${p.x(x-w/2)}" y="${p.y(Math.max(v,0))}" width="${p.x(w)-p.x(0)}" height="${Math.abs(p.y(v)-p.y(0))}" class="${c}"/>`;
+const add=(k,...f)=>{F[k]=(F[k]||[]).concat(f)};
+
+/* C1 */
+add('C1',fig('偏迴歸係數＝先濾掉X₂，再看剩下的部分（FWL定理）',dag({y:[110,40,'Y對X₂迴歸'],x:[330,40,'X₁對X₂迴歸'],ry:[110,120,'殘差：Y的獨有部分'],rx:[330,120,'殘差：X₁的獨有部分'],b:[220,205,'兩組殘差互相迴歸，斜率＝多元迴歸係數','h']},[['y','ry'],['x','rx'],['ry','b','a'],['rx','b','a']]),440,235));
+{const n=30,R=[.40,.55,.62,.65,.665,.675,.68,.684,.687],ks=R.map((_,i)=>i+2),A=R.map((r,i)=>1-(1-r)*(n-1)/(n-ks[i]));
+ const p=P(2,10,.3,.75,{l:60,r:410,t:20,bt:200});let o=axes(p,'係數個數k（n＝30）','');[.4,.5,.6,.7].forEach(v=>o+=T(p.b.l-8,p.y(v)+5,v.toFixed(1),'tm','end'));
+ o+=pl(p,ks.map((k,i)=>[k,R[i]]),'ln')+pl(p,ks.map((k,i)=>[k,A[i]]),'la');
+ const im=A.indexOf(Math.max(...A));o+=dot(p,ks[im],A[im],'pa',5)+T(p.x(10),p.y(R[8])-10,'R²只升不降','','end')+T(p.x(10),p.y(A[8])+24,'調整後R²先升後降','ta','end')+T(p.x(ks[im]),p.y(A[im])-12,'最高點','ta');
+ add('C1',fig('每多放一個變數，R²一定不會下降；調整後R²扣掉自由度，新變數的|t|小於1時就下降（數字為示意）',o,440,240))}
+
+/* C2 */
+{const p=P(-3,3,-3,3,{l:70,r:370,t:20,bt:250});const cx=p.x(0),cy=p.y(0);let o=`<line x1="${p.b.l}" y1="${cy}" x2="${p.b.r}" y2="${cy}" class="ax"/><line x1="${cx}" y1="${p.b.t}" x2="${cx}" y2="${p.b.bt}" class="ax"/>`+T(p.b.r+6,cy+5,'β₁','tm','start')+T(cx+8,p.b.t+4,'β₂','tm','start');
+ const u=(p.x(1)-p.x(0));o+=`<ellipse cx="${cx}" cy="${cy}" rx="${2.9*u}" ry="${.95*u}" transform="rotate(-40 ${cx} ${cy})" class="la"/>`;
+ o+=`<rect x="${p.x(-2)}" y="${p.y(2)}" width="${4*u}" height="${4*u}" class="ln ld"/>`;
+ o+=dot(p,0,0,'pt',5)+dot(p,1.3,-1.5,'pa',6)+T(p.x(1.3),p.y(-1.5)+28,'估計值','ta');
+ o+=T(220,p.b.bt+28,'虛線方框：兩個t檢定都不拒絕','')+T(220,p.b.bt+52,'橘色橢圓：聯合F檢定不拒絕','ta');
+ add('C2',fig('H₀：β₁＝β₂＝0，兩種檢定的不拒絕範圍都以原點為中心。橘點在方框內、橢圓外：兩個t都不顯著，聯合F卻拒絕H₀',o,440,310))}
+{const p=P(0,10,0,22,{l:50,r:420,t:20,bt:210});let o=axes(p,'X','Y');const A=[],B=[];
+ for(let i=0;i<22;i++){const x=rng()*10;A.push([x,2+1*x+nrm()*1.3])}
+ for(let i=0;i<22;i++){const x=rng()*10;B.push([x,3+1.5*x+nrm()*1.3])}
+ A.forEach(([x,y])=>o+=dot(p,x,y,'pt'));B.forEach(([x,y])=>o+=dot(p,x,y,'pa'));
+ o+=pl(p,[[0,2],[10,12]],'ln')+pl(p,[[0,3],[10,18]],'la')+pl(p,[[0,1.6],[10,16.3]],'ln ld');
+ o+=T(p.x(10),p.y(12)+22,'前期','','end')+T(p.x(9.6),p.y(18)-10,'後期','ta','end')+T(p.x(.3),p.y(20),'虛線：合併成一條線','tm','start');
+ add('C2',fig('Chow檢定：兩段各自配一條線的殘差，比合併成一條線的殘差小得多，就代表係數改變了',o))}
+
+/* C3 */
+{let o='';const cs=[['重合','β₂＝0、β₃＝0',[0,1],[0,1]],['平行','β₂≠0、β₃＝0',[1.2,1],[0,1]],['共點','β₂＝0、β₃≠0',[0,1.6],[0,1]],['相異','β₂≠0、β₃≠0',[1.2,1.6],[0,1]]];
+ cs.forEach(([nm,cond,m,f],i)=>{const ox=(i%2)*220,oy=Math.floor(i/2)*150;const p=P(0,4,0,8,{l:ox+30,r:ox+200,t:oy+30,bt:oy+120});
+  o+=box(p)+pl(p,[[0,f[0]],[4,f[0]+4*f[1]]],'ln')+pl(p,[[0,m[0]],[4,m[0]+4*m[1]]],i===0?'la ld':'la')+T(ox+30,oy+18,nm,'','start')+T(ox+200,oy+18,cond,'tm','end')});
+ o+=T(220,298,'橘線：男　黑線：女（基準類）','tm');
+ add('C3',fig('ANCOVA的四種情況：Y＝β₀＋β₁X＋β₂M＋β₃XM',o,440,310))}
+{const p=P(0,4.6,0,52,{l:50,r:420,t:30,bt:210});let o=axes(p,'','平均銷售');const v=[40,48,35,42],nm=['春','夏','秋','冬（基準）'],d=['−2','＋6','−7',''];
+ v.forEach((y,i)=>{o+=bar(p,i+.7,.6,y,i===3?'brm':'bra')+T(p.x(i+.7),p.b.bt+24,nm[i],'tm')+(d[i]?T(p.x(i+.7),p.y(y)-8,d[i],'ta'):T(p.x(i+.7),p.y(y)-8,'截距＝42'))});
+ o+=hl(p,42);
+ add('C3',fig('以冬季為基準類：截距是冬季平均42，其他係數是各季和冬季的差，Ŷ＝42−2D春＋6D夏−7D秋',o,440,250))}
+
+/* C4 */
+{const p=P(0,1,0,22,{l:55,r:410,t:20,bt:200});let o=axes(p,'輔助迴歸的R²ⱼ','VIF');[1,10,20].forEach(v=>o+=T(p.b.l-8,p.y(v)+5,v,'tm','end'));[0,.9].forEach(v=>o+=T(p.x(v),p.b.bt+18,v,'tm'));
+ o+=pl(p,rg(0,.955,80).map(r=>[r,1/(1-r)]),'la')+hl(p,10)+`<line x1="${p.x(.9)}" y1="${p.y(0)}" x2="${p.x(.9)}" y2="${p.y(10)}" class="ln ld"/>`+dot(p,.9,10,'pa',5)+T(p.x(.86),p.y(10)-12,'R²ⱼ＝0.9時VIF＝10','ta','end')+T(p.x(.05),p.y(3.5),'R²ⱼ＝0.5時VIF只有2','tm','start');
+ add('C4',fig('VIF＝1⁄(1−R²ⱼ)：輔助迴歸的R²超過0.8之後，變異數急速膨脹',o,440,240))}
+{let o='';[[0,2,'X在0到2之間：r≈0.97'],[-2,2,'X在−2到2之間：r≈0']].forEach(([a,b,t],i)=>{const ox=i*220;const p=P(-2,2,0,4,{l:ox+30,r:ox+205,t:30,bt:170});o+=box(p);
+  for(let j=0;j<18;j++){const x=a+(b-a)*rng();o+=dot(p,x,x*x,i?'pt':'pa',3.5)}o+=T(ox+117,198,t,i?'tm':'ta')+T(p.b.r+6,p.b.bt+5,'X','tm','start')+T(ox+22,p.b.t-10,'X²','tm')});
+ add('C4',fig('二次模型的共線：X只取正值且範圍小時，X和X²幾乎是一條直線；先把X減掉平均再平方可以降低相關',o,440,215))}
+
+/* C5 */
+{let o='';const t=['帶狀：同質變異','喇叭狀：異質變異','彎曲：函數形式錯'];[0,1,2].forEach(i=>{const ox=i*147;const p=P(0,10,-6,6,{l:ox+14,r:ox+140,t:30,bt:170});o+=`<path d="M${p.b.l},${p.b.t-5}V${p.b.bt}" class="ax"/>`+hl(p,0,'ax');
+  for(let j=0;j<26;j++){const x=rng()*10;let y=nrm();if(i===1)y*=.15+.45*x/2;if(i===2)y=y*.6+3.6-((x-5)**2)*.3;o+=dot(p,x,Math.max(-5.8,Math.min(5.8,y)),i===0?'pt':'pa',3)}
+  o+=T(ox+77,196,t[i],i===0?'tm':'ta')});o+=T(20,20,'殘差','tm','start')+T(430,20,'橫軸：X或Ŷ','tm','end');
+ add('C5',fig('殘差圖：帶狀沒問題；喇叭狀代表異質變異；彎曲代表少了二次項或該取對數',o,440,210))}
+{const p=P(0,10,0,22,{l:50,r:420,t:20,bt:210});let o=axes(p,'X','Y');
+ for(let j=0;j<45;j++){const x=.5+rng()*9.5,y=2+1.5*x+nrm()*.55*Math.sqrt(x)*1.4;const w=1/x;o+=`<circle cx="${p.x(x).toFixed(1)}" cy="${p.y(Math.min(21.5,y)).toFixed(1)}" r="${(2.5+3.5*Math.sqrt(w)).toFixed(1)}" class="pa" style="opacity:${(.25+.7*Math.sqrt(w)).toFixed(2)}"/>`}
+ o+=pl(p,[[0,2],[10,17]],'ln')+T(p.x(.4),p.y(20),'Var(u)＝σ²X','','start')+T(p.x(.4),p.y(17.3),'WLS權重＝1⁄X：越右邊的點越淡','tm','start');
+ add('C5',fig('WLS：變異大的觀察值提供的資訊較少，給較小的權重；點的大小和深淺代表權重',o))}
+
+/* C6 */
+{let o='';const pos=[],neg=[];let u=0;for(let t=0;t<24;t++){u=.85*u+nrm()*.6;pos.push(u)}u=0;for(let t=0;t<24;t++){u=-.8*u+nrm()*.6;neg.push(u)}
+ [[pos,'ρ＞0：連續同號，像波浪'],[neg,'ρ＜0：正負交替，像鋸齒']].forEach(([s,t],i)=>{const ox=i*220;const m=Math.max(...s.map(Math.abs))*1.1;const p=P(0,23,-m,m,{l:ox+20,r:ox+205,t:30,bt:170});
+  o+=`<path d="M${p.b.l},${p.b.t-5}V${p.b.bt}" class="ax"/>`+hl(p,0,'ax')+pl(p,s.map((v,j)=>[j,v]),i?'la':'ln')+s.map((v,j)=>dot(p,j,v,i?'pa':'pt',2.8)).join('')+T(ox+112,198,t,i?'ta':'')});
+ o+=T(20,20,'殘差','tm','start')+T(430,20,'橫軸：時間t','tm','end');
+ add('C6',fig('殘差時間圖：正自我相關時殘差成段地在0的同一側；負自我相關時每期換邊',o,440,210))}
+{const p=P(0,4,0,1,{l:30,r:410,t:20,bt:120});let o=`<line x1="${p.x(0)}" y1="${p.y(.5)}" x2="${p.x(4)}" y2="${p.y(.5)}" class="ax"/>`;const dL=1,dU=1.5;
+ [[0,dL,'brm','拒絕：ρ＞0'],[dL,dU,'sg','無法判定'],[dU,4-dU,'','不拒絕'],[4-dU,4-dL,'sg','無法判定'],[4-dL,4,'brm','拒絕：ρ＜0']].forEach(([a,b,c,t],i)=>{if(c)o+=`<rect x="${p.x(a)}" y="${p.y(.75)}" width="${p.x(b)-p.x(a)}" height="${p.y(.25)-p.y(.75)}" class="${c}"/>`;o+=T(p.x((a+b)/2),i%2?p.y(1.05):p.y(.85)-0,t,i===2?'ta':'tm')});
+ [[0,'0'],[dL,'d_L'],[dU,'d_U'],[2,'2'],[4-dU,'4−d_U'],[4-dL,'4−d_L'],[4,'4']].forEach(([x,t])=>o+=`<line x1="${p.x(x)}" y1="${p.y(.42)}" x2="${p.x(x)}" y2="${p.y(.58)}" class="ax"/>`+T(p.x(x),p.y(.08),t.replace('_',''),'tm'));
+ add('C6',fig('Durbin-Watson的決策區間：d接近2代表沒有一階自我相關；下界dL、上界dU依顯著水準、自變數個數和T查表',o,440,150))}
+
+/* C7 */
+add('C7',fig('遺漏X₂時，X₁的係數吸收了「X₁→X₂→Y」這條路：偏誤＝β₂×S₁₂⁄S₁₁',dag({x1:[80,110,'X₁'],x2:[220,35,'X₂（被漏掉）','u'],y:[360,110,'Y','h']},[['x1','y','a'],['x2','y'],['x1','x2']])+T(150,62,'S₁₂','tm','end')+T(300,62,'β₂','tm','start')+T(220,170,'β₂和S₁₂同號：高估　異號：低估','ta'),440,190));
+{let o='';const cs=[['線性-對數','Y＝β₀＋β₁lnX',x=>Math.log(x)],['對數-線性','lnY＝β₀＋β₁X',x=>Math.exp(.45*x)/9],['雙對數','lnY＝β₀＋β₁lnX',x=>Math.pow(x,.5)*1.2],['倒數','Y＝β₀＋β₁⁄X',x=>3-2.4/x]];
+ cs.forEach(([nm,eq,f],i)=>{const ox=(i%2)*220,oy=Math.floor(i/2)*140;const xs=rg(.4,5,60),ys=xs.map(f),y0=Math.min(...ys),y1=Math.max(...ys);const p=P(0,5,y0,y1,{l:ox+30,r:ox+200,t:oy+42,bt:oy+118});
+  o+=box(p)+pl(p,xs.map((x,j)=>[x,ys[j]]),'la')+T(ox+30,oy+18,nm,'','start')+T(ox+30,oy+36,eq,'tm','start')});
+ add('C7',fig('四種可以線性化的函數形式：對參數是線性的，所以都能用OLS估計',o,440,290))}
 }
 
 const ST={
@@ -2406,7 +2968,167 @@ Q('B3',
   {q:'係數0.7，某人預測機率0.2，他的邊際效果是？',o:['0.14','0.112','0.7','0.2'],a:1,e:'β×P×(1−P)＝0.7×0.2×0.8＝0.112。'})}
 }
 
-const LB={"8": {"t": "遺漏變數偏誤：親眼看係數偏掉", "i": "產生一筆「已知真實效果是2」的資料，比較漏掉和控制混淆變數Z的結果，並用OVB公式驗證。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(42)\nn = 1000\nZ = rng.normal(size=n)                    # 混淆變數（例如能力）\nX = 0.5 * Z + rng.normal(size=n)          # X受Z影響\nY = 1 + 2 * X + 3 * Z + rng.normal(size=n)  # 真實效果：X→Y＝2\ndf = pd.DataFrame({'Y': Y, 'X': X, 'Z': Z})\n\nshort = smf.ols('Y ~ X', df).fit()        # 漏掉Z\nlong_ = smf.ols('Y ~ X + Z', df).fit()    # 控制Z\ndelta = smf.ols('Z ~ X', df).fit().params['X']\nprint('漏掉Z的係數：', round(short.params['X'], 3))\nprint('控制Z的係數：', round(long_.params['X'], 3))\nprint('用公式預測：2 + 3 × δ =', round(2 + 3 * delta, 3))\n", "o": "漏掉Z的係數： 3.132\n控制Z的係數： 1.974\n用公式預測：2 + 3 × δ = 3.141", "r": "漏掉Z時係數約3.1，控制Z後回到約2；用公式2＋3×δ算出的數字和漏掉Z的係數幾乎一樣。"}, "13": {"t": "同一個係數，三種標準誤", "i": "50家公司各20年，X和誤差都在公司內相關。比較一般、穩健和公司群聚標準誤。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(1)\nG, m = 50, 20                              # 50家公司 × 20年\nfirm = np.repeat(np.arange(G), m)\nX = rng.normal(size=G)[firm] + rng.normal(size=G * m)   # X在公司內相關\nu = rng.normal(size=G)[firm] * 2 + rng.normal(size=G * m)  # 誤差也在公司內相關\nY = 1 + 0.3 * X + u\ndf = pd.DataFrame({'Y': Y, 'X': X, 'firm': firm})\n\nm0 = smf.ols('Y ~ X', df).fit()                                   # 一般\nm1 = smf.ols('Y ~ X', df).fit(cov_type='HC3')                     # 穩健\nm2 = smf.ols('Y ~ X', df).fit(cov_type='cluster', cov_kwds={'groups': df['firm']})  # 群聚\nfor name, r in [('一般', m0), ('穩健HC3', m1), ('公司群聚', m2)]:\n    print(f\"{name:6s} 係數={r.params['X']:.3f}  標準誤={r.bse['X']:.3f}  t={r.tvalues['X']:.2f}\")\nprint(m2.summary().tables[1])\n", "o": "一般     係數=0.368  標準誤=0.052  t=7.07\n穩健HC3  係數=0.368  標準誤=0.048  t=7.69\n公司群聚   係數=0.368  標準誤=0.112  t=3.29\n==============================================================================\n                 coef    std err          z      P>|z|      [0.025      0.975]\n------------------------------------------------------------------------------\nIntercept      0.8994      0.272      3.302      0.001       0.366       1.433\nX              0.3680      0.112      3.290      0.001       0.149       0.587\n==============================================================================", "r": "係數完全相同，但群聚標準誤是一般標準誤的兩倍多，t值從7掉到3左右。讀論文時務必看表註寫的是哪一種。"}, "15": {"t": "蒙地卡羅：重複1,000次", "i": "每次重新產生資料，比較三種情況的估計值分配：正確控制、漏掉混淆、X有衡量誤差。", "c": "import numpy as np\nrng = np.random.default_rng(0)\ndef one_sample(n=500):\n    Z = rng.normal(size=n)\n    X = 0.5 * Z + rng.normal(size=n)\n    Y = 2 * X + 3 * Z + rng.normal(size=n)       # 真實效果2\n    X_noisy = X + rng.normal(size=n)             # X量不準（衡量誤差）\n    ols = lambda x, y: np.polyfit(x, y, 1)[0]\n    A = np.column_stack([np.ones(n), X, Z])\n    full = np.linalg.lstsq(A, Y, rcond=None)[0][1]\n    return full, ols(X, Y), ols(X_noisy, Y - 3 * Z)\nres = np.array([one_sample() for _ in range(1000)])\nfor name, col in zip(['控制Z（正確）', '漏掉Z', 'X有衡量誤差'], res.T):\n    print(f'{name:10s} 平均={col.mean():.3f}  標準差={col.std():.3f}')\n", "o": "控制Z（正確）    平均=2.001  標準差=0.044\n漏掉Z        平均=3.200  標準差=0.114\nX有衡量誤差     平均=1.108  標準差=0.052", "r": "控制Z的平均≈2.00（不偏）；漏掉Z≈3.2（高估）；X有衡量誤差≈1.1（往0衰減）。這就是第8章與第23章說的兩種偏誤。"}, "16": {"t": "固定效果：混合OLS與PanelOLS", "i": "好公司（固定特質高）的X反而低，混合OLS會被誤導；用公司和年份雙向固定效果，標準誤以公司群聚。", "c": "import numpy as np, pandas as pd\nfrom linearmodels.panel import PanelOLS\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(3)\nN, T = 200, 6\nfirm = np.repeat(np.arange(N), T); year = np.tile(np.arange(T), N)\nalpha = rng.normal(size=N)[firm] * 3          # 公司固定特質（如管理能力）\nX = -0.8 * alpha + rng.normal(size=N * T)     # 好公司X反而低\nY = alpha + 1.0 * X + rng.normal(size=N * T)  # 真實效果1.0\ndf = pd.DataFrame({'Y': Y, 'X': X, 'firm': firm, 'year': year})\n\nprint('混合OLS：', round(smf.ols('Y ~ X', df).fit().params['X'], 3))\np = df.set_index(['firm', 'year'])\nfe = PanelOLS.from_formula('Y ~ X + EntityEffects + TimeEffects', p).fit(cov_type='clustered', cluster_entity=True)\nprint('雙向固定效果：', round(fe.params['X'], 3), ' 群聚標準誤：', round(fe.std_errors['X'], 3))\n", "o": "混合OLS： -0.089\n雙向固定效果： 0.966  群聚標準誤： 0.037", "r": "混合OLS估到接近0甚至為負，雙向固定效果估回約1.0（真值1.0）。"}, "17": {"t": "事件研究：估計期、AR、CAR", "i": "模擬一檔股票，事件日真的多了3%報酬。用事件前第250到第30日估市場模型，再算事件窗的異常報酬。", "c": "import numpy as np, pandas as pd\nimport statsmodels.api as sm\nrng = np.random.default_rng(7)\ndays = np.arange(-250, 11)                     # 相對事件日\nrm = rng.normal(0.0004, 0.01, len(days))       # 市場報酬\nr = 0.0002 + 1.2 * rm + rng.normal(0, 0.008, len(days))\nr[days == 0] += 0.03                           # 事件日真的多了3%\ndf = pd.DataFrame({'day': days, 'r': r, 'rm': rm})\n\nest = df[(df.day >= -250) & (df.day <= -30)]   # 估計期\nmm = sm.OLS(est.r, sm.add_constant(est.rm)).fit()\na, b = mm.params; sd = mm.resid.std()\nwin = df[(df.day >= -1) & (df.day <= 1)].copy()\nwin['AR'] = win.r - (a + b * win.rm)\ncar = win.AR.sum(); t = car / (sd * np.sqrt(len(win)))\nprint(f'α={a:.5f}  β={b:.3f}')\nprint(win[['day', 'AR']].round(4).to_string(index=False))\nprint(f'CAR[-1,+1]={car:.4f}  t={t:.2f}')\nprint(f\"只看事件日AR的t={win.AR[win.day == 0].iloc[0] / sd:.2f}\")\n", "o": "α=-0.00038  β=1.180\n day      AR\n  -1 -0.0005\n   0  0.0292\n   1 -0.0085\nCAR[-1,+1]=0.0202  t=1.56\n只看事件日AR的t=3.91", "r": "事件日AR約2.9%、t值約3.9；但三天加總的CAR多納入兩天雜訊，t值只有1.56。事件窗不是越寬越好。"}, "18": {"t": "DID迴歸與事件研究圖的係數", "i": "100個單位、8期，前50個單位在第5期起受政策影響，真實效果2。標準誤以單位群聚。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(5)\nunits, T = 100, 8\nd = pd.DataFrame([(i, t) for i in range(units) for t in range(T)], columns=['unit', 't'])\nd['treat'] = (d.unit < 50).astype(int)        # 前50個單位是處理組\nd['post'] = (d.t >= 5).astype(int)            # 第5期起政策生效\nu = rng.normal(size=units)[d.unit] * 2        # 單位固定差異\nd['Y'] = 10 + u + 0.5 * d.t + 3 * d.treat + 2.0 * d.treat * d.post + rng.normal(size=len(d))\n\ndid = smf.ols('Y ~ treat * post', d).fit(cov_type='cluster', cov_kwds={'groups': d.unit})\nprint('DID係數（真值2）：', round(did.params['treat:post'], 3), ' 標準誤：', round(did.bse['treat:post'], 3))\n# 事件研究：以第4期為基準\nfor k in range(T):\n    d[f'e{k}'] = ((d.t == k) & (d.treat == 1)).astype(int)\nf = 'Y ~ ' + ' + '.join(f'e{k}' for k in range(T) if k != 4) + ' + C(unit) + C(t)'\nes = smf.ols(f, d).fit(cov_type='cluster', cov_kwds={'groups': d.unit})\nprint('事件研究係數（基準第4期）：', {k: round(float(es.params[f'e{k}']), 2) for k in range(T) if k != 4})\n", "o": "DID係數（真值2）： 2.139  標準誤： 0.149\n事件研究係數（基準第4期）： {0: 0.09, 1: 0.03, 2: -0.25, 3: -0.18, 5: 2.11, 6: 1.96, 7: 2.15}", "r": "DID係數約2.1；事件研究中第0到3期係數接近0（沒有事前趨勢），第5到7期都在2附近。"}, "19": {"t": "OLS與2SLS", "i": "量不到的能力同時提高教育和薪資；工具Z（例如抽籤）只影響教育。真實教育報酬0.10。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nfrom linearmodels.iv import IV2SLS\nrng = np.random.default_rng(11)\nn = 20000\nability = rng.normal(size=n)                  # 量不到的能力\nZ = rng.binomial(1, 0.5, n)                   # 工具：例如抽籤\neduc = 12 + 1.0 * Z + 0.8 * ability + rng.normal(size=n)\nwage = 5 + 0.10 * educ + 0.5 * ability + rng.normal(scale=0.5, size=n)  # 真實報酬0.10\ndf = pd.DataFrame({'wage': wage, 'educ': educ, 'Z': Z})\n\nprint('OLS（有偏誤）：', round(smf.ols('wage ~ educ', df).fit().params['educ'], 3))\nfs = smf.ols('educ ~ Z', df).fit(); print('第一階段係數：', round(fs.params['Z'], 3), ' F≈', round(fs.tvalues['Z'] ** 2, 1))\niv = IV2SLS.from_formula('wage ~ 1 + [educ ~ Z]', df).fit(cov_type='robust')\nprint('2SLS：', round(iv.params['educ'], 3), ' 標準誤：', round(iv.std_errors['educ'], 3))\n", "o": "OLS（有偏誤）： 0.309\n第一階段係數： 1.008  F≈ 3088.6\n2SLS： 0.094  標準誤： 0.01", "r": "OLS約0.31，嚴重高估；第一階段F很大（強工具）；2SLS約0.09到0.10，回到真值附近。"}, "20": {"t": "斷點迴歸：換頻寬看結果", "i": "真實跳幅0.8，結果和跑分變數是彎曲關係。用門檻兩側的局部線性迴歸，比較四種頻寬。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(9)\nn = 3000\nx = rng.uniform(-1, 1, n)                     # 跑分變數（以門檻為0）\nD = (x >= 0).astype(int)\ny = 1 + 0.6 * x + 0.3 * x**2 + 0.8 * D + rng.normal(scale=0.3, size=n)  # 真實跳幅0.8\ndf = pd.DataFrame({'y': y, 'x': x, 'D': D})\n\nfor h in [0.1, 0.25, 0.5, 1.0]:               # 不同頻寬\n    s = df[df.x.abs() <= h]\n    r = smf.ols('y ~ D * x', s).fit(cov_type='HC3')\n    print(f'頻寬{h:<4} N={len(s):4d}  跳幅={r.params[\"D\"]:.3f}  標準誤={r.bse[\"D\"]:.3f}')\n", "o": "頻寬0.1  N= 319  跳幅=0.811  標準誤=0.068\n頻寬0.25 N= 783  跳幅=0.792  標準誤=0.043\n頻寬0.5  N=1543  跳幅=0.776  標準誤=0.031\n頻寬1.0  N=3000  跳幅=0.774  標準誤=0.022", "r": "頻寬窄時估計接近0.8但標準誤大；頻寬寬時標準誤小，但線性形式抓不到彎曲，開始偏離。這就是偏誤與變異的取捨。"}, "B1": {"t": "Fama-MacBeth兩步驟", "i": "120個月、每月300檔股票，動能真的預測報酬（0.10），規模有小幅負效果（−0.05）；每月有共同市場衝擊。", "c": "import numpy as np, pandas as pd\nimport statsmodels.api as sm\nrng = np.random.default_rng(21)\nT, N = 120, 300                                # 120個月、300檔股票\nrows = []\nfor t in range(T):\n    size = rng.normal(size=N); mom = rng.normal(size=N)\n    ret = 0.5 + 0.10 * mom - 0.05 * size + rng.normal(scale=5, size=N) + rng.normal()  # 每月共同衝擊\n    rows.append(pd.DataFrame({'t': t, 'ret': ret, 'mom': mom, 'size': size}))\ndf = pd.concat(rows)\n# 第一步：每月橫斷面迴歸\ng = df.groupby('t').apply(lambda d: sm.OLS(d.ret, sm.add_constant(d[['mom', 'size']])).fit().params)\n# 第二步：對係數時間序列取平均與t值\nfor c in ['mom', 'size']:\n    m, se = g[c].mean(), g[c].std(ddof=1) / np.sqrt(T)\n    print(f'{c:5s} 平均係數={m:.3f}  FM標準誤={se:.3f}  t={m/se:.2f}')\n", "o": "mom   平均係數=0.124  FM標準誤=0.025  t=4.89\nsize  平均係數=-0.048  FM標準誤=0.024  t=-2.05", "r": "兩個係數都接近真值；FM標準誤直接用每月係數的變動計算，自動處理同月股票一起漲跌的問題。"}, "B2": {"t": "100個沒有預測力的策略", "i": "100個策略的真實平均報酬都是0，看不校正和三種校正各會宣稱幾個策略有效。", "c": "import numpy as np\nfrom scipy import stats\nfrom statsmodels.stats.multitest import multipletests\nrng = np.random.default_rng(4)\n# 100個「策略」，全部沒有真實預測力：每個120個月的報酬平均都是0\nrets = rng.normal(0, 4, size=(100, 120))\nt, p = stats.ttest_1samp(rets, 0, axis=1)\nprint('不校正、p<0.05的策略數：', (p < 0.05).sum())\nfor method in ['bonferroni', 'holm', 'fdr_bh']:\n    rej = multipletests(p, alpha=0.05, method=method)[0]\n    print(f'{method:10s} 仍顯著：{rej.sum()}')\nprint('樣本內最好的t值：', round(t.max(), 2))\n", "o": "不校正、p<0.05的策略數： 9\nbonferroni 仍顯著：0\nholm       仍顯著：0\nfdr_bh     仍顯著：0\n樣本內最好的t值： 2.36", "r": "不校正時有9個策略「顯著」（純運氣，預期約5個）；Bonferroni、Holm、BH校正後全部消失。樣本內最好的那個t值2.36，看起來很漂亮。"}, "B4": {"t": "Logit、平均邊際效果與LPM", "i": "違約機率隨負債比率上升的模擬資料，比較logit係數、勝算比、平均邊際效果和線性機率模型。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(8)\nn = 3000\nlev = rng.uniform(0, 10, n)                    # 負債比率\np = 1 / (1 + np.exp(-(-5.5 + 1.1 * lev)))\ndf = pd.DataFrame({'default': rng.binomial(1, p), 'lev': lev})\n\nlogit = smf.logit('default ~ lev', df).fit(disp=0)\nlpm = smf.ols('default ~ lev', df).fit(cov_type='HC3')\nprint('logit係數：', round(logit.params['lev'], 3), ' 勝算比：', round(np.exp(logit.params['lev']), 2))\nme = logit.get_margeff(at='overall')   # 平均邊際效果AME\nprint('平均邊際效果AME：', round(float(me.margeff[0]), 3))\nprint('LPM係數：', round(lpm.params['lev'], 3))\nprint('LPM預測值範圍：', round(lpm.fittedvalues.min(), 2), '到', round(lpm.fittedvalues.max(), 2))\n", "o": "logit係數： 1.062  勝算比： 2.89\n平均邊際效果AME： 0.104\nLPM係數： 0.135\nLPM預測值範圍： -0.18 到 1.17", "r": "logit係數約1.1、勝算比約3；平均邊際效果約0.10，和LPM係數0.135接近但不同；LPM的預測值超出0到1。"}};
+
+/* C series worked examples and quizzes */
+{
+const DEFS='<defs><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mk"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" class="mka"/></marker></defs>';
+const fig=(cap,inner,w=440,h=260)=>`<figure class="fg"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${cap}">${DEFS}${inner}</svg><figcaption>${cap}</figcaption></figure>`;
+const T=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+function P(x0,x1,y0,y1,b={l:50,r:420,t:20,bt:215}){return{x:v=>b.l+(v-x0)/(x1-x0)*(b.r-b.l),y:v=>b.bt-(v-y0)/(y1-y0)*(b.bt-b.t),b}}
+const pl=(p,pts,c)=>`<polyline points="${pts.map(([a,b])=>p.x(a).toFixed(1)+','+p.y(b).toFixed(1)).join(' ')}" class="${c}"/>`;
+const dot=(p,a,b,c='pt',r=4)=>`<circle cx="${p.x(a).toFixed(1)}" cy="${p.y(b).toFixed(1)}" r="${r}" class="${c}"/>`;
+const hl=(p,y,c='ln ld')=>`<line x1="${p.b.l}" y1="${p.y(y)}" x2="${p.b.r}" y2="${p.y(y)}" class="${c}"/>`;
+const bar=(p,x,w,v,c)=>`<rect x="${p.x(x-w/2)}" y="${p.y(Math.max(v,0))}" width="${p.x(w)-p.x(0)}" height="${Math.abs(p.y(v)-p.y(0))}" class="${c}"/>`;
+const S=(...r)=>'<ol class="calc">'+r.map(([t,e])=>`<li>${t}${e?`<div class="eq">${e}</div>`:''}</li>`).join('')+'</ol>';
+const W=(k,t,intro,steps,f='',take='')=>{(WK[k]=WK[k]||[]).push(`<h3>${t}</h3><p>${intro}</p>${f}${steps}${take?`<div class="note">${take}</div>`:''}`)};
+const Q=(k,...qs)=>{QZ[k]=qs};
+
+/* C1 */
+W('C1','從離差和算出多元迴歸的一切','n＝23，Y對X₁、X₂迴歸。已知離差和：S₁₁＝10、S₂₂＝10、S₁₂＝6、S₁Y＝20、S₂Y＝28、S<sub>YY</sub>＝100。',
+ S(['共同分母','S₁₁S₂₂ − S₁₂² ＝ 100 − 36 ＝ 64'],
+   ['兩個斜率','β̂₁ ＝ (20×10 − 28×6) ⁄ 64 ＝ 32⁄64 ＝ 0.5　　β̂₂ ＝ (28×10 − 20×6) ⁄ 64 ＝ 160⁄64 ＝ 2.5'],
+   ['變異分解','ESS ＝ β̂₁S₁Y ＋ β̂₂S₂Y ＝ 10 ＋ 70 ＝ 80　　RSS ＝ 100 − 80 ＝ 20　　R² ＝ 0.8'],
+   ['σ²的估計：k＝3，自由度20','MSE ＝ 20⁄20 ＝ 1'],
+   ['標準誤','Var̂(β̂₁) ＝ MSE×S₂₂⁄64 ＝ 10⁄64 ＝ 0.156　SE ＝ 0.395　t₁ ＝ 1.26（不顯著）<br>Var̂(β̂₂) ＝ 0.156　SE ＝ 0.395　t₂ ＝ 6.32（顯著）'],
+   ['用VIF驗算','r₁₂ ＝ 6⁄√(10×10) ＝ 0.6　VIF ＝ 1⁄(1−0.36) ＝ 1.5625　Var̂(β̂₁) ＝ (MSE⁄S₁₁)×VIF ＝ 0.1×1.5625 ＝ 0.156 ✓'],
+   ['調整後R²與整體F','R̄² ＝ 1 − 0.2×22⁄20 ＝ 0.78　　F ＝ (0.8⁄2) ⁄ (0.2⁄20) ＝ 40'],
+   ['偏相關','r²<sub>Y1·2</sub> ＝ t₁² ⁄ (t₁² ＋ 20) ＝ 1.6⁄21.6 ＝ 0.074　r<sub>Y1·2</sub> ＝ 0.27'],
+   ['簡單迴歸的X₁斜率','S₁Y⁄S₁₁ ＝ 2.0 ＝ β̂₁ ＋ β̂₂ × S₁₂⁄S₁₁ ＝ 0.5 ＋ 2.5×0.6 ✓'],
+   ['檢定β₁＝β₂','Cov̂(β̂₁, β̂₂) ＝ −MSE×S₁₂⁄64 ＝ −0.094<br>Var̂(β̂₁−β̂₂) ＝ 0.156 ＋ 0.156 ＋ 2×0.094 ＝ 0.5　SE ＝ 0.707<br>t ＝ (0.5 − 2.5)⁄0.707 ＝ −2.83，|t|＞t<sub>0.025</sub>(20) ＝ 2.086，拒絕β₁＝β₂']),
+ '','只看X₁的簡單迴歸，斜率是2.0且很顯著；控制X₂之後只剩0.5、不顯著。X₁的「效果」大部分是透過和X₂的相關借來的。檢定兩係數相等時，共變數是負的，所以差的標準誤（0.707）比兩個標準誤直接相加的平方根（0.559）還大。');
+Q('C1',
+ {q:'S₁₁＝8、S₂₂＝2、S₁₂＝0、S₁Y＝16、S₂Y＝6，β̂₁＝？',o:['2','3','0.5','8'],a:0,e:'S₁₂＝0代表X₁、X₂不相關，偏迴歸係數等於簡單迴歸斜率：16⁄8＝2。'},
+ {q:'n＝25、k＝5（含截距）、R²＝0.5，調整後R²＝？',o:['0.40','0.45','0.50','0.60'],a:0,e:'1−(1−0.5)×24⁄20＝1−0.6＝0.4。'},
+ {q:'多元迴歸中某係數t＝2，殘差自由度21，它的偏相關係數絕對值是？',o:['0.16','0.40','0.20','0.09'],a:1,e:'r²＝t²⁄(t²＋21)＝4⁄25＝0.16，r＝0.4。'},
+ {q:'多元迴歸β̂₁＝1、β̂₂＝2，X₂對X₁的簡單迴歸斜率δ̂＝0.5。只用X₁跑迴歸，斜率是？',o:['1','1.5','2','3'],a:2,e:'β̂₁＋β̂₂δ̂＝1＋2×0.5＝2。'},
+ {q:'Var̂(β̂₁)＝0.05、Var̂(β̂₂)＝0.04、Cov̂(β̂₁,β̂₂)＝0.02，SE(β̂₁−β̂₂)約為？',o:['0.30','0.22','0.39','0.09'],a:1,e:'0.05＋0.04−2×0.02＝0.05，√0.05≈0.224。正的共變數會讓差的變異數變小。'});
+
+/* C2 */
+W('C2','聯合檢定兩個變數有沒有用','n＝60，完整模型有5個係數（含截距），R²＝0.62。拿掉X₃、X₄後，R²＝0.55。H₀：β₃＝β₄＝0。',
+ S(['限制式個數與自由度','m ＝ 2　　n − k ＝ 60 − 5 ＝ 55'],
+   ['R²版本的F（應變數相同）','F ＝ [(0.62 − 0.55)⁄2] ⁄ [(1 − 0.62)⁄55] ＝ 0.035 ⁄ 0.00691 ＝ 5.07'],
+   ['臨界值','F<sub>0.05</sub>(2, 55) ＝ 3.16　⇒　5.07 ＞ 3.16，拒絕H₀（p≈0.0096）']),
+ '','R²只增加7個百分點，但相對於剩下的殘差變異（38%）並不小，所以兩個變數合起來顯著。');
+W('C2','Chow檢定：改制前後的係數一樣嗎？','改制前後各30筆，模型Y＝β₀＋β₁X（k＝2）。前段RSS₁＝40、後段RSS₂＝50，合併跑一條線RSS＝120。',
+ S(['不受限模型：兩段分開','RSS<sub>u</sub> ＝ 40 ＋ 50 ＝ 90　　自由度 ＝ 30 ＋ 30 − 2×2 ＝ 56'],
+   ['受限模型：合併','RSS<sub>r</sub> ＝ 120，限制個數 ＝ k ＝ 2（截距、斜率都相同）'],
+   ['F值','F ＝ [(120 − 90)⁄2] ⁄ (90⁄56) ＝ 15 ⁄ 1.607 ＝ 9.33'],
+   ['結論','F<sub>0.05</sub>(2, 56) ＝ 3.16，拒絕H₀：係數在改制前後不同（p≈0.0003）']),
+ '','要知道是截距還是斜率改變，改跑Y＝β₀＋β₁X＋β₂D＋β₃XD，分別看β₂、β₃的t值。');
+Q('C2',
+ {q:'n＝33、k＝3、R²＝0.3，整體F＝？',o:['4.29','6.43','12.86','0.43'],a:1,e:'(0.3⁄2)⁄(0.7⁄30)＝0.15⁄0.0233≈6.43。'},
+ {q:'簡單迴歸n＝20，斜率的t＝3，R²＝？',o:['0.15','0.33','0.50','0.90'],a:1,e:'R²＝t²⁄(t²＋n−2)＝9⁄27≈0.333。整體F＝t²＝9。'},
+ {q:'H₀：β₁＝β₂＝β₃，有幾條限制式？',o:['1','2','3','4'],a:1,e:'β₁＝β₂和β₂＝β₃兩條，第三條β₁＝β₃可由前兩條推出。'},
+ {q:'Chow檢定：前段15筆、後段20筆，每段模型3個係數。F的自由度？',o:['F(3, 29)','F(3, 32)','F(6, 29)','F(2, 33)'],a:0,e:'分子k＝3；分母n₁＋n₂−2k＝35−6＝29。'},
+ {q:'RSS<sub>r</sub>＝150、RSS<sub>u</sub>＝120、3條限制、不受限模型殘差自由度60，F＝？',o:['2.5','5','10','0.25'],a:1,e:'(30⁄3)⁄(120⁄60)＝10⁄2＝5。'});
+
+/* C3 */
+{const p=P(0,4.6,0,52,{l:30,r:420,t:30,bt:200});let o=`<path d="M${p.b.l},${p.b.bt}H${p.b.r}" class="ax"/>`;const v=[40,48,35,42],nm=['春','夏（新基準）','秋','冬'],d=['−8','截距＝48','−13','−6'];
+ v.forEach((y,i)=>{o+=bar(p,i+.7,.6,y,i===1?'brm':'bra')+T(p.x(i+.7),p.b.bt+24,nm[i],'tm')+T(p.x(i+.7),p.y(y)-8,d[i],i===1?'':'ta')});o+=hl(p,48);
+ W('C3','換基準類不必重跑迴歸','以冬季為基準估出Ŷ＝42 − 2D<sub>春</sub> ＋ 6D<sub>夏</sub> − 7D<sub>秋</sub>，想改成以夏季為基準。',
+ S(['先還原各季平均','冬 ＝ 42　春 ＝ 42 − 2 ＝ 40　夏 ＝ 42 ＋ 6 ＝ 48　秋 ＝ 42 − 7 ＝ 35'],
+   ['新截距＝夏季平均','β̂₀ ＝ 48'],
+   ['其他係數＝各季減夏季','春：40 − 48 ＝ −8　秋：35 − 48 ＝ −13　冬：42 − 48 ＝ −6'],
+   ['新式子','Ŷ ＝ 48 − 8D<sub>春</sub> − 13D<sub>秋</sub> − 6D<sub>冬</sub>']),
+ fig('以夏季為基準：每根柱子的數字是和夏季的差',o,440,240),'兩個式子的預測值、殘差、R²完全一樣，只是係數的比較對象換了。')}
+W('C3','t檢定、迴歸、ANOVA給出同一個答案','A組：12、14、16；B組：9、11。檢定兩組平均是否相同。',
+ S(['兩組平均','Ȳ<sub>A</sub> ＝ 14　Ȳ<sub>B</sub> ＝ 10'],
+   ['迴歸Y＝β₀＋β₁D（D＝1為A組）','β̂₀ ＝ 10（B組平均）　β̂₁ ＝ 14 − 10 ＝ 4'],
+   ['殘差平方和與MSE','A組：4＋0＋4 ＝ 8　B組：1＋1 ＝ 2　RSS ＝ 10　MSE ＝ 10⁄(5−2) ＝ 3.33（＝合併變異數s<sub>p</sub>²）'],
+   ['t值','SE ＝ √[3.33×(1⁄3 ＋ 1⁄2)] ＝ 1.667　t ＝ 4⁄1.667 ＝ 2.4'],
+   ['ANOVA的F','F ＝ t² ＝ 5.76'],
+   ['結論','t<sub>0.025</sub>(3) ＝ 3.18，2.4 ＜ 3.18，不拒絕H₀']),
+ '','樣本太小，差4分仍不顯著。三種方法用的是同一個MSE，所以結論一定相同。');
+Q('C3',
+ {q:'產業變數有5類，模型保留截距，要放幾個產業虛擬變數？',o:['5','4','6','1'],a:1,e:'類別數減1，避免虛擬變數陷阱。'},
+ {q:'lnY對虛擬變數D的係數是0.2，D＝1的Y比D＝0高多少（精確值）？',o:['20%','22.1%','18.1%','2%'],a:1,e:'e^0.2−1＝0.2214。係數越大，近似值100β越不準。'},
+ {q:'以C類為基準：Ŷ＝30＋4D<sub>A</sub>−3D<sub>B</sub>。改以B類為基準，D<sub>A</sub>的係數是？',o:['4','7','−3','1'],a:1,e:'A平均34、B平均27，34−27＝7。'},
+ {q:'Y＝β₀＋β₁X＋β₂M＋β₃XM，β₁＝0.6、β₃＝0.1，男性（M＝1）的邊際消費傾向？',o:['0.6','0.7','0.1','0.5'],a:1,e:'男性斜率β₁＋β₃＝0.7。'},
+ {q:'兩因子ANOVA：因子A有3類、因子B有4類，交互作用要幾個虛擬變數？',o:['12','7','6','5'],a:2,e:'(3−1)×(4−1)＝6。'});
+
+/* C4 */
+W('C4','共線性變強時，t值怎麼掉','沿用C1的例子（σ̂²＝1、S₁₁＝S₂₂＝10、β̂₁＝0.5、β̂₂＝2.5）。假設係數估計值不變，只把X₁、X₂的相關從0.6提高到0.95。',
+ S(['原本','VIF ＝ 1⁄(1 − 0.6²) ＝ 1.5625　SE ＝ √(0.1×1.5625) ＝ 0.395　t₁ ＝ 1.26、t₂ ＝ 6.32'],
+   ['相關提高到0.95','VIF ＝ 1⁄(1 − 0.9025) ＝ 10.26'],
+   ['新的標準誤','SE ＝ √(0.1×10.26) ＝ 1.013，是原本的2.56倍'],
+   ['新的t值','t₁ ＝ 0.5⁄1.013 ＝ 0.49　t₂ ＝ 2.5⁄1.013 ＝ 2.47']),
+ '','原本非常顯著的X₂（t＝6.32）只剩勉強顯著。資料沒有變少，只是兩個變數太像，能用來分辨各自效果的「獨有變異」只剩1−0.9025＝9.75%。');
+Q('C4',
+ {q:'輔助迴歸的R²ⱼ＝0.8，β̂ⱼ的標準誤是沒有共線時的幾倍？',o:['5','2.24','1.25','0.8'],a:1,e:'VIF＝1⁄0.2＝5，標準誤是√5≈2.24倍。'},
+ {q:'只有兩個自變數，r₁₂＝0.5，VIF＝？',o:['1.33','2','4','0.75'],a:0,e:'1⁄(1−0.25)＝1.333。'},
+ {q:'下列哪一項不是高度共線的後果？',o:['OLS係數有偏誤','標準誤變大','係數對刪減樣本很敏感','整體F顯著但個別t不顯著'],a:0,e:'共線不違反高斯-馬可夫假設，OLS仍然不偏、仍是BLUE。'},
+ {q:'成績對讀書時間X₁、其他時間X₂迴歸，每人X₁＋X₂＝24，會怎樣？',o:['β̂₁偏誤','完全共線，無法估計β₁、β₂','只有標準誤變大','R²變成1'],a:1,e:'X₁＝24−X₂，和截距、X₂完全線性相關，X′X不可逆。'},
+ {q:'三個自變數兩兩相關都小於0.5，可以確定沒有高度共線嗎？',o:['可以','不可以，要看輔助迴歸的R²ⱼ','只要VIF小於1就可以','要看整體F'],a:1,e:'X₁可能和X₂、X₃的組合高度相關，兩兩相關看不出來。'});
+
+/* C5 */
+W('C5','White檢定','n＝80，模型有兩個自變數。把殘差平方對X₁、X₂、X₁²、X₂²、X₁X₂跑輔助迴歸，R²＝0.16。',
+ S(['檢定統計量','nR² ＝ 80 × 0.16 ＝ 12.8'],
+   ['自由度＝輔助迴歸的自變數個數','5'],
+   ['臨界值','χ²<sub>0.05</sub>(5) ＝ 11.07　⇒　12.8 ＞ 11.07，拒絕同質變異（p≈0.025）'],
+   ['下一步','保留OLS係數，改用White穩健標準誤；或假設變異數形式後做WLS']));
+W('C5','WLS的資料轉換','假設Var(u<sub>i</sub>)＝σ²X<sub>i</sub>。某筆資料X＝4、Y＝10。',
+ S(['整條式子除以√X<sub>i</sub>','Y<sub>i</sub>⁄√X<sub>i</sub> ＝ β₀(1⁄√X<sub>i</sub>) ＋ β₁(X<sub>i</sub>⁄√X<sub>i</sub>) ＋ u<sub>i</sub>⁄√X<sub>i</sub>'],
+   ['新誤差的變異數','Var(u<sub>i</sub>⁄√X<sub>i</sub>) ＝ σ²X<sub>i</sub>⁄X<sub>i</sub> ＝ σ²，回到同質變異'],
+   ['這筆資料轉換後','Y* ＝ 10⁄2 ＝ 5　Z ＝ 1⁄2 ＝ 0.5　X* ＝ 4⁄2 ＝ 2'],
+   ['對轉換後資料跑「沒有截距」的迴歸','Y* ＝ β₀Z ＋ β₁X*，等價於權重w ＝ 1⁄X ＝ 0.25的加權最小平方']),
+ '','X＝1的資料權重是1，X＝4的只有0.25：越分散的觀察值，說話的份量越小。');
+Q('C5',
+ {q:'n＝100，White檢定輔助迴歸有5個自變數，R²＝0.08。結論？',o:['nR²＝8＜11.07，不拒絕同質變異','nR²＝8＞5，拒絕','nR²＝0.8，不拒絕','需要F表'],a:0,e:'100×0.08＝8，小於χ²₀.₀₅(5)＝11.07。'},
+ {q:'Var(uᵢ)＝σ²Xᵢ，WLS的權重是？',o:['Xᵢ','1⁄Xᵢ','1⁄√Xᵢ','Xᵢ²'],a:1,e:'權重＝1⁄變異數∝1⁄Xᵢ；轉換時則是除以√Xᵢ。'},
+ {q:'線性機率模型中某人p＝0.2，他的誤差變異數是？',o:['0.2','0.16','0.04','0.8'],a:1,e:'p(1−p)＝0.2×0.8＝0.16。'},
+ {q:'有異質變異時，OLS的哪一項出問題？',o:['係數有偏誤','標準誤與檢定','R²一定變小','係數不一致'],a:1,e:'只要E(u|X)＝0係數仍不偏、一致；錯的是標準誤，所以t、F檢定失效。'});
+
+/* C6 */
+{const e=[2,1,1,-1,-2,-1];const p=P(.5,6.5,-2.6,2.6,{l:40,r:420,t:20,bt:160});let o=`<path d="M${p.b.l},${p.b.t-5}V${p.b.bt}" class="ax"/>`+hl(p,0,'ax')+pl(p,e.map((v,i)=>[i+1,v]),'la')+e.map((v,i)=>dot(p,i+1,v,'pa',5)+T(p.x(i+1),p.y(v)+(v>0?-12:24),(v>0?'＋':'−')+Math.abs(v),'tm')).join('');
+ W('C6','從殘差算DW和ρ̂','OLS殘差依時間排序：2、1、1、−1、−2、−1。',
+ S(['相鄰差的平方和','(1−2)² ＋ (1−1)² ＋ (−1−1)² ＋ (−2+1)² ＋ (−1+2)² ＝ 1＋0＋4＋1＋1 ＝ 7'],
+   ['殘差平方和','4＋1＋1＋1＋4＋1 ＝ 12'],
+   ['DW','d ＝ 7⁄12 ＝ 0.58'],
+   ['ρ̂','Σû<sub>t</sub>û<sub>t−1</sub> ＝ 2＋1−1＋2＋2 ＝ 6　ρ̂ ＝ 6⁄12 ＝ 0.5'],
+   ['對照近似式','2(1−ρ̂) ＝ 1.0，和0.58有差距：樣本太小、頭尾兩期的影響大，近似式不準']),
+ fig('殘差先正後負，成段同號：典型的正自我相關',o,440,190),'實務上T通常很大，d≈2(1−ρ̂)就很準。')}
+W('C6','AR(1)誤差的變異數與準差分','u<sub>t</sub>＝0.6u<sub>t−1</sub>＋ε<sub>t</sub>，σ<sub>ε</sub>²＝1。',
+ S(['誤差變異數','σ<sub>u</sub>² ＝ 1⁄(1 − 0.36) ＝ 1.5625'],
+   ['間隔兩期的相關','Corr(u<sub>t</sub>, u<sub>t−2</sub>) ＝ 0.6² ＝ 0.36'],
+   ['準差分','Y*<sub>t</sub> ＝ Y<sub>t</sub> − 0.6Y<sub>t−1</sub>　X*<sub>t</sub> ＝ X<sub>t</sub> − 0.6X<sub>t−1</sub>'],
+   ['還原截距','若Y*對X*的截距估計值是2，β̂₀ ＝ 2⁄(1−0.6) ＝ 5']));
+Q('C6',
+ {q:'AR(1)誤差ρ＝0.5、σ<sub>ε</sub>²＝3，Var(u<sub>t</sub>)＝？',o:['3','4','6','1.5'],a:1,e:'3⁄(1−0.25)＝4。'},
+ {q:'ρ＝0.5，Corr(u<sub>t</sub>, u<sub>t−3</sub>)＝？',o:['0.5','0.25','0.125','1.5'],a:2,e:'ρ³＝0.125。'},
+ {q:'DW＝3.2，ρ̂約為？',o:['0.6','−0.6','1.6','−1.6'],a:1,e:'ρ̂≈1−d⁄2＝1−1.6＝−0.6，負自我相關。'},
+ {q:'d<sub>L</sub>＝1.3、d<sub>U</sub>＝1.5，算出d＝1.4，結論？',o:['有正自我相關','沒有自我相關','無法判定','有負自我相關'],a:2,e:'落在d<sub>L</sub>和d<sub>U</sub>之間是無法判定區。'},
+ {q:'ρ＝0.8，X<sub>t</sub>＝10、X<sub>t−1</sub>＝5，準差分後的X*<sub>t</sub>＝？',o:['5','6','2','8'],a:1,e:'10−0.8×5＝6。'});
+
+/* C7 */
+W('C7','遺漏變數、多放變數與選模型','三個小計算。',
+ S(['遺漏重要變數：β₁＝3、β₂＝−2、S₁₂⁄S₁₁＝0.5','E(α̂₁) ＝ 3 ＋ (−2)(0.5) ＝ 2，低估1'],
+   ['多放無關變數：r₁₂＝0.8','Var(β̂₁)變成原本的1⁄(1−0.64) ＝ 2.78倍，標準誤是1.67倍；但仍然不偏'],
+   ['AIC、SIC：n＝50，模型A k＝3、RSS＝120；模型B k＝5、RSS＝110','AIC<sub>A</sub> ＝ ln(2.4) ＋ 6⁄50 ＝ 0.996　AIC<sub>B</sub> ＝ ln(2.2) ＋ 10⁄50 ＝ 0.988 → 選B<br>SIC<sub>A</sub> ＝ 0.875 ＋ 3×3.912⁄50 ＝ 1.110　SIC<sub>B</sub> ＝ 0.788 ＋ 5×3.912⁄50 ＝ 1.180 → 選A'],
+   ['對數模型解讀：lnY對X的係數0.05','X多1單位，Y約多5%（精確值e^0.05−1＝5.13%）']),
+ '','兩個準則選了不同模型：多兩個變數讓RSS從120降到110，AIC認為值得，SIC的懲罰較重，認為不值得。');
+Q('C7',
+ {q:'真模型β₁＝3、β₂＝−2，S₁₂⁄S₁₁＝0.5。漏掉X₂時E(α̂₁)＝？',o:['3','2','4','1'],a:1,e:'3＋(−2)(0.5)＝2。'},
+ {q:'加入一個和X₁相關0.5的無關變數，Var(β̂₁)變成幾倍？',o:['1.33','2','1.5','不變'],a:0,e:'1⁄(1−0.25)＝1.333；係數仍然不偏。'},
+ {q:'Y＝β₀＋β₁lnX，β₁＝50。X增加1%，Y約增加？',o:['50','5','0.5','50%'],a:2,e:'β₁⁄100＝0.5單位。'},
+ {q:'n＝100、RSS＝200、k＝4，AIC＝ln(RSS⁄n)＋2k⁄n＝？',o:['0.693','0.773','0.877','2.08'],a:1,e:'ln2＋0.08＝0.693＋0.08＝0.773。'},
+ {q:'LPM估得p̂＝0.2＋0.1X，X在什麼範圍內預測機率才落在0到1？',o:['0到10','−2到8','2到8','−2到10'],a:1,e:'0≤0.2＋0.1X≤1 ⇒ −2≤X≤8。'});
+
+/* A4 additions */
+W('A4','相關係數的檢定與Fisher Z信賴區間','n＝28，樣本相關係數r＝0.6。',
+ S(['H₀：ρ＝0的t檢定','t ＝ r√(n−2) ⁄ √(1−r²) ＝ 0.6×√26 ⁄ 0.8 ＝ 3.82 ＞ t<sub>0.025</sub>(26) ＝ 2.056，拒絕'],
+   ['Fisher Z轉換','z ＝ ½ln[(1＋r)⁄(1−r)] ＝ ½ln4 ＝ 0.693，近似N(½ln[(1＋ρ)⁄(1−ρ)], 1⁄(n−3))'],
+   ['z的95%區間','SE ＝ 1⁄√25 ＝ 0.2　0.693 ± 1.96×0.2 ＝ [0.301, 1.085]'],
+   ['轉回ρ：ρ ＝ (e^(2z)−1)⁄(e^(2z)＋1)','[0.292, 0.795]']),
+ '','區間不對稱（0.6往下0.31、往上0.20），因為ρ被限制在−1到1之間。Fisher Z適用於n約25以上；H₀：ρ＝ρ₀（ρ₀≠0）時也要用它，不能用上面的t檢定。');
+QZ['A4']=(QZ['A4']||[]).concat([
+ {q:'n＝27、r＝0.5，檢定ρ＝0的t值約？',o:['2.50','2.89','1.73','5.00'],a:1,e:'0.5×√25⁄√0.75＝2.5⁄0.866≈2.89。'},
+ {q:'簡單迴歸n＝12，斜率t＝2.5，R²約？',o:['0.38','0.25','0.62','0.21'],a:0,e:'t²⁄(t²＋n−2)＝6.25⁄16.25≈0.385。'},
+ {q:'Y對X的斜率0.8，X對Y的斜率0.5，兩者都為正。r＝？',o:['0.40','0.63','0.65','0.80'],a:1,e:'β̂₁α̂₁＝r²＝0.4，r＝√0.4≈0.632，和斜率同號。'},
+ {q:'簡單迴歸用OLS、動差法、MLE估β₁，結果如何？',o:['三者相同','只有OLS和MLE相同','三者都不同','只有OLS和動差法相同'],a:0,e:'三者的一階條件都是正規方程式，所以β̂₀、β̂₁相同；不同的是σ²：MLE用RSS⁄n（有偏），OLS用RSS⁄(n−2)。'}]);
+
+}
+
+const LB={"8": {"t": "遺漏變數偏誤：親眼看係數偏掉", "i": "產生一筆「已知真實效果是2」的資料，比較漏掉和控制混淆變數Z的結果，並用OVB公式驗證。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(42)\nn = 1000\nZ = rng.normal(size=n)                    # 混淆變數（例如能力）\nX = 0.5 * Z + rng.normal(size=n)          # X受Z影響\nY = 1 + 2 * X + 3 * Z + rng.normal(size=n)  # 真實效果：X→Y＝2\ndf = pd.DataFrame({'Y': Y, 'X': X, 'Z': Z})\n\nshort = smf.ols('Y ~ X', df).fit()        # 漏掉Z\nlong_ = smf.ols('Y ~ X + Z', df).fit()    # 控制Z\ndelta = smf.ols('Z ~ X', df).fit().params['X']\nprint('漏掉Z的係數：', round(short.params['X'], 3))\nprint('控制Z的係數：', round(long_.params['X'], 3))\nprint('用公式預測：2 + 3 × δ =', round(2 + 3 * delta, 3))\n", "o": "漏掉Z的係數： 3.132\n控制Z的係數： 1.974\n用公式預測：2 + 3 × δ = 3.141", "r": "漏掉Z時係數約3.1，控制Z後回到約2；用公式2＋3×δ算出的數字和漏掉Z的係數幾乎一樣。"}, "13": {"t": "同一個係數，三種標準誤", "i": "50家公司各20年，X和誤差都在公司內相關。比較一般、穩健和公司群聚標準誤。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(1)\nG, m = 50, 20                              # 50家公司 × 20年\nfirm = np.repeat(np.arange(G), m)\nX = rng.normal(size=G)[firm] + rng.normal(size=G * m)   # X在公司內相關\nu = rng.normal(size=G)[firm] * 2 + rng.normal(size=G * m)  # 誤差也在公司內相關\nY = 1 + 0.3 * X + u\ndf = pd.DataFrame({'Y': Y, 'X': X, 'firm': firm})\n\nm0 = smf.ols('Y ~ X', df).fit()                                   # 一般\nm1 = smf.ols('Y ~ X', df).fit(cov_type='HC3')                     # 穩健\nm2 = smf.ols('Y ~ X', df).fit(cov_type='cluster', cov_kwds={'groups': df['firm']})  # 群聚\nfor name, r in [('一般', m0), ('穩健HC3', m1), ('公司群聚', m2)]:\n    print(f\"{name:6s} 係數={r.params['X']:.3f}  標準誤={r.bse['X']:.3f}  t={r.tvalues['X']:.2f}\")\nprint(m2.summary().tables[1])\n", "o": "一般     係數=0.368  標準誤=0.052  t=7.07\n穩健HC3  係數=0.368  標準誤=0.048  t=7.69\n公司群聚   係數=0.368  標準誤=0.112  t=3.29\n==============================================================================\n                 coef    std err          z      P>|z|      [0.025      0.975]\n------------------------------------------------------------------------------\nIntercept      0.8994      0.272      3.302      0.001       0.366       1.433\nX              0.3680      0.112      3.290      0.001       0.149       0.587\n==============================================================================", "r": "係數完全相同，但群聚標準誤是一般標準誤的兩倍多，t值從7掉到3左右。讀論文時務必看表註寫的是哪一種。"}, "15": {"t": "蒙地卡羅：重複1,000次", "i": "每次重新產生資料，比較三種情況的估計值分配：正確控制、漏掉混淆、X有衡量誤差。", "c": "import numpy as np\nrng = np.random.default_rng(0)\ndef one_sample(n=500):\n    Z = rng.normal(size=n)\n    X = 0.5 * Z + rng.normal(size=n)\n    Y = 2 * X + 3 * Z + rng.normal(size=n)       # 真實效果2\n    X_noisy = X + rng.normal(size=n)             # X量不準（衡量誤差）\n    ols = lambda x, y: np.polyfit(x, y, 1)[0]\n    A = np.column_stack([np.ones(n), X, Z])\n    full = np.linalg.lstsq(A, Y, rcond=None)[0][1]\n    return full, ols(X, Y), ols(X_noisy, Y - 3 * Z)\nres = np.array([one_sample() for _ in range(1000)])\nfor name, col in zip(['控制Z（正確）', '漏掉Z', 'X有衡量誤差'], res.T):\n    print(f'{name:10s} 平均={col.mean():.3f}  標準差={col.std():.3f}')\n", "o": "控制Z（正確）    平均=2.001  標準差=0.044\n漏掉Z        平均=3.200  標準差=0.114\nX有衡量誤差     平均=1.108  標準差=0.052", "r": "控制Z的平均≈2.00（不偏）；漏掉Z≈3.2（高估）；X有衡量誤差≈1.1（往0衰減）。這就是第8章與第23章說的兩種偏誤。"}, "16": {"t": "固定效果：混合OLS與PanelOLS", "i": "好公司（固定特質高）的X反而低，混合OLS會被誤導；用公司和年份雙向固定效果，標準誤以公司群聚。", "c": "import numpy as np, pandas as pd\nfrom linearmodels.panel import PanelOLS\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(3)\nN, T = 200, 6\nfirm = np.repeat(np.arange(N), T); year = np.tile(np.arange(T), N)\nalpha = rng.normal(size=N)[firm] * 3          # 公司固定特質（如管理能力）\nX = -0.8 * alpha + rng.normal(size=N * T)     # 好公司X反而低\nY = alpha + 1.0 * X + rng.normal(size=N * T)  # 真實效果1.0\ndf = pd.DataFrame({'Y': Y, 'X': X, 'firm': firm, 'year': year})\n\nprint('混合OLS：', round(smf.ols('Y ~ X', df).fit().params['X'], 3))\np = df.set_index(['firm', 'year'])\nfe = PanelOLS.from_formula('Y ~ X + EntityEffects + TimeEffects', p).fit(cov_type='clustered', cluster_entity=True)\nprint('雙向固定效果：', round(fe.params['X'], 3), ' 群聚標準誤：', round(fe.std_errors['X'], 3))\n", "o": "混合OLS： -0.089\n雙向固定效果： 0.966  群聚標準誤： 0.037", "r": "混合OLS估到接近0甚至為負，雙向固定效果估回約1.0（真值1.0）。"}, "17": {"t": "事件研究：估計期、AR、CAR", "i": "模擬一檔股票，事件日真的多了3%報酬。用事件前第250到第30日估市場模型，再算事件窗的異常報酬。", "c": "import numpy as np, pandas as pd\nimport statsmodels.api as sm\nrng = np.random.default_rng(7)\ndays = np.arange(-250, 11)                     # 相對事件日\nrm = rng.normal(0.0004, 0.01, len(days))       # 市場報酬\nr = 0.0002 + 1.2 * rm + rng.normal(0, 0.008, len(days))\nr[days == 0] += 0.03                           # 事件日真的多了3%\ndf = pd.DataFrame({'day': days, 'r': r, 'rm': rm})\n\nest = df[(df.day >= -250) & (df.day <= -30)]   # 估計期\nmm = sm.OLS(est.r, sm.add_constant(est.rm)).fit()\na, b = mm.params; sd = mm.resid.std()\nwin = df[(df.day >= -1) & (df.day <= 1)].copy()\nwin['AR'] = win.r - (a + b * win.rm)\ncar = win.AR.sum(); t = car / (sd * np.sqrt(len(win)))\nprint(f'α={a:.5f}  β={b:.3f}')\nprint(win[['day', 'AR']].round(4).to_string(index=False))\nprint(f'CAR[-1,+1]={car:.4f}  t={t:.2f}')\nprint(f\"只看事件日AR的t={win.AR[win.day == 0].iloc[0] / sd:.2f}\")\n", "o": "α=-0.00038  β=1.180\n day      AR\n  -1 -0.0005\n   0  0.0292\n   1 -0.0085\nCAR[-1,+1]=0.0202  t=1.56\n只看事件日AR的t=3.91", "r": "事件日AR約2.9%、t值約3.9；但三天加總的CAR多納入兩天雜訊，t值只有1.56。事件窗不是越寬越好。"}, "18": {"t": "DID迴歸與事件研究圖的係數", "i": "100個單位、8期，前50個單位在第5期起受政策影響，真實效果2。標準誤以單位群聚。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(5)\nunits, T = 100, 8\nd = pd.DataFrame([(i, t) for i in range(units) for t in range(T)], columns=['unit', 't'])\nd['treat'] = (d.unit < 50).astype(int)        # 前50個單位是處理組\nd['post'] = (d.t >= 5).astype(int)            # 第5期起政策生效\nu = rng.normal(size=units)[d.unit] * 2        # 單位固定差異\nd['Y'] = 10 + u + 0.5 * d.t + 3 * d.treat + 2.0 * d.treat * d.post + rng.normal(size=len(d))\n\ndid = smf.ols('Y ~ treat * post', d).fit(cov_type='cluster', cov_kwds={'groups': d.unit})\nprint('DID係數（真值2）：', round(did.params['treat:post'], 3), ' 標準誤：', round(did.bse['treat:post'], 3))\n# 事件研究：以第4期為基準\nfor k in range(T):\n    d[f'e{k}'] = ((d.t == k) & (d.treat == 1)).astype(int)\nf = 'Y ~ ' + ' + '.join(f'e{k}' for k in range(T) if k != 4) + ' + C(unit) + C(t)'\nes = smf.ols(f, d).fit(cov_type='cluster', cov_kwds={'groups': d.unit})\nprint('事件研究係數（基準第4期）：', {k: round(float(es.params[f'e{k}']), 2) for k in range(T) if k != 4})\n", "o": "DID係數（真值2）： 2.139  標準誤： 0.149\n事件研究係數（基準第4期）： {0: 0.09, 1: 0.03, 2: -0.25, 3: -0.18, 5: 2.11, 6: 1.96, 7: 2.15}", "r": "DID係數約2.1；事件研究中第0到3期係數接近0（沒有事前趨勢），第5到7期都在2附近。"}, "19": {"t": "OLS與2SLS", "i": "量不到的能力同時提高教育和薪資；工具Z（例如抽籤）只影響教育。真實教育報酬0.10。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nfrom linearmodels.iv import IV2SLS\nrng = np.random.default_rng(11)\nn = 20000\nability = rng.normal(size=n)                  # 量不到的能力\nZ = rng.binomial(1, 0.5, n)                   # 工具：例如抽籤\neduc = 12 + 1.0 * Z + 0.8 * ability + rng.normal(size=n)\nwage = 5 + 0.10 * educ + 0.5 * ability + rng.normal(scale=0.5, size=n)  # 真實報酬0.10\ndf = pd.DataFrame({'wage': wage, 'educ': educ, 'Z': Z})\n\nprint('OLS（有偏誤）：', round(smf.ols('wage ~ educ', df).fit().params['educ'], 3))\nfs = smf.ols('educ ~ Z', df).fit(); print('第一階段係數：', round(fs.params['Z'], 3), ' F≈', round(fs.tvalues['Z'] ** 2, 1))\niv = IV2SLS.from_formula('wage ~ 1 + [educ ~ Z]', df).fit(cov_type='robust')\nprint('2SLS：', round(iv.params['educ'], 3), ' 標準誤：', round(iv.std_errors['educ'], 3))\n", "o": "OLS（有偏誤）： 0.309\n第一階段係數： 1.008  F≈ 3088.6\n2SLS： 0.094  標準誤： 0.01", "r": "OLS約0.31，嚴重高估；第一階段F很大（強工具）；2SLS約0.09到0.10，回到真值附近。"}, "20": {"t": "斷點迴歸：換頻寬看結果", "i": "真實跳幅0.8，結果和跑分變數是彎曲關係。用門檻兩側的局部線性迴歸，比較四種頻寬。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(9)\nn = 3000\nx = rng.uniform(-1, 1, n)                     # 跑分變數（以門檻為0）\nD = (x >= 0).astype(int)\ny = 1 + 0.6 * x + 0.3 * x**2 + 0.8 * D + rng.normal(scale=0.3, size=n)  # 真實跳幅0.8\ndf = pd.DataFrame({'y': y, 'x': x, 'D': D})\n\nfor h in [0.1, 0.25, 0.5, 1.0]:               # 不同頻寬\n    s = df[df.x.abs() <= h]\n    r = smf.ols('y ~ D * x', s).fit(cov_type='HC3')\n    print(f'頻寬{h:<4} N={len(s):4d}  跳幅={r.params[\"D\"]:.3f}  標準誤={r.bse[\"D\"]:.3f}')\n", "o": "頻寬0.1  N= 319  跳幅=0.811  標準誤=0.068\n頻寬0.25 N= 783  跳幅=0.792  標準誤=0.043\n頻寬0.5  N=1543  跳幅=0.776  標準誤=0.031\n頻寬1.0  N=3000  跳幅=0.774  標準誤=0.022", "r": "頻寬窄時估計接近0.8但標準誤大；頻寬寬時標準誤小，但線性形式抓不到彎曲，開始偏離。這就是偏誤與變異的取捨。"}, "B1": {"t": "Fama-MacBeth兩步驟", "i": "120個月、每月300檔股票，動能真的預測報酬（0.10），規模有小幅負效果（−0.05）；每月有共同市場衝擊。", "c": "import numpy as np, pandas as pd\nimport statsmodels.api as sm\nrng = np.random.default_rng(21)\nT, N = 120, 300                                # 120個月、300檔股票\nrows = []\nfor t in range(T):\n    size = rng.normal(size=N); mom = rng.normal(size=N)\n    ret = 0.5 + 0.10 * mom - 0.05 * size + rng.normal(scale=5, size=N) + rng.normal()  # 每月共同衝擊\n    rows.append(pd.DataFrame({'t': t, 'ret': ret, 'mom': mom, 'size': size}))\ndf = pd.concat(rows)\n# 第一步：每月橫斷面迴歸\ng = df.groupby('t').apply(lambda d: sm.OLS(d.ret, sm.add_constant(d[['mom', 'size']])).fit().params)\n# 第二步：對係數時間序列取平均與t值\nfor c in ['mom', 'size']:\n    m, se = g[c].mean(), g[c].std(ddof=1) / np.sqrt(T)\n    print(f'{c:5s} 平均係數={m:.3f}  FM標準誤={se:.3f}  t={m/se:.2f}')\n", "o": "mom   平均係數=0.124  FM標準誤=0.025  t=4.89\nsize  平均係數=-0.048  FM標準誤=0.024  t=-2.05", "r": "兩個係數都接近真值；FM標準誤直接用每月係數的變動計算，自動處理同月股票一起漲跌的問題。"}, "B2": {"t": "100個沒有預測力的策略", "i": "100個策略的真實平均報酬都是0，看不校正和三種校正各會宣稱幾個策略有效。", "c": "import numpy as np\nfrom scipy import stats\nfrom statsmodels.stats.multitest import multipletests\nrng = np.random.default_rng(4)\n# 100個「策略」，全部沒有真實預測力：每個120個月的報酬平均都是0\nrets = rng.normal(0, 4, size=(100, 120))\nt, p = stats.ttest_1samp(rets, 0, axis=1)\nprint('不校正、p<0.05的策略數：', (p < 0.05).sum())\nfor method in ['bonferroni', 'holm', 'fdr_bh']:\n    rej = multipletests(p, alpha=0.05, method=method)[0]\n    print(f'{method:10s} 仍顯著：{rej.sum()}')\nprint('樣本內最好的t值：', round(t.max(), 2))\n", "o": "不校正、p<0.05的策略數： 9\nbonferroni 仍顯著：0\nholm       仍顯著：0\nfdr_bh     仍顯著：0\n樣本內最好的t值： 2.36", "r": "不校正時有9個策略「顯著」（純運氣，預期約5個）；Bonferroni、Holm、BH校正後全部消失。樣本內最好的那個t值2.36，看起來很漂亮。"}, "B4": {"t": "Logit、平均邊際效果與LPM", "i": "違約機率隨負債比率上升的模擬資料，比較logit係數、勝算比、平均邊際效果和線性機率模型。", "c": "import numpy as np, pandas as pd\nimport statsmodels.formula.api as smf\nrng = np.random.default_rng(8)\nn = 3000\nlev = rng.uniform(0, 10, n)                    # 負債比率\np = 1 / (1 + np.exp(-(-5.5 + 1.1 * lev)))\ndf = pd.DataFrame({'default': rng.binomial(1, p), 'lev': lev})\n\nlogit = smf.logit('default ~ lev', df).fit(disp=0)\nlpm = smf.ols('default ~ lev', df).fit(cov_type='HC3')\nprint('logit係數：', round(logit.params['lev'], 3), ' 勝算比：', round(np.exp(logit.params['lev']), 2))\nme = logit.get_margeff(at='overall')   # 平均邊際效果AME\nprint('平均邊際效果AME：', round(float(me.margeff[0]), 3))\nprint('LPM係數：', round(lpm.params['lev'], 3))\nprint('LPM預測值範圍：', round(lpm.fittedvalues.min(), 2), '到', round(lpm.fittedvalues.max(), 2))\n", "o": "logit係數： 1.062  勝算比： 2.89\n平均邊際效果AME： 0.104\nLPM係數： 0.135\nLPM預測值範圍： -0.18 到 1.17", "r": "logit係數約1.1、勝算比約3；平均邊際效果約0.10，和LPM係數0.135接近但不同；LPM的預測值超出0到1。"}, "C1": {"t": "矩陣算OLS、驗證FWL與簡單／偏迴歸關係", "i": "不用套件，自己用(X′X)⁻¹X′Y算係數和標準誤，再驗證「殘差對殘差」和簡單迴歸斜率公式。", "c": "import numpy as np, statsmodels.api as sm\nrng = np.random.default_rng(1)\nn = 200\nX1 = rng.normal(size=n)\nX2 = 0.6 * X1 + rng.normal(size=n)        # X1和X2相關\nY = 1 + 0.5 * X1 + 2.5 * X2 + rng.normal(size=n)\n\n# 1. 用矩陣公式自己算 β̂＝(X′X)⁻¹X′Y\nX = np.column_stack([np.ones(n), X1, X2])\nb = np.linalg.inv(X.T @ X) @ X.T @ Y\ne = Y - X @ b\nmse = e @ e / (n - 3)\nse = np.sqrt(np.diag(np.linalg.inv(X.T @ X)) * mse)\nprint('自己算的β̂：', b.round(3))\nprint('自己算的SE：', se.round(3))\nprint('statsmodels：', sm.OLS(Y, X).fit().params.round(3))\n\n# 2. 偏迴歸係數＝先濾掉X2的影響（FWL定理）\nrY = sm.OLS(Y, sm.add_constant(X2)).fit().resid\nrX1 = sm.OLS(X1, sm.add_constant(X2)).fit().resid\nprint('殘差對殘差的斜率：', round(sm.OLS(rY, rX1).fit().params[0], 3))\n\n# 3. 簡單迴歸斜率＝偏迴歸係數＋β̂2×δ̂\nsimple = sm.OLS(Y, sm.add_constant(X1)).fit().params[1]\ndelta = sm.OLS(X2, sm.add_constant(X1)).fit().params[1]\nprint('簡單迴歸斜率：', round(simple, 3), '　公式：', round(b[1] + b[2] * delta, 3))\n", "o": "自己算的β̂： [1.021 0.753 2.273]\n自己算的SE： [0.071 0.092 0.079]\nstatsmodels： [1.021 0.753 2.273]\n殘差對殘差的斜率： 0.753\n簡單迴歸斜率： 2.207 　公式： 2.207", "r": "自己算的係數、標準誤和statsmodels完全一樣；殘差對殘差的斜率等於多元迴歸的β̂₁（0.753）；簡單迴歸斜率2.207恰好等於β̂₁＋β̂₂δ̂。"}, "C2": {"t": "受限F與Chow檢定", "i": "產生一筆後期截距和斜率都改變的資料，用兩種方法做結構改變檢定。", "c": "import numpy as np, pandas as pd, statsmodels.formula.api as smf\nrng = np.random.default_rng(2)\n# 兩段期間：後期斜率變大（結構改變）\nn1 = n2 = 40\nx = rng.uniform(0, 10, n1 + n2)\nD = np.r_[np.zeros(n1), np.ones(n2)]\ny = 2 + 1.0 * x + D * (1 + 0.5 * x) + rng.normal(0, 2, n1 + n2)\ndf = pd.DataFrame({'y': y, 'x': x, 'D': D})\n\n# 1. 受限F：H0: β2＝β3＝0（後期截距、斜率都沒變）\nfull = smf.ols('y ~ x + D + D:x', df).fit()\nprint(full.f_test('D = 0, D:x = 0'))\n\n# 2. 傳統Chow：分開跑 vs 合併跑\nk = 2\nrss1 = smf.ols('y ~ x', df[df.D == 0]).fit().ssr   # statsmodels的ssr就是殘差平方和\nrss2 = smf.ols('y ~ x', df[df.D == 1]).fit().ssr\nrssp = smf.ols('y ~ x', df).fit().ssr\nF = ((rssp - rss1 - rss2) / k) / ((rss1 + rss2) / (n1 + n2 - 2 * k))\nprint('Chow F＝', round(F, 3))\n", "o": "<F test: F=45.081730712661795, p=1.2318741550231958e-13, df_denom=76, df_num=2>\nChow F＝ 45.082", "r": "交互項模型的聯合F檢定和傳統Chow（分開跑、合併跑）算出同一個F值（45.08），自由度也一樣是(2, 76)。"}, "C3": {"t": "換基準類：係數變、預測不變", "i": "用季節虛擬變數跑兩次迴歸，一次以冬季為基準、一次以夏季為基準。", "c": "import numpy as np, pandas as pd, statsmodels.formula.api as smf\nrng = np.random.default_rng(3)\nseason = np.repeat(['春', '夏', '秋', '冬'], 25)\nmu = {'春': 40, '夏': 48, '秋': 35, '冬': 42}\ndf = pd.DataFrame({'季節': season,\n                   '銷售': [mu[s] + rng.normal(0, 3) for s in season]})\n\n# 以冬天為基準類\nm1 = smf.ols(\"銷售 ~ C(季節, Treatment('冬'))\", df).fit()\nprint(m1.params.round(2))\n# 改以夏天為基準類：預測值完全一樣，只是係數換了比較對象\nm2 = smf.ols(\"銷售 ~ C(季節, Treatment('夏'))\", df).fit()\nprint(m2.params.round(2))\nprint('各季平均：', df.groupby('季節')['銷售'].mean().round(2).to_dict())\nprint('兩模型預測值相同：', np.allclose(m1.fittedvalues, m2.fittedvalues))\n", "o": "Intercept                     41.96\nC(季節, Treatment('冬'))[T.夏]     6.33\nC(季節, Treatment('冬'))[T.春]    -2.11\nC(季節, Treatment('冬'))[T.秋]    -7.81\ndtype: float64\nIntercept                     48.30\nC(季節, Treatment('夏'))[T.冬]    -6.33\nC(季節, Treatment('夏'))[T.春]    -8.44\nC(季節, Treatment('夏'))[T.秋]   -14.15\ndtype: float64\n各季平均： {'冬': 41.96, '夏': 48.3, '春': 39.85, '秋': 34.15}\n兩模型預測值相同： True", "r": "截距等於基準季的平均；其他係數是和基準季的差；兩個模型的預測值完全相同。"}, "C4": {"t": "共線性讓t值變小", "i": "同樣的真實係數，只改變X₁、X₂的相關程度，比較VIF、標準誤和t值。", "c": "import numpy as np, pandas as pd, statsmodels.api as sm\nfrom statsmodels.stats.outliers_influence import variance_inflation_factor as vif\nrng = np.random.default_rng(4)\nn = 30\nfor r in [0.3, 0.95]:\n    X1 = rng.normal(size=n)\n    X2 = r * X1 + np.sqrt(1 - r**2) * rng.normal(size=n)\n    Y = 1 + 1 * X1 + 1 * X2 + rng.normal(size=n)\n    X = sm.add_constant(np.column_stack([X1, X2]))\n    m = sm.OLS(Y, X).fit()\n    print(f'相關約{r}：VIF＝{vif(X, 1):.2f}　SE(β̂1)＝{m.bse[1]:.3f}　t1＝{m.tvalues[1]:.2f}　整體F的p值＝{m.f_pvalue:.1e}')\n", "o": "相關約0.3：VIF＝1.07　SE(β̂1)＝0.196　t1＝6.54　整體F的p值＝4.2e-08\n相關約0.95：VIF＝6.76　SE(β̂1)＝0.625　t1＝1.20　整體F的p值＝2.3e-08", "r": "相關0.95時VIF約6.8，標準誤變成約3倍，t從6.5掉到1.2而不顯著；但整體F的p值仍然極小，這就是「F顯著、t不顯著」。"}, "C5": {"t": "White檢定、穩健標準誤與WLS", "i": "產生變異數隨X變大的資料，檢定異質變異並比較三種標準誤。", "c": "import numpy as np, statsmodels.api as sm\nfrom statsmodels.stats.diagnostic import het_white\nrng = np.random.default_rng(5)\nn = 200\nX = rng.uniform(1, 10, n)\nu = rng.normal(0, 1, n) * np.sqrt(X)       # Var(u)＝σ²X：X越大越分散\nY = 2 + 1.5 * X + u\nXc = sm.add_constant(X)\n\nols = sm.OLS(Y, Xc).fit()\nlm, lm_p, f, f_p = het_white(ols.resid, Xc)\nprint(f'White檢定 nR²＝{lm:.2f}，p值＝{lm_p:.4f}')\nprint('OLS一般SE：', ols.bse.round(3))\nprint('White穩健SE（HC3）：', ols.get_robustcov_results('HC3').bse.round(3))\nwls = sm.WLS(Y, Xc, weights=1 / X).fit()   # 權重＝1／變異數\nprint('WLS係數：', wls.params.round(3), '　SE：', wls.bse.round(3))\n", "o": "White檢定 nR²＝12.18，p值＝0.0023\nOLS一般SE： [0.371 0.062]\nWhite穩健SE（HC3）： [0.289 0.056]\nWLS係數： [2.1   1.465] 　SE： [0.246 0.054]", "r": "White檢定的p值很小，拒絕同質變異；穩健標準誤和一般標準誤不同；WLS的標準誤最小，因為它正確地降低了雜訊大的點的權重。"}, "C6": {"t": "DW檢定、Cochrane-Orcutt與Newey-West", "i": "產生AR(1)誤差（ρ＝0.7）的時間序列，診斷並修正自我相關。", "c": "import numpy as np, statsmodels.api as sm\nfrom statsmodels.stats.stattools import durbin_watson\nrng = np.random.default_rng(6)\nT, rho = 200, 0.7\nx = np.cumsum(rng.normal(size=T)) * 0.3 + rng.normal(size=T)\neps = rng.normal(size=T)\nu = np.zeros(T)\nfor t in range(1, T):\n    u[t] = rho * u[t - 1] + eps[t]          # AR(1)誤差\ny = 1 + 2 * x + u\nX = sm.add_constant(x)\n\nols = sm.OLS(y, X).fit()\nprint(f'DW＝{durbin_watson(ols.resid):.3f}，約等於2(1−ρ̂)')\nprint('OLS：', ols.params.round(3), ' SE', ols.bse.round(3))\n# Cochrane-Orcutt：反覆估ρ再做準差分\nco = sm.GLSAR(y, X, rho=1).iterative_fit(maxiter=20)\nprint(f'估計的ρ̂＝{co.model.rho[0]:.3f}')\nprint('GLS：', co.params.round(3), ' SE', co.bse.round(3))\nprint('Newey-West SE：', ols.get_robustcov_results('HAC', maxlags=4).bse.round(3))\n", "o": "DW＝0.533，約等於2(1−ρ̂)\nOLS： [0.855 2.002]  SE [0.116 0.053]\n估計的ρ̂＝0.739\nGLS： [0.894 1.955]  SE [0.274 0.053]\nNewey-West SE： [0.206 0.082]", "r": "DW約0.53，遠小於2；疊代估出的ρ̂約0.74，接近真值0.7；GLS和Newey-West的截距標準誤都比OLS大，代表OLS低估了不確定性。"}, "C7": {"t": "遺漏變數、無關變數與AIC／BIC", "i": "真模型Y＝1＋2X₁＋3X₂，比較漏掉X₂、正確模型、多放無關Z三種設定。", "c": "import numpy as np, pandas as pd, statsmodels.formula.api as smf\nrng = np.random.default_rng(7)\nn = 300\nX1 = rng.normal(size=n)\nX2 = 0.4 * X1 + rng.normal(size=n)\nZ = rng.normal(size=n)                      # 和Y無關的變數\nY = 1 + 2 * X1 + 3 * X2 + rng.normal(size=n)\ndf = pd.DataFrame({'Y': Y, 'X1': X1, 'X2': X2, 'Z': Z})\n\nfor f in ['Y ~ X1', 'Y ~ X1 + X2', 'Y ~ X1 + X2 + Z']:\n    m = smf.ols(f, df).fit()\n    print(f'{f:16s} β̂1＝{m.params[\"X1\"]:.3f}  SE＝{m.bse[\"X1\"]:.3f}  '\n          f'調整R²＝{m.rsquared_adj:.3f}  AIC＝{m.aic:.1f}  BIC＝{m.bic:.1f}')\n", "o": "Y ~ X1           β̂1＝3.190  SE＝0.191  調整R²＝0.482  AIC＝1521.9  BIC＝1529.3\nY ~ X1 + X2      β̂1＝2.052  SE＝0.065  調整R²＝0.946  AIC＝844.0  BIC＝855.1\nY ~ X1 + X2 + Z  β̂1＝2.055  SE＝0.066  調整R²＝0.946  AIC＝845.7  BIC＝860.6", "r": "漏掉X₂時β̂₁約3.19（偏誤＝3×0.4≈1.2）；正確模型回到2.05；多放Z係數幾乎不變、標準誤稍大，AIC和BIC都變差，BIC懲罰較重。"}};
 QZ['練']=[
 {q:'【加總】x＝1、2、3、4，Σ(2xᵢ＋1)＝？',o:['21','24','20','11'],a:1,e:'2Σxᵢ＋n×1＝2×10＋4＝24。常數項要乘以n。'},
 {q:'【加總】任何資料的Σ(xᵢ−x̄)等於？',o:['n','x̄','0','樣本變異數'],a:2,e:'Σxᵢ−nx̄＝nx̄−nx̄＝0，所以OLS的殘差加總也是0。'},
@@ -2530,11 +3252,25 @@ QZ['練'].push(
 
 
 
-const ORDER=['路','1','3','4','A4','13','A2','5','6','7','8','10','9','11','12','16','18','17','19','20','B4','B1','拆','B2','15','22','14','21','23','2','A1','A3','B3','總','練'];
-const STAGES={'路':'導覽','1':'① 基礎：看懂迴歸','5':'② 因果思維','12':'③ 因果推論核心工具','B1':'④ 財務工具與論文實戰','B2':'⑤ 依題目補充','A1':'⑥ 結構估計與數理基礎','總':'總整理','練':'附加：數學練習'};
+/* math drills */
+QZ['練'].push(
+ {q:'【矩陣】(X′X)⁻¹的第二個對角元素是0.02，MSE＝2，對應係數的標準誤？',o:['0.04','0.2','0.02','0.1'],a:1,e:'Var̂＝0.02×2＝0.04，SE＝√0.04＝0.2。'},
+ {q:'【矩陣微分】A＝[[2,1],[1,3]]、b＝(1,1)′，∂(b′Ab)⁄∂b＝？',o:['(3,4)′','(6,8)′','(4,6)′','14'],a:1,e:'2Ab＝2×(2＋1, 1＋3)′＝(6,8)′。'},
+ {q:'【矩陣】y′Xβ̂和β̂′X′y是什麼關係？',o:['互為轉置的同一個純量','維度不同','一個是向量一個是矩陣','互為反矩陣'],a:0,e:'兩者都是1×1，純量的轉置等於自己，所以相等，OLS推導才能合併成2β̂′X′y。'},
+ {q:'【等比級數】1＋ρ²＋ρ⁴＋…，ρ＝0.5時＝？',o:['2','4⁄3','1.5','0.75'],a:1,e:'1⁄(1−ρ²)＝1⁄0.75＝4⁄3。AR(1)誤差的變異數σε²⁄(1−ρ²)就是這個級數。'},
+ {q:'【等比級數】Σ ρ^s（s從0到∞），ρ＝0.8時＝？',o:['4','5','0.8','1.25'],a:1,e:'1⁄(1−0.8)＝5。'},
+ {q:'【代數】整體F＝4、分子自由度2、分母自由度20，R²約？',o:['0.29','0.40','0.17','0.20'],a:0,e:'R²⁄(1−R²)＝F×2⁄20＝0.4，R²＝0.4⁄1.4≈0.286。'},
+ {q:'【相關】Cov(X,Y)＝6、Var(X)＝4、Var(Y)＝16，相關係數？',o:['0.375','0.75','1.5','0.094'],a:1,e:'6⁄(2×4)＝0.75。由柯西-史瓦茲不等式，相關係數一定介於−1和1之間。'},
+ {q:'【期望值】隨機變數取1−p的機率是p、取−p的機率是1−p，p＝0.3時變異數？',o:['0.3','0.21','0.09','0.7'],a:1,e:'平均為0，E(u²)＝0.49×0.3＋0.09×0.7＝0.147＋0.063＝0.21＝p(1−p)。'},
+ {q:'【限制下最適化】在a₁＋a₂＝1的條件下，a₁²＋a₂²的最小值？',o:['1','0.5','0.25','2'],a:1,e:'拉格朗日：2a₁＝2a₂＝λ，所以a₁＝a₂＝0.5，最小值0.5。高斯-馬可夫的證明就是這種問題。'},
+ {q:'【分配】n＝30、k＝4，E(RSS⁄σ²)＝？',o:['30','26','4','29'],a:1,e:'RSS⁄σ²～χ²(n−k)，期望值等於自由度26，所以RSS⁄26是σ²的不偏估計。'}
+);
+
+const ORDER=['路','1','3','4','A4','13','A2','5','6','7','8','10','9','11','12','16','18','17','19','20','B4','B1','拆','B2','15','22','14','21','23','2','A1','A3','B3','C1','C2','C3','C4','C5','C6','C7','總','練'];
+const STAGES={'路':'導覽','1':'① 基礎：看懂迴歸','5':'② 因果思維','12':'③ 因果推論核心工具','B1':'④ 財務工具與論文實戰','B2':'⑤ 依題目補充','A1':'⑥ 結構估計與數理基礎','C1':'⑦ 古典迴歸推導與診斷','總':'總整理','練':'附加：數學練習'};
 C.sort((a,b)=>ORDER.indexOf(a.n)-ORDER.indexOf(b.n));
 {let st='';C.forEach(c=>{if(STAGES[c.n])st=STAGES[c.n];c.stage=st})}
-const isA=c=>/^[AB]/.test(c.n);
+const isA=c=>/^[ABC]/.test(c.n);
 const $=s=>document.querySelector(s);
 const tk=$('#ticks'),main=$('#main'),ro=$('#ro');
 tk.innerHTML=C.map((c,i)=>`<button class="tk${STAGES[c.n]?' p':''}" role="tab" id="t${i}" data-i="${i}" aria-label="${c.n==='路'||c.n==='總'||c.n==='拆'||c.n==='練'?'':isA(c)?'附錄'+c.n:'第'+c.n+'章'} ${c.t}">${c.n}</button>`).join('');
